@@ -7,7 +7,8 @@
 <meta name="description" content="Small tools I make for fun and share with friends: DUSK, a Windows 11 widget at your cursor, and Pairo, phone-to-PC sharing.">
 <link rel="canonical" href="https://roninkray.github.io/">
 <meta name="theme-color" content="#F1EBE2">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/ronin-icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/ronin-touch.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rōnin">
 <meta property="og:title" content="Rōnin · things I make">
@@ -19,7 +20,7 @@
 <meta property="og:image:alt" content="DUSK and Pairo, two things Rōnin made">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
 </head>
 <body>
 
@@ -35,7 +36,7 @@
   <ol class="shelf">
 
     <!-- 01 · DUSK -->
-    <li class="toy toy-dusk" style="--bg:#141845; --ink:#FFF7F2; --soft:rgba(255,241,236,.72); --accent:#E9A3D0;">
+    <li class="toy toy-dusk" data-updated="2026-12-23" style="--bg:#141845; --ink:#FFF7F2; --soft:rgba(255,241,236,.72); --accent:#E9A3D0;">
       <div class="toy-text">
         <p class="num">01 <span>Windows 11 widget</span></p>
         <h2 class="toy-name">
@@ -55,7 +56,7 @@
     </li>
 
     <!-- 02 · Pairo -->
-    <li class="toy toy-pairo" style="--bg:#15181B; --ink:#F1F2F3; --soft:#9CA4AC; --accent:#FF6A3A;">
+    <li class="toy toy-pairo" data-updated="2026-12-24" style="--bg:#15181B; --ink:#F1F2F3; --soft:#9CA4AC; --accent:#FF6A3A;">
       <div class="toy-text">
         <p class="num">02 <span>Phone ↔ PC</span></p>
         <h2 class="toy-name">
@@ -71,32 +72,13 @@
         </div>
       </div>
       <div class="toy-look">
-        <figure class="hop" aria-label="A photo, a note and a file travelling along Pairo’s arc between a phone and a PC">
-          <svg viewBox="0 0 420 300" class="hop-scene" aria-hidden="true">
-            <defs>
-              <linearGradient id="pic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B3A8F"/><stop offset=".6" stop-color="#E0708C"/><stop offset="1" stop-color="#FFC08A"/></linearGradient>
-            </defs>
-            <!-- the arc (Pairo's logo, stretched between the two) -->
-            <path id="arc" class="arc" d="M74 150 C74 18 330 18 330 122" />
-            <!-- phone -->
-            <g class="phone">
-              <rect x="34" y="156" width="80" height="134" rx="16" class="body"/>
-              <rect x="41" y="166" width="66" height="114" rx="9" class="screen"/>
-              <rect x="63" y="160" width="22" height="4" rx="2" class="notch"/>
-              <rect x="49" y="176" width="50" height="6" rx="3" class="ghost"/><rect x="49" y="188" width="34" height="6" rx="3" class="ghost"/><g class="ph-items"></g>
-            </g>
-            <!-- PC -->
-            <g class="pc">
-              <rect x="246" y="128" width="168" height="108" rx="10" class="body"/>
-              <rect x="253" y="135" width="154" height="88" rx="5" class="screen"/>
-              <path d="M318 236 h24 l6 26 h-36 z" class="body"/>
-              <rect x="300" y="260" width="60" height="7" rx="3.5" class="body"/>
-              <g class="pc-items"></g>
-              <g class="toast"><rect x="335" y="141" width="66" height="22" rx="6"/><circle cx="346" cy="152" r="4"/><rect x="354" y="149" width="40" height="6" rx="3"/></g>
-            </g>
-            <circle class="dot" r="13" cx="330" cy="138"/>
-          </svg>
-          <figcaption class="hop-say" aria-live="off"><b>Photo</b> → PC</figcaption>
+        <figure class="hop">
+          <!-- Pairo's logo, the arc and its dot, with the phone inside it -->
+          <svg class="hop-arc" viewBox="0 0 440 300" aria-hidden="true"><path d="M62 292 C62 26 378 26 378 262"/><circle cx="378" cy="276" r="22"/></svg>
+          <div class="handset">
+            <video class="loop" src="assets/pairo-loop.mp4" poster="assets/pairo-poster.jpg" width="540" height="1080" autoplay muted loop playsinline preload="metadata" aria-label="Pairo on a phone: a photo and a note arrive from the PC, and the note gets pinned"></video>
+          </div>
+          <figcaption class="hop-say"><b>From your PC</b>, on your phone</figcaption>
         </figure>
       </div>
     </li>
@@ -110,7 +92,7 @@
 
     <!--
     TEMPLATE: copy this block above "More soon", change the colours, text, picture and link.
-    <li class="toy" style="--bg:#1F2A24; --ink:#F4F1EA; --soft:rgba(244,241,234,.7); --accent:#9BD3A8;">
+    <li class="toy" data-updated="YYYY-MM-DD" style="--bg:#1F2A24; --ink:#F4F1EA; --soft:rgba(244,241,234,.7); --accent:#9BD3A8;">
       <div class="toy-text">
         <p class="num">03 <span>What it is</span></p>
         <h2 class="toy-name"><span>Name</span></h2>
@@ -130,6 +112,6 @@
   <a class="coffee" href="https://ko-fi.com/RoninKr" rel="noopener">Buy me a coffee</a>
 </footer>
 
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=2" defer></script>
 </body>
 </html>

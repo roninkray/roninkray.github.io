@@ -7,7 +7,7 @@ Meant for GitHub Pages as the user site `https://roninkray.github.io/` (a reposi
 
 ## Files
 - `index.html` the page. Each project is one `<li class="toy">` in the `<ol class="shelf">`.
-- `assets/site.css` the look. `assets/site.js` the small animations (DUSK's video, the tilt, Pairo's hopping dot).
+- `assets/site.css` the look. `assets/site.js` the small animations (the two looping clips, play only when on screen and never with reduced motion; the tilt). `assets/pairo-loop.mp4` + `pairo-poster.jpg`: Pairo's real phone page with made-up content (a stand-in server), 9.6 s, 540×1080.
 - `assets/` pictures, the DUSK loop video, `social.png` (the 1200×630 picture link previews show), `favicon.svg`.
 - `assets/syne-*.woff2`: Syne, under the SIL Open Font License (see `FONTS.txt`).
 
@@ -21,3 +21,6 @@ Whenever the name DUSK appears, write it as `<span class="dusk">DUSK</span>` (it
 
 ## Try it locally
 `python -m http.server 8000` in this folder, then open http://localhost:8000/ .
+
+## The "New" sticker
+Each tile has `data-updated="YYYY-MM-DD"`. For 7 days after that date the tile shows a small "New" sticker next to its number. When a project changes, set its date to today.
