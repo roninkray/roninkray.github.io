@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rōnin · things I make</title>
-<meta name="description" content="Small tools I make for fun and share with friends: DUSK, a Windows 11 widget at your cursor, and Pairo, phone-to-PC sharing.">
+<meta name="description" content="Things I make for fun and share with friends: DUSK, a Windows 11 widget at your cursor; Pairo, phone-to-PC sharing; UNTZ, Israel's underground rave scene; WISP, a hookah companion app; and Rōnin TV, a retro cartoon channel.">
 <link rel="canonical" href="https://roninkray.github.io/">
 <meta name="theme-color" content="#F1EBE2">
 <link rel="icon" href="assets/ronin-icon.png" type="image/png">
@@ -12,23 +12,34 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rōnin">
 <meta property="og:title" content="Rōnin · things I make">
-<meta property="og:description" content="Small tools I make for fun: DUSK and Pairo.">
+<meta property="og:description" content="Things I make for fun: DUSK, Pairo, UNTZ, WISP and Rōnin TV.">
 <meta property="og:url" content="https://roninkray.github.io/">
-<meta property="og:image" content="https://roninkray.github.io/assets/social.png">
+<meta property="og:image" content="https://roninkray.github.io/assets/social.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DUSK and Pairo, two things Rōnin made">
+<meta property="og:image:alt" content="Five things Rōnin made: DUSK, Pairo, UNTZ, WISP and Rōnin TV">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 </head>
 <body>
 
 <header class="top">
+  <a class="coffee coffee-top" href="https://ko-fi.com/RoninKr" rel="noopener">Buy me a coffee</a>
   <p class="hello">Hi, I’m</p>
   <h1 class="me">Rōnin</h1>
   <p class="tag">Things I make for fun.</p>
-  <p class="intro">Small tools for my own computer and phone. When one turns out handy, it goes on this shelf for my friends.</p>
+  <p class="intro">Small things for my computer, my phone and my friends. When one turns out handy, it goes on this shelf.</p>
+  <nav class="index" aria-label="On the shelf">
+    <span class="index-label">On the shelf</span>
+    <ul>
+      <li><a href="#dusk"><span class="dusk">DUSK</span></a></li>
+      <li><a href="#pairo">Pairo</a></li>
+      <li><a href="#untz">UNTZ</a></li>
+      <li><a href="#wisp">WISP</a></li>
+      <li><a href="#tv">Rōnin TV</a></li>
+    </ul>
+  </nav>
 </header>
 
 <main>
@@ -36,7 +47,7 @@
   <ol class="shelf">
 
     <!-- 01 · DUSK -->
-    <li class="toy toy-dusk" data-updated="2026-12-23" style="--bg:#141845; --ink:#FFF7F2; --soft:rgba(255,241,236,.72); --accent:#E9A3D0;">
+    <li class="toy toy-dusk" id="dusk" data-updated="2026-12-23" style="--bg:#141845; --ink:#FFF7F2; --soft:rgba(255,241,236,.72); --accent:#E9A3D0;">
       <div class="toy-text">
         <p class="num">01 <span>Windows 11 widget</span></p>
         <h2 class="toy-name">
@@ -55,8 +66,8 @@
       </div>
     </li>
 
-    <!-- 02 · Pairo -->
-    <li class="toy toy-pairo" data-updated="2026-12-24" style="--bg:#15181B; --ink:#F1F2F3; --soft:#9CA4AC; --accent:#FF6A3A;">
+    <!-- 02 · Pairo (its own page: pairo/index.html) -->
+    <li class="toy toy-pairo" id="pairo" data-updated="2026-12-24" style="--bg:#15181B; --ink:#F1F2F3; --soft:#9CA4AC; --accent:#FF6A3A;">
       <div class="toy-text">
         <p class="num">02 <span>Phone ↔ PC</span></p>
         <h2 class="toy-name">
@@ -64,11 +75,11 @@
           <span class="pairo">Pairo</span>
         </h2>
         <p class="line">Your phone and your PC, one tap apart.</p>
-        <p class="more">Send text, photos and files from your phone to your PC and back. Scan a QR code, open the page, share. On your own Wi-Fi there’s no account and no cloud; away from home it goes through Tailscale.</p>
-        <ul class="chips"><li>Any phone</li><li>Windows</li><li>No sign-up</li></ul>
+        <p class="more">Send text, photos and files from your phone to your PC and back. Scan a QR code, open the page, share. On your own Wi-Fi there’s no account and no cloud; away from home it goes through Tailscale on your PC.</p>
+        <ul class="chips"><li>iPhone</li><li>Windows 11</li><li>No sign-up</li></ul>
         <div class="row">
-          <a class="go go-pairo" href="https://roninkray.github.io/dusk/">Built into <span class="dusk">DUSK</span><i aria-hidden="true">→</i></a>
-          <span class="soon">Standalone app: coming soon</span>
+          <a class="go go-hot" href="pairo/">Pairo’s page<i aria-hidden="true">→</i></a>
+          <a class="go" href="https://roninkray.github.io/dusk/">Built into <span class="dusk">DUSK</span><i aria-hidden="true">→</i></a>
         </div>
       </div>
       <div class="toy-look">
@@ -83,19 +94,86 @@
       </div>
     </li>
 
-    <!-- More soon -->
-    <li class="toy toy-soon">
-      <p class="num">03</p>
-      <p class="soon-title">Something’s on the workbench.</p>
-      <p class="soon-sub">Not ready to show yet.</p>
+    <!-- 03 · UNTZ (live at untz.co.il) -->
+    <li class="toy toy-untz" id="untz" data-updated="2026-12-24" style="--bg:#0F0F0F; --ink:#FAFAFA; --soft:#A0AAB2; --accent:#2FE6D9;">
+      <div class="toy-text">
+        <p class="num">03 <span>Website</span></p>
+        <h2 class="toy-name">
+          <img src="assets/untz-icon.png" width="56" height="56" alt="">
+          <span class="untz">UNTZ</span>
+        </h2>
+        <p class="line">Israel’s underground rave scene, in one place.</p>
+        <p class="more">Parties here and abroad, the UNTZ CREW artists to book, music from the labels, and UNTZ Radio playing around the clock. In Hebrew and English, and it installs on your phone like an app.</p>
+        <ul class="chips"><li>Live</li><li>Hebrew + English</li><li>Phone and computer</li></ul>
+        <a class="go" href="https://untz.co.il/" rel="noopener">Visit UNTZ<i aria-hidden="true">→</i></a>
+      </div>
+      <div class="toy-look">
+        <div class="rave" aria-hidden="true">
+          <img class="rave-logo" src="assets/untz-icon.png" width="168" height="168" alt="">
+          <p class="rave-live"><i></i>UNTZ Radio · on air</p>
+          <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <ul class="rave-tabs"><li>Events</li><li>Artists</li><li>Music</li><li>Radio</li></ul>
+        </div>
+      </div>
+    </li>
+
+    <!-- 04 · WISP (live at wiisp.vercel.app; its welcome page asks the age first) -->
+    <li class="toy toy-wisp" id="wisp" data-updated="2026-12-24" style="--bg:#08070D; --ink:#F4F2FA; --soft:#A5A1B8; --accent:#B9A6FF;">
+      <div class="toy-text">
+        <p class="num">04 <span>Web app</span></p>
+        <h2 class="toy-name">
+          <img src="assets/wisp-icon.png" width="56" height="56" alt="">
+          <span class="wisp">WISP</span>
+        </h2>
+        <p class="line">The hookah companion for home, lounges and shops.</p>
+        <p class="more">Keep track of your shelf, put a bowl together from what you have, and rate what you finish. Lounges use it on the floor for tables and orders. No ads, and nothing is sold in the app.</p>
+        <ul class="chips"><li>18+</li><li>Web app</li><li>English · עברית · Русский</li></ul>
+        <a class="go" href="https://wiisp.vercel.app/" rel="noopener">Visit WISP<i aria-hidden="true">→</i></a>
+      </div>
+      <div class="toy-look">
+        <div class="wisp-look" aria-hidden="true">
+          <div class="wisp-mark">
+            <img src="assets/wisp-icon.png" width="168" height="168" alt="">
+          </div>
+          <ul class="wisp-dock"><li>Shelf</li><li class="on">Mix</li><li>Archive</li></ul>
+        </div>
+      </div>
+    </li>
+
+    <!-- 05 · Rōnin TV (private: runs at home for friends and family) -->
+    <li class="toy toy-tv" id="tv" data-updated="2026-12-24" style="--bg:#FF7A45; --ink:#1D0B14; --soft:rgba(29,11,20,.76); --accent:#1D0B14;">
+      <div class="toy-text">
+        <p class="num">05 <span>Home TV server</span></p>
+        <h2 class="toy-name">
+          <img src="assets/tv-icon.png" width="56" height="56" alt="">
+          <span class="tvname">Rōnin TV</span>
+        </h2>
+        <p class="line">A retro cartoon channel that never stops.</p>
+        <p class="more">A small server I run at home. It turns programmes from the Internet Archive into channels that play around the clock, with a TV guide, in any IPTV app. Switch on and something is always on.</p>
+        <ul class="chips"><li>Self-hosted</li><li>Windows</li><li>IPTV apps</li></ul>
+        <p class="private">Private for now</p>
+      </div>
+      <div class="toy-look">
+        <div class="crt" aria-hidden="true">
+          <div class="crt-screen">
+            <img src="assets/tv-icon.png" width="168" height="168" alt="">
+            <span class="crt-ch">CH 01</span>
+            <span class="crt-live">LIVE</span>
+            <div class="crt-guide"><b>Now</b><i></i><b>Next</b><i></i></div>
+          </div>
+          <div class="crt-knobs"><i></i><i></i></div>
+        </div>
+      </div>
     </li>
 
     <!--
-    TEMPLATE: copy this block above "More soon", change the colours, text, picture and link.
-    <li class="toy" data-updated="YYYY-MM-DD" style="--bg:#1F2A24; --ink:#F4F1EA; --soft:rgba(244,241,234,.7); --accent:#9BD3A8;">
+    TEMPLATE: copy this block to the end of the shelf, then change the colours, number, text, picture and link.
+    Give it an id and add it to "On the shelf" in the header too.
+    No public site yet? Swap the <a class="go"> for <p class="private">Private for now</p> (or "Coming soon").
+    <li class="toy" id="name" data-updated="YYYY-MM-DD" style="--bg:#1F2A24; --ink:#F4F1EA; --soft:rgba(244,241,234,.7); --accent:#9BD3A8;">
       <div class="toy-text">
-        <p class="num">03 <span>What it is</span></p>
-        <h2 class="toy-name"><span>Name</span></h2>
+        <p class="num">06 <span>What it is</span></p>
+        <h2 class="toy-name"><img src="assets/name-icon.png" width="56" height="56" alt=""><span>Name</span></h2>
         <p class="line">One line that says what it does.</p>
         <p class="more">Two or three plain sentences.</p>
         <ul class="chips"><li>Free</li><li>Web</li></ul>
@@ -112,6 +190,6 @@
   <a class="coffee" href="https://ko-fi.com/RoninKr" rel="noopener">Buy me a coffee</a>
 </footer>
 
-<script src="assets/site.js?v=2" defer></script>
+<script src="assets/site.js?v=3" defer></script>
 </body>
 </html>
