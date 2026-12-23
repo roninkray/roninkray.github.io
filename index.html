@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rōnin · things I make</title>
+<meta name="description" content="Small tools I make for fun and share with friends: DUSK, a Windows 11 widget at your cursor, and Pairo, phone-to-PC sharing.">
+<link rel="canonical" href="https://roninkray.github.io/">
+<meta name="theme-color" content="#F1EBE2">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rōnin">
+<meta property="og:title" content="Rōnin · things I make">
+<meta property="og:description" content="Small tools I make for fun: DUSK and Pairo.">
+<meta property="og:url" content="https://roninkray.github.io/">
+<meta property="og:image" content="https://roninkray.github.io/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DUSK and Pairo, two things Rōnin made">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="top">
+  <p class="hello">Hi, I’m</p>
+  <h1 class="me">Rōnin</h1>
+  <p class="tag">Things I make for fun.</p>
+  <p class="intro">Small tools for my own computer and phone. When one turns out handy, it goes on this shelf for my friends.</p>
+</header>
+
+<main>
+  <!-- The shelf. One <li class="toy"> per project. To add one, copy the template at the bottom of this list. -->
+  <ol class="shelf">
+
+    <!-- 01 · DUSK -->
+    <li class="toy toy-dusk" style="--bg:#141845; --ink:#FFF7F2; --soft:rgba(255,241,236,.72); --accent:#E9A3D0;">
+      <div class="toy-text">
+        <p class="num">01 <span>Windows 11 widget</span></p>
+        <h2 class="toy-name">
+          <img class="dusk-icon" src="assets/dusk-icon.svg" width="56" height="56" alt="">
+          <span class="dusk">DUSK</span>
+        </h2>
+        <p class="line">Everything handy, right at your cursor.</p>
+        <p class="more">Shake the mouse and a popup opens with what you copied, your apps, quick actions, emoji and translate. Hold right-click for a ring of shortcuts. A few buttons live on the taskbar, and Pairo is built in.</p>
+        <ul class="chips"><li>Free</li><li>Windows 11</li><li>Beta</li></ul>
+        <a class="go go-dusk" href="https://roninkray.github.io/dusk/">Visit <span class="dusk">DUSK</span><i aria-hidden="true">→</i></a>
+      </div>
+      <div class="toy-look">
+        <div class="frame tilt">
+          <video class="loop" src="assets/dusk-loop.mp4" poster="assets/dusk-poster.jpg" width="944" height="788" autoplay muted loop playsinline preload="metadata" aria-label="DUSK’s popup opening on a desktop"></video>
+        </div>
+      </div>
+    </li>
+
+    <!-- 02 · Pairo -->
+    <li class="toy toy-pairo" style="--bg:#15181B; --ink:#F1F2F3; --soft:#9CA4AC; --accent:#FF6A3A;">
+      <div class="toy-text">
+        <p class="num">02 <span>Phone ↔ PC</span></p>
+        <h2 class="toy-name">
+          <svg class="pairo-icon" viewBox="0 0 512 512" width="56" height="56" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#24282C"/><path d="M131 326 C131 170 381 170 381 326" fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round"/><circle cx="381" cy="345" r="46" fill="#FF6A3A"/></svg>
+          <span class="pairo">Pairo</span>
+        </h2>
+        <p class="line">Your phone and your PC, one tap apart.</p>
+        <p class="more">Send text, photos and files from your phone to your PC and back. Scan a QR code, open the page, share. On your own Wi-Fi there’s no account and no cloud; away from home it goes through Tailscale.</p>
+        <ul class="chips"><li>Any phone</li><li>Windows</li><li>No sign-up</li></ul>
+        <div class="row">
+          <a class="go go-pairo" href="https://roninkray.github.io/dusk/">Built into <span class="dusk">DUSK</span><i aria-hidden="true">→</i></a>
+          <span class="soon">Standalone app: coming soon</span>
+        </div>
+      </div>
+      <div class="toy-look">
+        <figure class="hop" aria-label="A photo, a note and a file travelling along Pairo’s arc between a phone and a PC">
+          <svg viewBox="0 0 420 300" class="hop-scene" aria-hidden="true">
+            <defs>
+              <linearGradient id="pic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B3A8F"/><stop offset=".6" stop-color="#E0708C"/><stop offset="1" stop-color="#FFC08A"/></linearGradient>
+            </defs>
+            <!-- the arc (Pairo's logo, stretched between the two) -->
+            <path id="arc" class="arc" d="M74 150 C74 18 330 18 330 122" />
+            <!-- phone -->
+            <g class="phone">
+              <rect x="34" y="156" width="80" height="134" rx="16" class="body"/>
+              <rect x="41" y="166" width="66" height="114" rx="9" class="screen"/>
+              <rect x="63" y="160" width="22" height="4" rx="2" class="notch"/>
+              <rect x="49" y="176" width="50" height="6" rx="3" class="ghost"/><rect x="49" y="188" width="34" height="6" rx="3" class="ghost"/><g class="ph-items"></g>
+            </g>
+            <!-- PC -->
+            <g class="pc">
+              <rect x="246" y="128" width="168" height="108" rx="10" class="body"/>
+              <rect x="253" y="135" width="154" height="88" rx="5" class="screen"/>
+              <path d="M318 236 h24 l6 26 h-36 z" class="body"/>
+              <rect x="300" y="260" width="60" height="7" rx="3.5" class="body"/>
+              <g class="pc-items"></g>
+              <g class="toast"><rect x="335" y="141" width="66" height="22" rx="6"/><circle cx="346" cy="152" r="4"/><rect x="354" y="149" width="40" height="6" rx="3"/></g>
+            </g>
+            <circle class="dot" r="13" cx="330" cy="138"/>
+          </svg>
+          <figcaption class="hop-say" aria-live="off"><b>Photo</b> → PC</figcaption>
+        </figure>
+      </div>
+    </li>
+
+    <!-- More soon -->
+    <li class="toy toy-soon">
+      <p class="num">03</p>
+      <p class="soon-title">Something’s on the workbench.</p>
+      <p class="soon-sub">Not ready to show yet.</p>
+    </li>
+
+    <!--
+    TEMPLATE: copy this block above "More soon", change the colours, text, picture and link.
+    <li class="toy" style="--bg:#1F2A24; --ink:#F4F1EA; --soft:rgba(244,241,234,.7); --accent:#9BD3A8;">
+      <div class="toy-text">
+        <p class="num">03 <span>What it is</span></p>
+        <h2 class="toy-name"><span>Name</span></h2>
+        <p class="line">One line that says what it does.</p>
+        <p class="more">Two or three plain sentences.</p>
+        <ul class="chips"><li>Free</li><li>Web</li></ul>
+        <a class="go" href="https://example.com/">Visit<i aria-hidden="true">→</i></a>
+      </div>
+      <div class="toy-look"><div class="frame tilt"><img src="assets/name.jpg" width="1200" height="900" alt="What the picture shows" loading="lazy"></div></div>
+    </li>
+    -->
+  </ol>
+</main>
+
+<footer class="foot">
+  <p>More soon.</p>
+  <a class="coffee" href="https://ko-fi.com/RoninKr" rel="noopener">Buy me a coffee</a>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
