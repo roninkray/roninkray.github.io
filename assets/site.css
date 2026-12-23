@@ -115,23 +115,19 @@ main { max-width:1120px; margin:0 auto; padding:0 24px; }
 
 /* ---------- Pairo tile ---------- */
 .toy-pairo { background: radial-gradient(90% 80% at 70% 30%, #1F2327, #15181B 70%); }
-.hop { margin:0; position:relative; }
-.hop-scene { width:100%; height:auto; overflow:visible; }
-.arc { fill:none; stroke:#fff; stroke-width:13; stroke-linecap:round; }
-.hop .body { fill:#2A2E32; }
-.hop .screen { fill:#0E1012; }
-.hop .notch { fill:#15181B; }
-.dot { fill:var(--accent); filter:drop-shadow(0 0 10px rgba(255,106,58,.55)); }
-.hop-say { margin:6px 0 0; text-align:center; font:500 14px/1.2 var(--sys); color:var(--soft); min-height:1.2em; }
+.hop { margin:0; position:relative; display:grid; justify-items:center; padding-top:48px; }
+/* the arc's crest (29.6% down its box) sits 30px above the phone */
+.hop-arc { position:absolute; z-index:0; top:18px; left:50%; width:min(100%,440px); transform:translate(-50%,-29.6%); overflow:visible; }
+.hop-arc path { fill:none; stroke:var(--ink); stroke-width:14; stroke-linecap:round; opacity:.92; }
+.hop-arc circle { fill:var(--accent); filter:drop-shadow(0 0 12px rgba(255,106,58,.55)); }
+.handset {
+  position:relative; z-index:1; width:clamp(200px,21vw,236px); aspect-ratio:540/1080; padding:7px;
+  border-radius:36px; background:#2A2E32;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08) inset, 0 34px 60px -24px rgba(0,0,0,.8), 0 0 0 1px rgba(0,0,0,.4);
+}
+.handset video { width:100%; height:100%; border-radius:29px; background:#141618; object-fit:cover; }
+.hop-say { position:relative; z-index:1; margin:16px 0 0; text-align:center; font:500 14px/1.2 var(--sys); color:var(--soft); }
 .hop-say b { color:var(--ink); font-weight:650; }
-/* things that land on a screen */
-.item { transform-box:fill-box; transform-origin:center; animation:land .55s var(--ease) both; }
-.item.out { animation:leave .35s ease-in both; }
-@keyframes land { from { opacity:0; transform:translateY(-8px) scale(.6) } to { opacity:1; transform:none } }
-@keyframes leave { to { opacity:0; transform:scale(.85) } }
-.toast { opacity:0; transform:translateY(-4px); transform-box:fill-box; transition:opacity .3s, transform .3s var(--ease); }
-.toast rect:first-child { fill:#2A2E32; } .toast circle { fill:var(--accent); } .toast rect + circle + rect { fill:#6B737B; }
-.toast.on { opacity:1; transform:none; }
 
 /* ---------- more soon ---------- */
 .toy-soon {
@@ -175,4 +171,10 @@ main { max-width:1120px; margin:0 auto; padding:0 24px; }
   *, *::before, *::after { animation:none !important; transition:none !important; }
   .frame { transform:none !important; }
 }
-.hop .ghost { fill:#23272B; }
+
+/* "New" sticker (site.js adds it for 7 days after a tile's data-updated date) */
+.num .new { display:inline-block; margin-left:10px; padding:3px 9px 2px; border-radius:999px; background:var(--accent); color:var(--bg);
+  font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; vertical-align:1px; transform:rotate(-4deg);
+  animation:newpop .6s cubic-bezier(.2,1.4,.4,1) .4s both; }
+@keyframes newpop { from { transform:rotate(-4deg) scale(.4); opacity:0; } to { transform:rotate(-4deg) scale(1); opacity:1; } }
+@media (prefers-reduced-motion: reduce) { .num .new { animation:none; } }
