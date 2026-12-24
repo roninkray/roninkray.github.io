@@ -20,9 +20,17 @@
   }
 
   /* ---------- the signature: signs itself, again when you press it, and once more by the coffee ---------- */
-  if (!calm) (function () {
-    var name = $('.name'), pen = $('#pen'), end = $('.coffee-sign'), ink = $('g', end);
-    name.addEventListener('click', function () { var p = $$('path, .rest', pen); p.forEach(function (x) { x.style.animation = 'none'; }); name.getBoundingClientRect(); p.forEach(function (x) { x.style.animation = ''; }); });
+  if (calm) $('.poster').classList.remove('wait'); else (function () {
+    var name = $('.name'), pen = $('#pen'), end = $('.coffee-sign'), ink = $('g', end), poster = $('.poster');
+    function sign() { var p = $$('path, .rest', pen).concat($$('.head em path')); p.forEach(function (x) { x.style.animation = 'none'; }); name.getBoundingClientRect(); p.forEach(function (x) { x.style.animation = ''; }); }
+    name.addEventListener('click', sign);
+    function ready() { if (document.visibilityState !== 'visible') return; document.removeEventListener('visibilitychange', ready); requestAnimationFrame(function () { poster.classList.remove('wait'); }); }
+    function loaded() { document.addEventListener('visibilitychange', ready); ready(); }
+    if (document.readyState === 'complete') loaded(); else addEventListener('load', loaded);
+    var away = false;
+    new IntersectionObserver(function (e) { var r = e[e.length - 1].intersectionRatio; if (r === 0) away = true; else if (away && r > .6) { away = false; sign(); } }, { threshold: [0, .6] }).observe(name);
+    // under the sections that slid over it, the header still counts as "on screen", so also watch how far down you are
+    addEventListener('scroll', function () { if (scrollY > innerHeight * 1.2) away = true; else if (away && scrollY < innerHeight * .15) { away = false; sign(); } }, { passive: true });
     end.style.visibility = 'hidden';
     var io = new IntersectionObserver(function (e) {
       if (!e[e.length - 1].isIntersecting) return; io.disconnect();
@@ -39,46 +47,65 @@
     loop(poster, function (t, dt) { var k = 1 - Math.exp(-dt * 6); x += (tx - x) * k; y += (ty - y) * k; mark.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px)'; });
   })();
 
-  /* ---------- the portrait: your brush paints the photo red, and only the drawn face stays. Press to paint all of it, and again to bring the photo back ---------- */
-  (function () {
-    var btn = $('.face-btn'), cv = $('.face-wipe'), c = fit(cv, 1.5), pts = [], full = 0, want = 0, at = { x: .4, y: .4 }, dirty = false;
-    function place(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
-    btn.addEventListener('pointermove', function (e) {
-      if (calm) return;
-      var p = place(e), l = pts[pts.length - 1];
-      if (l && !l.gap && Math.hypot(p.x - l.x, p.y - l.y) < 5) return;
-      p.t = performance.now(); p.v = l ? Math.hypot(p.x - l.x, p.y - l.y) / Math.max(8, p.t - l.t) : 0; pts.push(p); if (pts.length > 90) pts.shift();
+  /* ---------- your pen: move anywhere on the header and it writes. On a phone, swipe sideways ---------- */
+  if (!calm) (function () {
+    var poster = $('.poster'), c = fit($('.ink'), 1.5), pts = [], dirty = false, LIFE = 1900;
+    poster.addEventListener('pointermove', function (e) {
+      var r = poster.getBoundingClientRect(), p = { x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }, l = pts[pts.length - 1];
+      if (l && !l.gap) { var d = Math.hypot(p.x - l.x, p.y - l.y); if (d < 4) return; if (d > 160) l.gap = true; }
+      // a flat nib held at 45 degrees, thinner when the hand is quick
+      var nib = l && !l.gap ? Math.abs(Math.sin(Math.atan2(p.y - l.y, p.x - l.x) + Math.PI / 4)) : .5;
+      var fast = l && !l.gap ? Math.hypot(p.x - l.x, p.y - l.y) / Math.max(8, p.t - l.t) : 0;
+      var w = (3 + 10 * nib) * clamp(1.15 - fast * .14, .5, 1.1); p.w = l && !l.gap ? l.w * .6 + w * .4 : w;
+      pts.push(p); if (pts.length > 260) pts.shift(); if (pts.length > 6) poster.classList.add('used');
     });
-    btn.addEventListener('pointerleave', function () { if (pts.length) pts[pts.length - 1].gap = true; });
-    btn.addEventListener('click', function (e) {
-      if (e.detail) { var p = place(e); at = { x: p.x / c.w, y: p.y / c.h }; } else at = { x: .4, y: .33 };
-      want = want ? 0 : 1; btn.setAttribute('aria-pressed', String(!!want)); if (calm) full = want;
-    });
-    function edge(g, x, y, r, seed) { g.beginPath(); for (var i = 0; i <= 40; i++) { var a = i / 40 * TAU, q = r * (1 + .05 * Math.sin(a * 5 + seed) + .035 * Math.sin(a * 11 - seed * 2)); g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.fill(); }
-    loop(btn, function (t, dt) {
-      var g = c.g, now = performance.now(), life = 1500;
-      full += (want - full) * Math.min(1, dt * 5); if (Math.abs(want - full) < .002) full = want;
-      while (pts.length && now - pts[0].t > life) pts.shift();
-      if (!pts.length && !full && !dirty) return;
-      g.clearRect(0, 0, c.w, c.h); g.fillStyle = g.strokeStyle = red; g.lineCap = 'round'; dirty = pts.length > 0 || full > 0;
-      var R = c.w * .115;
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (n) { poster.addEventListener(n, function (e) { if (pts.length && (n !== 'pointerup' || e.pointerType === 'touch')) pts[pts.length - 1].gap = true; }); });
+    loop(poster, function () {
+      var g = c.g, now = performance.now(); while (pts.length && now - pts[0].t > LIFE) pts.shift();
+      if (!pts.length && !dirty) return; dirty = pts.length > 0; g.clearRect(0, 0, c.w, c.h); g.strokeStyle = '#fff'; g.lineCap = 'round';
       for (var i = 1; i < pts.length; i++) {
         var a = pts[i - 1], b = pts[i]; if (a.gap) continue;
-        var k = 1 - (now - b.t) / life, w = R * 2 * Math.pow(k, .6) * clamp(1.15 - b.v * .12, .55, 1.1);
-        g.lineWidth = w; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
-        // dry bristles along the side of a quick stroke
-        if (b.v > .7) { var n = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2; g.lineWidth = Math.max(1, w * .05); for (var j = -1; j < 2; j += 2) { var o = w * (.58 + .06 * Math.sin(i * 1.7)) * j; g.beginPath(); g.moveTo(a.x + Math.cos(n) * o, a.y + Math.sin(n) * o); g.lineTo(b.x + Math.cos(n) * o, b.y + Math.sin(n) * o); g.stroke(); } }
+        var left = 1 - (now - b.t) / LIFE; g.lineWidth = Math.max(.6, b.w * Math.min(1, left * 2.2)); g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
       }
-      if (full > 0) edge(g, at.x * c.w, at.y * c.h, full * Math.hypot(c.w, c.h) * 1.12, 2 + full * 3);
     });
+  })();
+
+  /* ---------- the portrait: press it and red paint covers the photo, so only the drawn face stays. Press again to bring it back ---------- */
+  (function () {
+    var btn = $('.face-btn'), cv = $('.face-wipe'), c = fit(cv, 1.5), full = 0, want = 0, at = { x: .4, y: .33 };
+    btn.addEventListener('click', function (e) {
+      var r = cv.getBoundingClientRect(); at = e.detail ? { x: (e.clientX - r.left) / c.w, y: (e.clientY - r.top) / c.h } : { x: .4, y: .33 };
+      want = want ? 0 : 1; btn.setAttribute('aria-pressed', String(!!want)); $('.poster').classList.add('used'); if (calm) { full = want; paint(); }
+    });
+    function paint() {
+      var g = c.g; g.clearRect(0, 0, c.w, c.h); if (!full) return; g.fillStyle = red;
+      var r = full * Math.hypot(c.w, c.h) * 1.12, seed = 2 + full * 3; g.beginPath();
+      for (var i = 0; i <= 40; i++) { var a = i / 40 * TAU, q = r * (1 + .05 * Math.sin(a * 5 + seed) + .035 * Math.sin(a * 11 - seed * 2)); g.lineTo(at.x * c.w + Math.cos(a) * q, at.y * c.h + Math.sin(a) * q); }
+      g.fill();
+    }
+    c.redraw = paint;
+    loop(btn, function (t, dt) { if (full === want) return; full += (want - full) * Math.min(1, dt * 5); if (Math.abs(want - full) < .002) full = want; paint(); });
   })();
 
   /* ---------- the logos in the poster: loose things that fall, roll and can be thrown ---------- */
   (function () {
-    var box = $('.toys'), poster = $('.poster'); if (calm || !box) return;
+    var box = $('.toys'), poster = $('.poster'); if (!box) return;
+    var shelf = matchMedia('(max-width: 899px)').matches;
     var items = $$('li', box), B = [], W, H, R, floorPad, phone;
+    $$('.lead button').forEach(function (word) {
+      var names = word.dataset.toys.split(' '), mine = items.filter(function (li) { return names.indexOf($('a', li).hash.slice(1)) >= 0; }), off;
+      function call() {
+        clearTimeout(off); word.classList.add('on');
+        items.forEach(function (li) { li.classList.toggle('on', mine.indexOf(li) >= 0); });
+        B.forEach(function (b, i) { if (mine.indexOf(b.el) >= 0 && !b.hold) { b.vy = -780 - i * 40; b.w = (i % 2 ? 3 : -3); } });
+        off = setTimeout(rest, 1600);
+      }
+      function rest() { word.classList.remove('on'); items.forEach(function (li) { li.classList.remove('on'); }); }
+      word.addEventListener('click', call); word.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') call(); });
+    });
+    if (calm || shelf) return;
     function measure() {
-      phone = innerWidth < 900; box.classList.add('loose');
+      phone = innerWidth < 900; if (phone) return; box.classList.add('loose');
       var r = box.getBoundingClientRect(), f = $('.face').getBoundingClientRect();
       W = phone ? r.width : f.left - poster.getBoundingClientRect().left; H = r.height; floorPad = 12;
       R = clamp((phone ? W * .17 : Math.min(W * .15, H * .155)), 54, 128) / 2; box.style.setProperty('--toy', R * 2 + 'px');
@@ -119,6 +146,28 @@
       }
       B.forEach(function (b) { b.el.style.transform = 'translate(' + (b.x - R).toFixed(1) + 'px,' + (b.y - R).toFixed(1) + 'px) rotate(' + b.a.toFixed(3) + 'rad)'; });
     });
+  })();
+
+  /* ---------- between the parts: the next one grows to full width as it arrives, the old one steps back and dims ---------- */
+  if (!calm) (function () {
+    var scenes = $$('.scene'), list = [$('.poster')].concat(scenes, [$('.coffee')]), marks = [null].concat(scenes.map(function (s) { return s.previousElementSibling; }), [null]);
+    var stick = matchMedia('(min-width: 900px) and (min-height: 560px)'), tick = 0;
+    function draw() {
+      tick = 0; var vh = innerHeight;
+      var p = list.map(function (el, i) { return i ? clamp(1 - (marks[i] || el).getBoundingClientRect().top / vh, 0, 1) : 1; });
+      list.forEach(function (el, i) {
+        var e = 1 - Math.pow(1 - p[i], 2), side = (1 - e) * 9, round = (1 - e) * 70;
+        el.style.clipPath = i && p[i] > 0 && p[i] < 1 ? 'inset(0 ' + side.toFixed(2) + '% 0 ' + side.toFixed(2) + '% round ' + round.toFixed(1) + 'px ' + round.toFixed(1) + 'px 0 0)' : '';
+        if (p[i] > 0) el.style.setProperty('--in', e.toFixed(3));
+        var out = stick.matches && i < list.length - 1 ? p[i + 1] : 0;
+        el.style.transform = out > 0 && out < 1 ? 'scale(' + (1 - out * .1).toFixed(4) + ')' : '';
+        el.style.borderRadius = out > 0 && out < 1 ? (out * 48).toFixed(1) + 'px' : '';
+        el.style.setProperty('--out', out < 1 ? out.toFixed(3) : '0');
+        if (i < list.length - 1) el.style.opacity = stick.matches && out >= 1 ? '0' : '';
+      });
+    }
+    function ask() { if (!tick) tick = requestAnimationFrame(draw); }
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); draw();
   })();
 
   /* ---------- "New" lines, and the rail ---------- */
