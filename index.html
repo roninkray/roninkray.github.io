@@ -22,7 +22,7 @@
 <link rel="preload" href="assets/madefor-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/foot.css?v=6">
 <link rel="stylesheet" href="assets/tip.css?v=6">
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -111,6 +111,8 @@
     <p class="head">I make things<br>for <em>fun<svg viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 20C52 8 128 4 194 9C150 12 96 17 62 26"/></svg></em>.</p>
     <p class="lead">For my computer, my phone and my friends.</p>
   </div>
+
+  <canvas class="paint" aria-hidden="true"></canvas>
 
   <figure class="face">
     <div class="face-btn">
@@ -236,7 +238,22 @@
   <figcaption class="swipe" aria-hidden="true">Swipe across me to paint.</figcaption>
   </figure>
 
-  <p class="more"><a href="#dusk">Scroll<i aria-hidden="true"></i></a></p>
+  <a class="more" href="#dusk" aria-label="Scroll down to DUSK">
+    <svg viewBox="0 0 240 112" aria-hidden="true">
+      <defs>
+        <linearGradient id="pl" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#2B2E8E"/><stop offset=".5" stop-color="#8A52B8"/><stop offset="1" stop-color="#FFB089"/></linearGradient>
+        <path id="orb" d="M16 74a104 25 0 1 1 208 0a104 25 0 1 1-208 0"/>
+        <clipPath id="front"><rect x="-20" y="74" width="280" height="60"/></clipPath>
+        <clipPath id="backc"><path d="M-20-20h280v94h-280z"/></clipPath>
+      </defs>
+      <g transform="rotate(-7 120 74)"><use href="#orb" class="ring" clip-path="url(#backc)"/></g>
+      <circle class="globe" cx="120" cy="100" r="58" fill="url(#pl)"/>
+      <path class="chev" d="M108 63l12 11 12-11M108 76l12 11 12-11"/>
+      <g transform="rotate(-7 120 74)"><use href="#orb" class="ring" clip-path="url(#front)"/>
+        <text class="say-scroll"><textPath href="#orb" startOffset="0">SCROLL&#160;&#160;✦&#160;&#160;SCROLL&#160;&#160;✦&#160;&#160;SCROLL&#160;&#160;✦&#160;&#160;SCROLL&#160;&#160;✦&#160;&#160;SCROLL&#160;&#160;✦&#160;&#160;SCROLL&#160;&#160;✦&#160;&#160;SCROLL&#160;&#160;✦&#160;&#160;SCROLL&#160;&#160;✦&#160;&#160;<animate attributeName="startOffset" from="0" to="-107" dur="4s" repeatCount="indefinite"/></textPath></text>
+      </g>
+    </svg>
+  </a>
 
   <ul class="toys" aria-label="Things I’ve made">
     <li><a href="#dusk"><img src="assets/icon-dusk.svg" width="96" height="96" alt="" draggable="false"><span>DUSK</span></a></li>
@@ -301,10 +318,10 @@
     <p class="fresh"><b>New</b> UNTZ joined the shelf.</p>
     <p class="go"><a class="btn" href="https://untz.co.il/">Go to UNTZ</a><span id="kick-tip" class="tip">Hold the logo. It has sound.</span></p>
     <ul class="follow" aria-label="UNTZ elsewhere">
-      <li><a href="https://www.facebook.com/UNTZCREW/" target="_blank" rel="noopener">Facebook</a></li>
-      <li><a href="https://www.instagram.com/untz.co.il/" target="_blank" rel="noopener">Instagram</a></li>
-      <li><a href="https://soundcloud.com/untz-crew" target="_blank" rel="noopener">SoundCloud</a></li>
-      <li><a href="https://www.twitch.tv/untzcrew" target="_blank" rel="noopener">Twitch</a></li>
+      <li><a href="https://www.facebook.com/UNTZCREW/" target="_blank" rel="noopener" aria-label="UNTZ on Facebook" data-tip="UNTZ on Facebook"><i style="--i:url(social/facebook.png)"></i></a></li>
+      <li><a href="https://www.instagram.com/untz.co.il/" target="_blank" rel="noopener" aria-label="UNTZ on Instagram" data-tip="UNTZ on Instagram"><i style="--i:url(social/instagram.png)"></i></a></li>
+      <li><a href="https://soundcloud.com/untz-crew" target="_blank" rel="noopener" aria-label="UNTZ on SoundCloud" data-tip="UNTZ on SoundCloud"><i style="--i:url(social/soundcloud.svg)"></i></a></li>
+      <li><a href="https://www.twitch.tv/untzcrew" target="_blank" rel="noopener" aria-label="UNTZ on Twitch" data-tip="UNTZ on Twitch"><i style="--i:url(social/twitch.svg)"></i></a></li>
     </ul>
   </div>
 </section>
@@ -354,31 +371,76 @@
 
 <!-- ============ Portfolio, socials, suggestion box ============ -->
 <section class="meet" id="meet" aria-labelledby="h-meet">
-  <div class="meet-say">
-    <h2 id="h-meet">I design real<br>things too.</h2>
-    <p>Industrial and product design by Rōnin, and more about me.</p>
-    <p class="go"><a class="btn" href="https://roninkray.wixsite.com/portfolio" target="_blank" rel="noopener">See the portfolio</a></p>
-    <h3>Ask me anything</h3>
-    <ul class="follow">
-      <li><a href="https://www.instagram.com/roninkray/" target="_blank" rel="noopener">Instagram</a></li>
-      <li><a href="https://www.facebook.com/RonenKr/" target="_blank" rel="noopener">Facebook</a></li>
-      <li><a href="https://www.linkedin.com/in/roninkr/" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="mailto:RoninKray@Gmail.com">RoninKray@Gmail.com</a></li>
-    </ul>
+  <nav class="pill" aria-label="Portfolio">
+    <a href="https://roninkray.wixsite.com/portfolio" target="_blank" rel="noopener" aria-label="Portfolio home"><i class="mark"></i></a>
+    <a href="https://roninkray.wixsite.com/portfolio/products" target="_blank" rel="noopener">Products</a>
+    <a href="https://roninkray.wixsite.com/portfolio/projects" target="_blank" rel="noopener">Projects</a>
+    <a href="https://roninkray.wixsite.com/-portfolio/photography" target="_blank" rel="noopener">Photography</a>
+    <a href="https://roninkray.wixsite.com/-portfolio/art" target="_blank" rel="noopener">Art</a>
+    <a href="https://roninkray.wixsite.com/-portfolio/apparel" target="_blank" rel="noopener">Apparel</a>
+    <a href="https://roninkray.wixsite.com/portfolio/about" target="_blank" rel="noopener">About</a>
+  </nav>
+
+  <a class="bench" href="https://roninkray.wixsite.com/portfolio" target="_blank" rel="noopener" aria-label="Open the portfolio">
+    <img src="assets/folio/bench.webp" width="2000" height="740" alt="Rōnin’s product designs on a white desk, under a neon version of the logo and signature" loading="lazy">
+  </a>
+
+  <div class="meet-head">
+    <h2 id="h-meet">I design real things too.</h2>
+    <p>Industrial and product design by Rōnin.</p>
   </div>
 
-  <form class="idea" novalidate>
-    <h3>The suggestion box</h3>
-    <fieldset><legend>What should I make next?</legend>
-      <label><input type="radio" name="kind" value="Product" checked><span>A product</span></label>
-      <label><input type="radio" name="kind" value="Design"><span>A design</span></label>
-      <label><input type="radio" name="kind" value="Project"><span>A project</span></label>
-    </fieldset>
-    <div class="slip"><textarea name="text" rows="4" maxlength="1200" aria-label="Your idea" placeholder="I wish there was a thing that..."></textarea></div>
-    <div class="box"><i aria-hidden="true"></i><button class="drop" type="submit">Drop it in the box</button></div>
-    <p class="note" role="status">It opens in your email, ready to send.</p>
-    <p class="note alt" hidden><a href="mailto:RoninKray@Gmail.com">Open the email again</a><button type="button" class="copy">Copy it instead</button></p>
-  </form>
+  <div class="tiles">
+    <a class="tile t-rk" href="https://roninkray.wixsite.com/portfolio/rk23" target="_blank" rel="noopener">
+      <img src="assets/folio/products.webp" width="1100" height="513" alt="" loading="lazy">
+      <span><b>RK.23</b><small>Product design</small><em>Find out more &gt;</em></span>
+    </a>
+    <a class="tile t-pr" href="https://roninkray.wixsite.com/portfolio/projects" target="_blank" rel="noopener">
+      <img src="assets/folio/projects.webp" width="900" height="573" alt="" loading="lazy">
+      <span><b>Projects</b><small>Things with wires and light</small><em>Find out more &gt;</em></span>
+    </a>
+    <a class="tile t-ap" href="https://roninkray.wixsite.com/-portfolio/apparel" target="_blank" rel="noopener">
+      <img src="assets/folio/apparel.webp" width="800" height="337" alt="" loading="lazy">
+      <span><b>Apparel</b><small>Footwear and tops</small><em>Find out more &gt;</em></span>
+    </a>
+    <a class="tile t-ar" href="https://roninkray.wixsite.com/-portfolio/art" target="_blank" rel="noopener">
+      <img src="assets/folio/art.webp" width="730" height="444" alt="" loading="lazy">
+      <span><b>Art</b><small>Posters and paintings</small><em>Find out more &gt;</em></span>
+    </a>
+    <a class="tile t-ph" href="https://roninkray.wixsite.com/-portfolio/photography" target="_blank" rel="noopener">
+      <img src="assets/folio/photo.webp" width="600" height="739" alt="" loading="lazy">
+      <span><b>Photography</b><small>Portraits, nature, architecture</small><em>Find out more &gt;</em></span>
+    </a>
+  </div>
+  <p class="all"><a class="solid" href="https://roninkray.wixsite.com/portfolio" target="_blank" rel="noopener">See the whole portfolio</a></p>
+
+  <div class="talk">
+    <div class="hello">
+      <h3>Say hello</h3>
+      <p>For inquiries, ideas, or just to talk about a thing you saw here.</p>
+      <ul class="follow big-icons">
+        <li><a href="https://www.instagram.com/roninkray/" target="_blank" rel="noopener" aria-label="Instagram" data-tip="Instagram"><i style="--i:url(social/instagram.png)"></i></a></li>
+        <li><a href="https://www.facebook.com/RonenKr/" target="_blank" rel="noopener" aria-label="Facebook" data-tip="Facebook"><i style="--i:url(social/facebook.png)"></i></a></li>
+        <li><a href="https://www.linkedin.com/in/roninkr/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn"><i style="--i:url(social/linkedin.png)"></i></a></li>
+        <li><a href="mailto:RoninKray@Gmail.com" aria-label="Email" data-tip="Email"><i style="--i:url(social/email.png)"></i></a></li>
+      </ul>
+      <p class="mail"><a href="mailto:RoninKray@Gmail.com">RoninKray@Gmail.com</a></p>
+    </div>
+
+    <form class="idea" novalidate>
+      <h3>The suggestion box</h3>
+      <fieldset><legend>What should I make next?</legend>
+        <label><input type="radio" name="kind" value="Product" checked><span>A product</span></label>
+        <label><input type="radio" name="kind" value="Design"><span>A design</span></label>
+        <label><input type="radio" name="kind" value="Project"><span>A project</span></label>
+        <label><input type="radio" name="kind" value="Inquiry"><span>Inquiries</span></label>
+      </fieldset>
+      <div class="slip"><textarea name="text" rows="4" maxlength="1200" aria-label="Your message" placeholder="I wish there was a thing that..."></textarea></div>
+      <div class="box"><i aria-hidden="true"></i><button class="drop" type="submit">Drop it in the box</button></div>
+      <p class="note" role="status">It opens in your email, ready to send.</p>
+      <p class="note alt" hidden><a href="mailto:RoninKray@Gmail.com">Open the email again</a><button type="button" class="copy">Copy it instead</button></p>
+    </form>
+  </div>
 </section>
 </main>
 
@@ -397,6 +459,6 @@
 <a class="up" href="#top" aria-label="Back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg></a>
 
 <script src="assets/tip.js?v=6" defer></script>
-<script src="assets/site.js?v=8" defer></script>
+<script src="assets/site.js?v=9" defer></script>
 </body>
 </html>

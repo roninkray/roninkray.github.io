@@ -47,29 +47,36 @@
     loop(poster, function (t, dt) { var k = 1 - Math.exp(-dt * 6); x += (tx - x) * k; y += (ty - y) * k; mark.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px)'; });
   })();
 
-  /* ---------- your brush paints the photo red where you move, and only the drawn face stays. On a phone, swipe sideways ---------- */
+  /* ---------- your brush: deep red over the whole header, and across the photo, so only the drawn face stays clear. On a phone, swipe sideways ---------- */
   if (!calm) (function () {
-    var poster = $('.poster'), cv = $('.face-wipe'), c = fit(cv, 1.5), pts = [], dirty = false;
+    var poster = $('.poster'), back = fit($('.paint'), 1.5), wipe = $('.face-wipe'), top = fit(wipe, 1.5), face = $('.face'), pts = [], dirty = false;
     poster.addEventListener('pointermove', function (e) {
-      var r = cv.getBoundingClientRect(), p = { x: e.clientX - r.left, y: e.clientY - r.top }, l = pts[pts.length - 1];
-      if (l && !l.gap && Math.hypot(p.x - l.x, p.y - l.y) < 5) return;
-      p.t = performance.now(); p.v = l && !l.gap ? Math.hypot(p.x - l.x, p.y - l.y) / Math.max(8, p.t - l.t) : 0; pts.push(p); if (pts.length > 90) pts.shift();
+      var r = poster.getBoundingClientRect(), p = { x: e.clientX - r.left, y: e.clientY - r.top }, l = pts[pts.length - 1];
+      if (l && !l.gap) { var d = Math.hypot(p.x - l.x, p.y - l.y); if (d < 5) return; if (d > 220) l.gap = true; }
+      p.t = performance.now(); p.v = l && !l.gap ? Math.hypot(p.x - l.x, p.y - l.y) / Math.max(8, p.t - l.t) : 0; pts.push(p); if (pts.length > 140) pts.shift();
       if (pts.length > 6) poster.classList.add('used');
     });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (n) { poster.addEventListener(n, function (e) { if (pts.length && (n !== 'pointerup' || e.pointerType === 'touch')) pts[pts.length - 1].gap = true; }); });
-    loop(poster, function () {
-      var g = c.g, now = performance.now(), life = 1500;
-      while (pts.length && now - pts[0].t > life) pts.shift();
-      if (!pts.length && !dirty) return;
-      g.clearRect(0, 0, c.w, c.h); g.strokeStyle = red; g.lineCap = 'round'; dirty = pts.length > 0;
-      var R = c.w * .115;
+    function paint(g, dx, dy, R, now, life) {
+      g.save(); g.translate(dx, dy); g.strokeStyle = '#7E1407'; g.lineCap = 'round';
       for (var i = 1; i < pts.length; i++) {
         var a = pts[i - 1], b = pts[i]; if (a.gap) continue;
-        var k = 1 - (now - b.t) / life, w = R * 2 * Math.pow(k, .6) * clamp(1.15 - b.v * .12, .55, 1.1);
+        var k = Math.max(0, 1 - (now - b.t) / life), w = R * 2 * Math.pow(k, .6) * clamp(1.15 - b.v * .12, .55, 1.1); if (w < .5) continue;
         g.lineWidth = w; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
         // dry bristles along the side of a quick stroke
         if (b.v > .7) { var n = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2; g.lineWidth = Math.max(1, w * .05); for (var j = -1; j < 2; j += 2) { var o = w * (.58 + .06 * Math.sin(i * 1.7)) * j; g.beginPath(); g.moveTo(a.x + Math.cos(n) * o, a.y + Math.sin(n) * o); g.lineTo(b.x + Math.cos(n) * o, b.y + Math.sin(n) * o); g.stroke(); } }
       }
+      g.restore();
+    }
+    loop(poster, function () {
+      var now = performance.now(), life = 1500;
+      while (pts.length && now - pts[0].t > life) pts.shift();
+      if (!pts.length && !dirty) return;
+      dirty = pts.length > 0;
+      var P = poster.getBoundingClientRect(), W = wipe.getBoundingClientRect(), s = W.width / (top.w || 1), R = clamp(face.offsetWidth * .085, 30, 62);
+      back.g.clearRect(0, 0, back.w, back.h); top.g.clearRect(0, 0, top.w, top.h);
+      paint(back.g, 0, 0, R, now, life);
+      paint(top.g, (P.left - W.left) / s, (P.top - W.top) / s, R, now, life);
     });
   })();
 
@@ -99,7 +106,7 @@
     function measure() {
       phone = innerWidth < 900; if (phone) return; box.classList.add('loose');
       var r = box.getBoundingClientRect(), f = $('.face').getBoundingClientRect();
-      W = phone ? r.width : f.left - poster.getBoundingClientRect().left; H = r.height; floorPad = phone ? 12 : 52;
+      W = phone ? r.width : f.left - poster.getBoundingClientRect().left; H = r.height; floorPad = phone ? 12 : $('.more').offsetHeight * .9 + 8;
       R = clamp((phone ? W * .17 : Math.min(W * .15, H * .155)), 54, 128) / 2; box.style.setProperty('--toy', R * 2 + 'px');
     }
     measure();
@@ -321,11 +328,18 @@
     if (calm) draw(20); else loop(s, function (t, dt) { snow -= dt; draw(Date.now() / 1000 % 36000); });
   })();
 
+  var words = $('.say-scroll textPath'), turn = $('animate', words);
+  // one turn of the orbit is exactly one "SCROLL", whatever size the letters are
+  function orbit() { var one = words.getComputedTextLength() / 8; if (one) turn.setAttribute('to', String(-one)); }
+  if (document.fonts) document.fonts.ready.then(orbit); addEventListener('resize', orbit);
+  if (calm && $('.more svg').pauseAnimations) $('.more svg').pauseAnimations();
+  var meet = $('.meet'); if (!calm) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { meet.classList.add('in'); o.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' }).observe(meet);
+
   /* ---------- back to the top, and the scroll hint ---------- */
   (function () {
     var up = $('.up'), poster = $('.poster');
     var last = scrollY, back = false, small = matchMedia('(max-width: 899px)');
-    function see() { var y = scrollY, end = y + innerHeight > document.documentElement.scrollHeight - 80; if (Math.abs(y - last) > 4) { back = y < last; last = y; } up.classList.toggle('on', y > innerHeight * .7 && (!small.matches || back || end)); poster.classList.toggle('gone', y > 40); }
+    function see() { var y = scrollY, end = y + innerHeight > document.documentElement.scrollHeight - 80; if (Math.abs(y - last) > 4) { back = y < last; last = y; } up.classList.toggle('on', y > innerHeight * .7 && (!small.matches || back || end)); poster.classList.toggle('gone', y > innerHeight * .45); poster.style.setProperty('--lift', (calm ? 0 : -Math.min(y * .35, 120)) + 'px'); }
     addEventListener('scroll', see, { passive: true }); addEventListener('resize', see); see();
   })();
 
@@ -335,15 +349,21 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var idea = area.value.trim(), kind = $('input:checked', form).value;
-      if (!idea) { note.textContent = 'Write your idea on the slip first.'; area.focus(); return; }
+      if (!idea) { note.textContent = 'Write something on the slip first.'; area.focus(); return; }
       text = idea;
-      var url = 'mailto:RoninKray@Gmail.com?subject=' + encodeURIComponent('Suggestion: a new ' + kind.toLowerCase()) + '&body=' + encodeURIComponent(idea);
+      var url = 'mailto:RoninKray@Gmail.com?subject=' + encodeURIComponent(kind === 'Inquiry' ? 'Inquiry' : 'Suggestion: a new ' + kind.toLowerCase()) + '&body=' + encodeURIComponent(idea);
       $('a', alt).href = url;
       clearTimeout(wait); form.classList.remove('dropping'); form.offsetWidth; form.classList.add('dropping');
       wait = setTimeout(function () {
         note.textContent = 'Your email app is opening. Press send there.'; alt.hidden = false; location.href = url;
         setTimeout(function () { form.classList.remove('dropping'); }, 900);
       }, calm ? 0 : 900);
+    });
+    form.addEventListener('change', function () {
+      var ask = $('input:checked', form).value === 'Inquiry';
+      $('legend', form).textContent = ask ? 'What would you like to ask?' : 'What should I make next?';
+      area.placeholder = ask ? 'Hi Rōnin, I wanted to ask...' : 'I wish there was a thing that...';
+      if (!area.value.trim()) note.textContent = 'It opens in your email, ready to send.';
     });
     $('.copy', form).addEventListener('click', function () {
       var b = this, all = 'To: RoninKray@Gmail.com\n\n' + text;
