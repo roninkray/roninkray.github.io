@@ -292,3 +292,24 @@ html:not(.js) .away .copy { margin-inline: auto; }
 @media (max-width: 999px) { .first { padding: 14px 18px 16px; } .first h3 { font-size: 20px; } }
 .top .act { color: var(--on-ink); }
 @media (min-width: 1600px) { .act { font-size: clamp(15px, .92vw, 23px); } }
+
+/* ---------- this page, on your own phone (computers only) ---------- */
+.own { --page: #fff; display: grid; grid-template-columns: clamp(300px, 27vw, 600px) auto; justify-content: space-between; align-items: center; gap: 50px; padding: clamp(70px, 11vh, 130px) clamp(40px, 4.5vw, 120px) 0; overflow: clip; }
+.own .copy { padding-bottom: clamp(70px, 11vh, 130px); }
+.hop { zoom: var(--k, 1); position: relative; width: 720px; height: 400px; }
+.hop .swing path { stroke-width: 9; } .hop .run { stroke-dasharray: 1; stroke-dashoffset: 1; } .own.in .hop .run { stroke-dashoffset: 0; }
+:is(.hop, .treat) .dot { transform: scale(0); transition: transform .45s cubic-bezier(.3, 1.6, .5, 1) 1.2s; } :is(.own, .treat).in .dot { transform: none; }
+.qr { position: absolute; left: 0; top: 136px; width: var(--qr, 240px); height: var(--qr, 240px); }
+.there { position: absolute; left: 440px; top: 84px; width: 270px; height: 400px; padding: 8px 8px 0; border-radius: 42px 42px 0 0; background: linear-gradient(var(--bg) 0 0) 8px 8px / 254px 400px no-repeat, #15181b; box-shadow: var(--shadow); }
+.there .sb { padding-top: 6px; } .there-in { padding: 10px 20px; opacity: 0; transition: opacity .5s 1.45s; } .own.in .there-in, html:not(.js) .there-in { opacity: 1; }
+.there b { display: flex; align-items: center; gap: 9px; font-weight: 650; font-size: 16px; } .there strong { display: block; margin-top: 20px; font: 640 27px/1.08 "Segoe UI Variable Display", system-ui, sans-serif; letter-spacing: -.028em; } .there p { margin-top: 10px; font-size: 14px; color: var(--soft); } .there i { display: grid; place-items: center; min-height: 46px; margin-top: 16px; border-radius: 13px; background: #ff6a3a; color: #15181b; font: 650 14px system-ui, sans-serif; }
+@media (max-width: 999px), (hover: none) and (pointer: coarse) { .own { display: none; } }
+
+/* ---------- a coffee ---------- */
+.treat { --pad: clamp(40px, 9vw, 240px); display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: end; column-gap: clamp(60px, 9vw, 200px); padding: 170px var(--pad) 90px; overflow: clip; border-top: 1px solid var(--line); }
+.treat .copy { align-self: center; } .treat .say { max-width: 22em; }
+.treat .run { stroke: #fff; } .treat.in .run { stroke-dashoffset: 0; }
+.me { width: 66px; height: 110px; background: var(--ink); -webkit-mask: url(../assets/ronin-mark.svg) center / contain no-repeat; mask: url(../assets/ronin-mark.svg) center / contain no-repeat; }
+.till { position: relative; width: 356px; max-width: 100%; padding: 8px 8px 14px; border-radius: 44px; background: #121212; box-shadow: inset 0 0 0 8px #050607, 0 0 0 1.500px var(--rim), var(--shadow); }
+.till .sb { padding-top: 8px; } .till .kofi-crop { border-radius: 0; } .till .kofi-wait { color: var(--soft); } .till .kofi-alt { margin: 10px 0 8px; color: var(--soft); }
+@media (max-width: 999px) { .treat { display: flex; flex-direction: column; align-items: center; padding: 72px 8px 56px; } .treat .copy { align-self: center; padding-inline: 12px; margin-bottom: 34px; } .treat .swing, .me { display: none; } }

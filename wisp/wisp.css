@@ -245,3 +245,9 @@ h1 { font-size: clamp(46px, 6.7vw, 124px); line-height: .98; letter-spacing: -.0
   .pack { padding: 14px; border-radius: 28px; } .looks button { padding: 10px 12px; } .starts a { display: grid; gap: 1px; } .starts span { text-align: left; } .facts { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
+
+/* ---------- coffee: Ko-fi's panel, on the lounge's glass ---------- */
+.round-on { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 48px clamp(40px, 8vw, 150px); padding: clamp(60px, 8vw, 130px) var(--gx); }
+.round-on .kofi-crop { background: var(--card); box-shadow: var(--rim), 0 0 120px rgb(185 166 255 / .16); border-radius: 26px; }
+.round-on .kofi-alt { color: var(--faint); }
+@media (max-width: 820px) { .round-on { grid-template-columns: minmax(0, 1fr); } .round-on .kofi { justify-self: center; } }

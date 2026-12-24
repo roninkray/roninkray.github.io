@@ -1,4 +1,4 @@
-/* Rōnin TV's page. One dark room, one television. Colours come from the app's dashboard and its icon. */
+/* Homemade TV's page. One dark room, one television. Colours come from the app's dashboard and its icon. */
 @font-face { font-family: "TVText"; src: url(../assets/madefor-latin.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
 @font-face { font-family: "TVText"; src: url(macron.woff2) format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+014C-014D; }
 :root { --bg: #0b0d12; --bg-2: #0f1219; --panel: #141821; --panel-2: #1a1f2b; --panel-3: #222838; --line: #252b3a; --line-2: #3a4560;
@@ -103,6 +103,19 @@ h3 { margin: 44px 0 16px; font-size: 22px; letter-spacing: -.02em; }
 .power:active { transform: translate(-50%, calc(-50% + 2px)); box-shadow: 0 1px 0 #09080b; }
 .off .power { color: #8b8794; }
 
+/* the sleep timer: a key on the chin of the set, three lamps, and a room that goes dim with it */
+.doze { position: absolute; left: 87.4%; top: 86.7%; width: 12.400%; aspect-ratio: 2.5; transform: translate(-50%, -50%); pointer-events: auto; cursor: pointer; padding: 0; display: grid; place-items: center; border: 1px solid #5c4a34; border-radius: 9px; background: linear-gradient(#f6eedd, #d8ccb4); color: #4a2a22; box-shadow: 0 3px 0 #6f1b27, inset 0 1px 0 #fff; }
+.doze svg { height: 62%; } .doze::before { content: ""; position: absolute; inset: -7px -6px; }
+.doze:active, .doze.lit { transform: translate(-50%, calc(-50% + 2px)); box-shadow: 0 1px 0 #6f1b27, inset 0 1px 0 #fff; } .doze.lit { color: #c2410c; }
+.doze:focus-visible { outline-offset: 5px; }
+.lamps circle { fill: #5a1820; stroke: #ffc59e; stroke-opacity: .55; stroke-width: 2; } .lamps .lit { fill: #ffd98a; stroke: #fff3d6; stroke-opacity: 1; filter: drop-shadow(0 0 7px #ffb547); }
+html { transition: background-color 1.2s; } .copy, .top, .rf, .coffee { transition: filter 1.2s; } .wall, .glow { transition: opacity 1.2s; } .cab { transition: filter 1.2s; }
+.sleepy { --bg: #040507; --muted: #c2c8d8; } .sleepy :is(.copy, .top, .rf, .coffee) { filter: brightness(.72); } .sleepy .wall { opacity: .14; }
+.late :is(.copy, .top, .rf, .coffee) { filter: brightness(.6); transition-duration: 20s; } .late .wall { opacity: .04; transition-duration: 20s; } .late .glow { opacity: .45; transition-duration: 20s; }
+.late .slept .cab { filter: brightness(.5); } .late .slept .glow { opacity: 0; transition-duration: 1.2s; }
+.slept .scr canvas { animation: doze 2.6s forwards; }
+@keyframes doze { 0% { animation-timing-function: cubic-bezier(.5, 0, .9, .4); } 11% { transform: scale(1, .008); filter: brightness(3); } 20% { transform: scale(.024, .03); filter: brightness(5); border-radius: 50%; opacity: 1; } 72% { transform: scale(.018, .023); filter: brightness(4); border-radius: 50%; opacity: .85; } 100% { transform: scale(.004); filter: brightness(3); border-radius: 50%; opacity: 0; } }
+
 /* ── the app's own pieces ── */
 .air { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 24px; max-width: 560px; }
 .ch { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; width: 100%; padding: 9px; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; transition: background .15s, border-color .15s; }
@@ -204,9 +217,26 @@ ol.steps { counter-reset: s; } .js .steps button[data-step]::before { counter-in
 
 .rf { --rf-hot: #ff6a45; position: relative; z-index: 4; background: var(--bg); border-top: 1px solid var(--line); color: var(--text); }
 
+/* ── the coin box, on a shelf of its own ── */
+.coffee { position: relative; z-index: 4; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: end; column-gap: clamp(24px, 3.5vw, 64px); padding: 96px var(--pad) 0; overflow: clip; background: var(--bg); }
+.coffee::before { content: ""; position: absolute; right: -4%; top: -6%; width: 74%; height: 112%; opacity: .55; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='104'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.17' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M39 35a17 17 0 1 1 0-18'/%3E%3Cpath d='M85 87a17 17 0 1 1 0-18'/%3E%3C/g%3E%3C/svg%3E") center / 92px auto; -webkit-mask: radial-gradient(closest-side, #000 20%, transparent 94%); mask: radial-gradient(closest-side, #000 20%, transparent 94%); }
+.coffee > * { position: relative; }
+.coffee-say { align-self: center; max-width: 30em; padding-bottom: 40px; } .coffee-say p { margin: 18px 0 0; max-width: 27em; text-wrap: pretty; color: #d3d5dc; font-size: clamp(17px, 1.25vw, 21px); }
+.coinbox { width: 368px; max-width: 100%; padding: 0 14px 12px; border-radius: 34px 34px 20px 20px; background: linear-gradient(#ff8350, #f96a41 9%, #e24e3b 66%, #a92f35); box-shadow: inset 0 4px 1px rgba(255, 197, 158, .8), inset 0 -7px 0 rgba(111, 27, 39, .5), 0 14px 30px -6px #000; }
+.slot { display: block; width: calc(100% + 28px); margin: 0 -14px; padding-top: 8px; }
+.coin { transition: transform .5s cubic-bezier(.5, 0, .8, .4); } .coinbox:hover .coin { transform: translateY(26px); }
+.coinbox .kofi { margin-inline: auto; } .coinbox .kofi-crop { border-radius: 22px; box-shadow: 0 0 0 5px #17161c, 0 0 0 7px #e9ddc6; margin-top: 6px; }
+.coinbox .kofi-wait { color: #a9b0c2; } .coinbox .kofi-alt { margin: 17px 0 2px; color: #fff; }
+.mug { width: clamp(120px, 11vw, 170px); display: block; margin-bottom: -3px; }
+.steam path { animation: steam 4.4s ease-in-out infinite alternate; } .steam path + path { animation-delay: -2.1s; } @keyframes steam { from { transform: translateY(6px); opacity: .5; } to { transform: translateY(-7px); } }
+.ledge { grid-column: 1 / -1; height: 24px; margin: 0 calc(var(--pad) * -1) 76px; background: linear-gradient(#7a4b33, #4b2c20 22%, #2a1913); border-top: 2px solid #8d5d40; box-shadow: 0 16px 26px #000; }
+@media (max-width: 999.9px) { .coffee { grid-template-columns: minmax(0, auto) auto; justify-content: center; padding-top: 64px; } .coffee-say { grid-column: 1 / -1; justify-self: start; padding-bottom: 32px; } .ledge { margin-bottom: 48px; } }
+@media (max-width: 640px) { .coffee { grid-template-columns: minmax(0, 1fr); padding-inline: 10px; } .coffee-say { padding-inline: 10px; } .coinbox { justify-self: center; padding-inline: 9px; border-radius: 30px 30px 18px 18px; } .slot { width: calc(100% + 18px); margin: 0 -9px; } .mug { display: none; } .ledge { margin-inline: -10px; } }
+
 /* ── wide: the set hangs in the room and drifts from spot to spot ── */
 @media (min-width: 1000px) {
-  .js .stage { position: sticky; top: 0; height: 100vh; margin-bottom: -100vh; overflow: hidden; }
+  .hall { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .js .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
   .js .set { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
   html:not(.js) .stage { position: absolute; right: 4vw; top: 90px; }
   .sec { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 4.5vw, 90px); align-items: start; min-height: 112vh; padding: 0 var(--pad); }
@@ -230,6 +260,7 @@ ol.steps { counter-reset: s; } .js .steps button[data-step]::before { counter-in
 @media (max-width: 999.9px) {
   .top { position: relative; padding-top: 10px; padding-bottom: 6px; gap: 18px; }
   .top .top-get { display: none; } .top a { white-space: nowrap; } .top-back { margin-left: auto; }
+  .hall { display: contents; }
   .stage { --W: min(100vw - 20px, 520px, 62vh); position: sticky; top: calc(var(--W) * -.155); display: flex; justify-content: center; background: linear-gradient(var(--bg) 92%, rgba(11, 13, 18, 0)); overflow-x: clip; padding: 8px 0 12px; }
   .set { --B: var(--W); }
   .wall, .glow, .brackets { display: none; }
@@ -241,6 +272,7 @@ ol.steps { counter-reset: s; } .js .steps button[data-step]::before { counter-in
   .knob-ch { top: 29.5%; width: 14.4%; } .knob-vol { top: 50.5%; width: 13%; } .power { top: 69.5%; width: 13.2%; aspect-ratio: 1.08; }
   .power::after, .knob-vol i { } 
   .power::before { content: ""; position: absolute; inset: -4px -6px; }
+  .doze { width: 15.500%; aspect-ratio: 2.3; border-radius: 7px; } .doze::before { inset: -11px -8px; } .lamps circle { transform: translateY(14px); r: 9px; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card { grid-template-columns: 50px minmax(0, 1fr); gap: 4px 11px; } .card canvas { width: 50px; height: 67px; grid-row: auto; } .card b { font-size: 15px; }
   .freq { grid-column: 1 / -1; justify-content: space-between; margin: 2px -5px -5px; display: none; } .card.in .freq { display: flex; }

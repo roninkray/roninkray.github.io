@@ -11,7 +11,7 @@ Rōnin's personal site, https://roninkray.github.io/ (repository `roninkray/roni
 - `ronin-mark.svg` the logo (one path), `ronin-sign.svg` the signature (used as the name). `ronin-icon.png`, `ronin-touch.png` the tab and home-screen icons.
 - `icon-*.svg/png`, `touch-*.png`: the app icons, one matching set. Use only these.
 - `foot.css` + `foot-snippet.html`: the footer every page ends with.
-- `portrait.jpg` (computers), `portrait-m.jpg` (phones). Photo: Shibari.in.trance; keep the credit on the page.
+- `me.webp` (computers), `me-m.webp` (phones): the cut-out photo. The logo (mirrored) and the pen paths in index.html are fitted to it by a script; a new photo needs a new fit.
 - `social.jpg`: the picture link previews show (1200×630).
 - Fonts: Wix Madefor Text everywhere, Syne only for the word DUSK, Onest for WISP (`FONTS.txt`).
 

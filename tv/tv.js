@@ -1,4 +1,4 @@
-/* Rōnin TV's page: the clock, the set, and the parts of the app you can try. */
+/* Homemade TV's page: the clock, the set, and the parts of the app you can try. */
 (function () {
 "use strict";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -15,7 +15,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
    Weights and "never the same show twice in a row" are scheduler.py's rules. */
 const LEVELS = ["Rarely", "Less", "Normal", "More", "Lots"], WEIGHTS = [.25, .5, 1, 2, 4];
 const station = {
-  brand: "Rōnin TV",
+  brand: "Homemade TV",
   level: Object.fromEntries(SHOWS.map(s => [s.id, 2])),
   channels: [
     { no: 1, name: "Saturday Morning", shows: ["snail", "olga"] },
@@ -98,7 +98,7 @@ function drawLogo(c, S, no, name, pill, k = 1) {   // k: how much of the ring ha
 
 /* ── the set ── */
 const set = $("#set"), stage = $("#stage"), tvc = $("#tv"), cx = tvc.getContext("2d", { alpha: false }), pen = new Pen(cx);
-const tv = { on: true, ch: 1, vol: 0, mode: "tv", free: false, switched: -9, osd: 0, volAt: -9, note: "", noteAt: -9, left: {}, offAt: 0, ang: 0, frac: 0 };
+const tv = { on: true, ch: 1, vol: 0, mode: "tv", free: false, switched: -9, osd: 0, volAt: -9, note: "", noteAt: -9, left: {}, offAt: 0, sleep: 0, sleepEnd: 0, sleepAt: -9, asleep: false, ang: 0, frac: 0 };
 const live = $("#live"), say = s => { live.textContent = s; };
 const osd = () => performance.now() / 1000;
 const NOISE = [0, 1, 2, 3].map(() => { const c = document.createElement("canvas"); c.width = 160; c.height = 120; const d = c.getContext("2d"), im = d.createImageData(160, 120); for (let i = 0; i < im.data.length; i += 4) { const v = 42 + Math.random() * 92; im.data[i] = v; im.data[i + 1] = v; im.data[i + 2] = v + 8; im.data[i + 3] = 255; } d.putImageData(im, 0, 0); return c; });
@@ -202,6 +202,14 @@ function picture() {
   }
   if ((mode === "tv" || mode === "mine") && o - tv.noteAt < 4.6 && sw > .34) { p.k = 5; const w = Math.min(590, p.measure(tv.note.toUpperCase(), 18)) + 44; p.box(320 - w / 2, 352, w, 50, "#FFB547"); p.text(tv.note, 320, 368, 18, INK, { align: "center", max: 560 }); }
   if (o - tv.volAt < 2) { p.frame(t); p.wash("rgba(10,10,14,.72)", 24, 26, 292, 48); p.text("Vol", 38, 41, 18, "#fff"); for (let i = 0; i < 10; i++) p.wash(i < tv.vol ? "#FFB547" : "rgba(255,255,255,.22)", 104 + i * 20, 38, 13, 24); }
+  sleepNote(p, t);
+}
+
+/* the sleep timer's writing, over whatever is on */
+function sleepNote(p, t) {
+  const left = Math.ceil(tv.sleepEnd - t), last = tv.sleepEnd && left <= 10; if (!last && osd() - tv.sleepAt > 4) return;
+  const y = osd() - tv.volAt < 2 ? 82 : 20, a = last ? "Sleep 0:" + String(Math.max(0, left)).padStart(2, "0") : tv.sleep ? "Sleep " + tv.sleep : "Sleep off", b = tv.sleep && !last ? "Off at " + hm(tv.sleepEnd) : "";
+  p.frame(t); p.wash("rgba(10,10,14,.94)", 22, y, Math.max(214, p.measure(a.toUpperCase(), 32), p.measure(b.toUpperCase(), 18)) + 36, b ? 92 : 62); p.text(a, 40, y + 15, 32, "#FFB547", { w: 5.4 }); if (b) p.text(b, 40, y + 60, 18, "#fff");
 }
 
 /* the light it throws on the wall */
@@ -220,7 +228,7 @@ function tune(n, dir, quiet) {
   if (n === tv.ch && !quiet) { tv.osd = o + 3; return; }
   const away = tv.left[n] ? now() - tv.left[n] : 0; tv.left[tv.ch] = now();
   tv.ang += (((n - tv.ch) * 72 + 540) % 360 - 180) || 0; tv.ch = n; tv.switched = o; tv.osd = o + 4; tv.noteAt = -9;
-  if (!tv.on) power(true, true);
+  if (!tv.on && !(quiet && tv.asleep)) power(true, true);   // scrolling past doesn't wake a set that fell asleep
   const a = airing(chan(n), now());
   if (!quiet && away > 2.5 && a) { tv.note = away < 100 ? "You missed " + Math.round(away) + " seconds" : "You missed " + Math.round(away / 60) + " minutes"; tv.noteAt = o; done("#try-live"); say(tv.note + " of channel " + n + "."); }
   if (!quiet) { tv.free = tv.mode !== "tv" && tv.mode !== "mine" ; done("#try-hero"); }
@@ -231,12 +239,30 @@ function step(d) {
   if (tv.on && tv.mode === "connect" && link.step === 2 && !tv.free) { const n = (tv.ch + d + 3) % 4 + 1; tv.ang += d * 72; tv.ch = n; sound.click(); turnKnobs(); return; }
   tune(tv.ch + d, d);
 }
-function volume(v) { v = clamp(Math.round(v), 0, 10); if (v !== tv.vol) { tv.vol = v; turnKnobs(); } tv.volAt = osd(); sound.volume(); }
+function volume(v) { if (tv.asleep) power(true, true); v = clamp(Math.round(v), 0, 10); if (v !== tv.vol) { tv.vol = v; turnKnobs(); } tv.volAt = osd(); sound.volume(); }
 function power(on, silent) {
-  if (tv.on === on) return; tv.on = on; set.classList.toggle("off", !on); set.classList.toggle("on", on); kp.setAttribute("aria-pressed", on); sound.click(); sound.volume();
+  if (tv.on === on) return; tv.on = on; tv.asleep = false; setSleep(0); tv.sleepAt = -9; set.classList.remove("slept"); set.classList.toggle("off", !on); set.classList.toggle("on", on); kp.setAttribute("aria-pressed", on); sound.click(); sound.volume();
   if (!on) tv.offAt = now(); else if (!silent) { const s = Math.round(now() - tv.offAt); tv.osd = osd() + 4; if (s > 1 && airing(chan(tv.ch), now())) { tv.note = "Off for " + (s < 100 ? s + (s === 1 ? " second" : " seconds") : Math.round(s / 60) + " minutes") + ". It carried on"; tv.noteAt = osd() + .3; } }
   say(on ? "Television on." : "Television off. The channels carry on.");
 }
+/* the sleep timer: off, 15, 30, 60. It's a real one, so it goes by the clock even when this tab is in the background */
+const ks = $("#k-sleep"), lamps = $$(".lamps circle"), room = document.documentElement.classList, NAPS = [0, 15, 30, 60];
+function setSleep(min) {
+  tv.sleep = min; tv.sleepEnd = min ? now() + min * 60 : 0; tv.sleepAt = osd(); room.toggle("sleepy", !!min); room.remove("late");
+  lamps.forEach((l, i) => l.classList.toggle("lit", NAPS[i + 1] === min)); ks.classList.toggle("lit", !!min); ks.setAttribute("aria-label", "Sleep timer, " + (min ? min + " minutes" : "off"));
+}
+ks.addEventListener("click", () => {
+  if (tv.asleep) { power(true); return; }
+  const min = tv.on ? NAPS[(NAPS.indexOf(tv.sleep) + 1) % 4] : 15; if (!tv.on) power(true, true);
+  setSleep(min); sound.click(); done("#try-sleep"); say(min ? "Sleep timer set to " + min + " minutes." : "Sleep timer off."); if (calm.matches) picture();
+});
+function nod() {
+  const left = tv.sleepEnd - now(); if (left < 60) room.add("late"); if (left > 0) return;
+  power(false); tv.asleep = true; room.add("sleepy", "late"); set.classList.add("slept"); say("The sleep timer switched the television off. Press anything to wake it.");
+}
+document.addEventListener("click", () => { if (tv.asleep) power(true); });
+document.addEventListener("keydown", e => { if (tv.asleep && e.key === "Escape") power(true); });
+
 function knob(el, get, opts) {
   let from, last, acc, moved, start;
   const angle = e => { const r = el.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
@@ -258,7 +284,7 @@ const done = s => $(s) && $(s).classList.add("done");
 const sound = (() => {
   let ac, out, timer, next = 0;
   const open = () => { if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return false; ac = new A(); out = ac.createGain(); out.gain.value = 0; const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2300; out.connect(lp).connect(ac.destination); } if (ac.state === "suspended") ac.resume(); return true; };
-  const level = () => tv.on && !document.hidden && shown ? Math.pow(tv.vol / 10, 1.6) * .32 : 0;
+  const level = () => tv.on && !document.hidden && shown ? Math.pow(tv.vol / 10, 1.6) * .32 * (tv.sleepEnd ? clamp((tv.sleepEnd - now()) / 30, 0, 1) : 1) : 0;   // it goes quiet before it goes off
   function pump() {
     if (!ac || !level()) return; const a = airing(chan(tv.ch), now()), m = tv.free ? "tv" : tv.mode; if (!a || (m !== "tv" && m !== "mine")) return;
     const [bpm, wave, notes] = byId[a.show].tune, len = 30 / bpm, lead = now() + .22; let i = Math.ceil((Math.max(next, now()) - a.start) / len);
@@ -377,12 +403,13 @@ $("#addr-go").onclick = () => { clearInterval(typing); let i = 0; addr.value = "
 
 /* ── download, or send the link from a phone ── */
 $$("[data-dl]").forEach(a => a.addEventListener("click", () => { const g = a.closest("[data-get]"); setTimeout(() => { $(".get-before", g).hidden = true; if (!$(".after", g)) { g.append($("#t-after").content.cloneNode(true)); $("[data-more]", g).onclick = e => { e.target.hidden = true; const r = $("[data-run]", g); r.hidden = false; r.focus(); }; $("[data-run]", g).onclick = e => { e.target.hidden = true; $(".smart-ok", g).hidden = false; $(".after", g).focus({ preventScroll: true }); }; } const w = $(".after", g); w.focus({ preventScroll: true }); g.closest(".hero") && $("#try-hero").remove(); }, 60); }));
-$$("[data-send]").forEach(b => b.addEventListener("click", async () => { const url = "https://roninkray.github.io/tv/", old = "Send the link to my computer"; if (navigator.share) { try { await navigator.share({ title: "Rōnin TV", text: "A TV station for my computer", url }); } catch (e) {} return; } try { await navigator.clipboard.writeText(url); b.textContent = "Link copied"; } catch (e) { b.textContent = url.slice(8); } say("Link copied"); setTimeout(() => { b.textContent = old; }, 4000); }));
+$$("[data-send]").forEach(b => b.addEventListener("click", async () => { const url = "https://roninkray.github.io/tv/", old = "Send the link to my computer"; if (navigator.share) { try { await navigator.share({ title: "Homemade TV", text: "A TV station for my computer", url }); } catch (e) {} return; } try { await navigator.clipboard.writeText(url); b.textContent = "Link copied"; } catch (e) { b.textContent = url.slice(8); } say("Link copied"); setTimeout(() => { b.textContent = old; }, 4000); }));
 
 /* ── go ── */
 let lastPic = 0, lastLight = 0, lastSec = -1e4, lastMini = 0, lastStrip = 0;
 function frame(ms) {
   requestAnimationFrame(frame); if (document.hidden) return;
+  if (tv.sleepEnd) nod();
   const still = calm.matches ? 1000 : 40;
   if (shown && ms - lastPic > still - 4) { lastPic = ms; if (tv.on || osd() - tv.switched < .5) picture(); }
   if (shown && ms - lastLight > 90) { lastLight = ms; light(); }
@@ -392,5 +419,5 @@ function frame(ms) {
 search(); shelf(); paintCards(); strip(); goStep(0); measure(); airList(); picked(); rename(true); turnKnobs(); tv.osd = osd() + 7; set.classList.add("on");
 document.fonts && document.fonts.ready.then(() => { rename(true); measure(); });
 requestAnimationFrame(frame);
-window.RoninTV = { tv, station, airing, guide, picture, chan };
+window.HomemadeTV = { tv, station, airing, guide, picture, chan };
 })();

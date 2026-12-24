@@ -624,6 +624,15 @@ const side = (at, a, b, y, lift, gap = 26) => { const A = at(a.el, a.x, y), B = 
   new ResizeObserver(lay).observe(root); addEventListener('relay', lay); once(root, () => root.classList.add('in'), .5);
 }
 
+// ---------- this page on your own phone, and a coffee for the person who made it ----------
+{
+  const own = $('.own'), root = $('.treat'), a = $$('.swing path', root);
+  fit(own, w => { const k = clamp((w - 2 * clamp(w * .045, 40, 120) - clamp(w * .27, 300, 600) - 50) / 720, .72, 1.6), px = k * devicePixelRatio; own.style.setProperty('--qr', Math.floor(240 * px / 37) * 37 / px + 'px'); return k; });   // whole pixels per square, so every camera reads it
+  once(own, () => own.classList.add('in'), .5);
+  const lay = () => { if (narrow.matches) return; const r = root.getBoundingClientRect(), at = (s, up) => { const b = $(s, root).getBoundingClientRect(); return [b.left - r.left + b.width / 2, b.top - r.top - up]; }; const p = arch(at('.till', 14), at('.me', 30), 130); a.forEach(x => x.setAttribute('d', `M${p[0]} C${p.slice(1).join(' ')}`)); a[1].style.setProperty('--l', a[1].getTotalLength()); const d = $('.dot', root); d.setAttribute('cx', p[3][0]); d.setAttribute('cy', p[3][1]); };
+  new ResizeObserver(lay).observe(root); once(root, () => root.classList.add('in'), .4);
+}
+
 // ---------- getting it ----------
 const NEXT = '<ol><li>Open Pairo.exe. Windows may say it protected your PC, because the app isn’t signed. Press <b>More info</b>, then <b>Run anyway</b>.</li><li>Press <b>Connect my phone</b>. If Windows asks about your network, choose <b>Allow</b>.</li><li>Scan the code with your phone’s camera.</li></ol><p><a href="#setup">Rehearse it here first</a></p>';
 $$('[data-get]').forEach(a => a.addEventListener('click', () => { const g = a.closest('.get') || $('.hero .get'), n = $('.next', g); if (!n.hidden) return; n.innerHTML = `<h3>Your download is on its way</h3>${NEXT}`; n.hidden = false; g.classList.add('gone'); g.closest('.hero')?.classList.add('got'); if (!calm.matches) n.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: OUT }); Pair.all.forEach(p => p.draw()); dispatchEvent(new Event('relay')); say('Your download is on its way'); }));

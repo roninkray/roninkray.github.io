@@ -19,7 +19,27 @@
     new ResizeObserver(size).observe(cv); size(); return o;
   }
 
-  /* ---------- the portrait: your brush wipes the photo off, the drawing stays ---------- */
+  /* ---------- the signature: signs itself, again when you press it, and once more by the coffee ---------- */
+  if (!calm) (function () {
+    var name = $('.name'), pen = $('#pen'), end = $('.coffee-sign'), ink = $('g', end);
+    name.addEventListener('click', function () { var p = $$('path, .rest', pen); p.forEach(function (x) { x.style.animation = 'none'; }); name.getBoundingClientRect(); p.forEach(function (x) { x.style.animation = ''; }); });
+    end.style.visibility = 'hidden';
+    var io = new IntersectionObserver(function (e) {
+      if (!e[e.length - 1].isIntersecting) return; io.disconnect();
+      var m = pen.cloneNode(true); m.id = 'pen2'; end.insertBefore(m, ink); ink.setAttribute('mask', 'url(#pen2)'); end.style.visibility = '';
+    }, { threshold: .4 }); io.observe(end);
+  })();
+
+  /* ---------- the logo on the face leans a little after the mouse (on phones, after the scroll) ---------- */
+  if (!calm) (function () {
+    var poster = $('.poster'), mark = $('.face-mark'), tx = 0, ty = 0, x = 0, y = 0;
+    poster.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; var f = $('.face').getBoundingClientRect(), k = f.width * .022; tx = clamp((e.clientX - f.left) / f.width - .5, -1, .5) * k; ty = clamp(e.clientY / innerHeight - .5, -.5, .5) * k; });
+    poster.addEventListener('pointerleave', function () { tx = ty = 0; });
+    if (matchMedia('(hover: none)').matches) addEventListener('scroll', function () { ty = -Math.min(14, scrollY * .04); }, { passive: true });
+    loop(poster, function (t, dt) { var k = 1 - Math.exp(-dt * 6); x += (tx - x) * k; y += (ty - y) * k; mark.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px)'; });
+  })();
+
+  /* ---------- the portrait: your brush paints the photo red, and only the drawn face stays. Press to paint all of it, and again to bring the photo back ---------- */
   (function () {
     var btn = $('.face-btn'), cv = $('.face-wipe'), c = fit(cv, 1.5), pts = [], full = 0, want = 0, at = { x: .4, y: .4 }, dirty = false;
     function place(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
@@ -31,7 +51,7 @@
     });
     btn.addEventListener('pointerleave', function () { if (pts.length) pts[pts.length - 1].gap = true; });
     btn.addEventListener('click', function (e) {
-      if (e.detail) { var p = place(e); at = { x: p.x / c.w, y: p.y / c.h }; } else at = { x: .36, y: .3 };
+      if (e.detail) { var p = place(e); at = { x: p.x / c.w, y: p.y / c.h }; } else at = { x: .4, y: .33 };
       want = want ? 0 : 1; btn.setAttribute('aria-pressed', String(!!want)); if (calm) full = want;
     });
     function edge(g, x, y, r, seed) { g.beginPath(); for (var i = 0; i <= 40; i++) { var a = i / 40 * TAU, q = r * (1 + .05 * Math.sin(a * 5 + seed) + .035 * Math.sin(a * 11 - seed * 2)); g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.fill(); }
@@ -80,7 +100,7 @@
       link.addEventListener('click', function (e) { if (moved > 8) e.preventDefault(); });
     });
     new ResizeObserver(measure).observe(poster);
-    var started = false; setTimeout(function () { started = true; }, phone ? 300 : 1500);
+    var started = false; setTimeout(function () { started = true; }, phone ? 300 : 3900);
     loop(poster, function (t, dt) {
       if (!started) { B.forEach(function (b) { b.el.style.transform = 'translate(-500px,-500px)'; }); return; }
       var n = 3, h = dt / n;
@@ -211,7 +231,7 @@
     if (calm) { c.redraw = function () { P = []; for (var i = 0; i < 240; i++) tick(i / 40, .025); }; c.redraw(); } else { for (var i = 0; i < 160; i++) tick(i / 40, .025); loop(s, tick); }
   })();
 
-  /* ---------- Rōnin TV: four channels that go on without you ---------- */
+  /* ---------- Homemade TV: four channels that go on without you ---------- */
   (function () {
     var s = $('.s-tv'), cv = $('.tube canvas'), g = cv.getContext('2d'), W = 480, H = 360, knob = $('.knob'), label = $('.ch'), ch = 1, turn = 0, snow = 0, dragA = null, spun = 0;
     var noise = document.createElement('canvas'); noise.width = 160; noise.height = 120; var ng = noise.getContext('2d'), id = ng.createImageData(160, 120);
@@ -254,15 +274,5 @@
     ['pointerup', 'pointercancel'].forEach(function (n) { knob.addEventListener(n, function () { dragA = null; }); });
     knob.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); go(d); } });
     if (calm) draw(20); else loop(s, function (t, dt) { snow -= dt; draw(Date.now() / 1000 % 36000); });
-  })();
-
-  /* ---------- the coffee panel: Ko-fi's own, fetched only when you get near it ---------- */
-  (function () {
-    var crop = $('.kofi-crop'), io = new IntersectionObserver(function (e) {
-      if (!e[0].isIntersecting) return; io.disconnect();
-      var f = document.createElement('iframe'), n = 0; f.title = 'Buy Rōnin a coffee on Ko-fi'; f.src = 'https://ko-fi.com/roninkr/?hidefeed=true&widget=true&embed=true&preview=true'; f.setAttribute('scrolling', 'no');
-      f.onload = function () { var w = $('.kofi-wait'); if (w) w.remove(); if (++n > 1) { crop.classList.add('full'); f.removeAttribute('scrolling'); } }; // a second page inside (paying): show all of it
-      crop.appendChild(f);
-    }, { rootMargin: '500px' }); io.observe(crop);
   })();
 })();

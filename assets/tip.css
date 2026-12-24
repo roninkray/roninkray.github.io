@@ -1,0 +1,11 @@
+/* Ko-fi's own panel, shown from its One time / Monthly switch down to its Tip button. Shared by every page. Add class "dark" to .kofi on dark pages. */
+.kofi { width: 340px; max-width: 100%; }
+.kofi-crop { position: relative; width: 100%; height: 422px; border-radius: 20px; overflow: hidden; overflow: clip; background: #fff; color: #15100E; }
+.kofi-crop iframe { position: absolute; left: 0; top: -159px; width: 100%; height: 720px; border: 0; background: #fff; color-scheme: light; }
+.kofi.dark .kofi-crop { background: #121212; color: #fff; }
+.kofi.dark .kofi-crop iframe { filter: invert(.93) hue-rotate(180deg); }
+.kofi .kofi-crop.full { overflow: auto; height: 600px; } .kofi .kofi-crop.full iframe { position: static; filter: none; }
+.kofi-wait { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; }
+.kofi-alt { margin: 14px 0 0; text-align: center; font-size: 15px; }
+.kofi-alt a { color: inherit; }
+.kofi.dark .kofi-crop:not(.full) { height: 418px; } /* without the hairline under the Tip button, which shows on dark */
