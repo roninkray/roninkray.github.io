@@ -9,7 +9,7 @@
   // runs fn(time, dt) every frame while el is on screen
   function loop(el, fn) {
     var on = false, id = 0, last = 0;
-    function step(t) { if (!on) { id = 0; return; } var dt = Math.min(.05, (t - last) / 1000 || .016); last = t; fn(t / 1000, dt); id = requestAnimationFrame(step); }
+    function step(t) { if (!on) { id = 0; return; } var dt = Math.min(.05, (t - last) / 1000 || .016); last = t; if (!el.closest('.covered')) fn(t / 1000, dt); id = requestAnimationFrame(step); }
     new IntersectionObserver(function (e) { on = e[e.length - 1].isIntersecting; if (on && !id) { last = performance.now(); id = requestAnimationFrame(step); } }, { rootMargin: '40px' }).observe(el);
   }
   // a canvas that follows its box, drawn in CSS pixels
@@ -47,25 +47,28 @@
     loop(poster, function (t, dt) { var k = 1 - Math.exp(-dt * 6); x += (tx - x) * k; y += (ty - y) * k; mark.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px)'; });
   })();
 
-  /* ---------- your pen: move anywhere on the header and it writes. On a phone, swipe sideways ---------- */
+  /* ---------- your brush paints the photo red where you move, and only the drawn face stays. On a phone, swipe sideways ---------- */
   if (!calm) (function () {
-    var poster = $('.poster'), c = fit($('.ink'), 1.5), pts = [], dirty = false, LIFE = 1900;
+    var poster = $('.poster'), cv = $('.face-wipe'), c = fit(cv, 1.5), pts = [], dirty = false;
     poster.addEventListener('pointermove', function (e) {
-      var r = poster.getBoundingClientRect(), p = { x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }, l = pts[pts.length - 1];
-      if (l && !l.gap) { var d = Math.hypot(p.x - l.x, p.y - l.y); if (d < 4) return; if (d > 160) l.gap = true; }
-      // a flat nib held at 45 degrees, thinner when the hand is quick
-      var nib = l && !l.gap ? Math.abs(Math.sin(Math.atan2(p.y - l.y, p.x - l.x) + Math.PI / 4)) : .5;
-      var fast = l && !l.gap ? Math.hypot(p.x - l.x, p.y - l.y) / Math.max(8, p.t - l.t) : 0;
-      var w = (3 + 10 * nib) * clamp(1.15 - fast * .14, .5, 1.1); p.w = l && !l.gap ? l.w * .6 + w * .4 : w;
-      pts.push(p); if (pts.length > 260) pts.shift(); if (pts.length > 6) poster.classList.add('used');
+      var r = cv.getBoundingClientRect(), p = { x: e.clientX - r.left, y: e.clientY - r.top }, l = pts[pts.length - 1];
+      if (l && !l.gap && Math.hypot(p.x - l.x, p.y - l.y) < 5) return;
+      p.t = performance.now(); p.v = l && !l.gap ? Math.hypot(p.x - l.x, p.y - l.y) / Math.max(8, p.t - l.t) : 0; pts.push(p); if (pts.length > 90) pts.shift();
+      if (pts.length > 6) poster.classList.add('used');
     });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (n) { poster.addEventListener(n, function (e) { if (pts.length && (n !== 'pointerup' || e.pointerType === 'touch')) pts[pts.length - 1].gap = true; }); });
     loop(poster, function () {
-      var g = c.g, now = performance.now(); while (pts.length && now - pts[0].t > LIFE) pts.shift();
-      if (!pts.length && !dirty) return; dirty = pts.length > 0; g.clearRect(0, 0, c.w, c.h); g.strokeStyle = '#fff'; g.lineCap = 'round';
+      var g = c.g, now = performance.now(), life = 1500;
+      while (pts.length && now - pts[0].t > life) pts.shift();
+      if (!pts.length && !dirty) return;
+      g.clearRect(0, 0, c.w, c.h); g.strokeStyle = red; g.lineCap = 'round'; dirty = pts.length > 0;
+      var R = c.w * .115;
       for (var i = 1; i < pts.length; i++) {
         var a = pts[i - 1], b = pts[i]; if (a.gap) continue;
-        var left = 1 - (now - b.t) / LIFE; g.lineWidth = Math.max(.6, b.w * Math.min(1, left * 2.2)); g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+        var k = 1 - (now - b.t) / life, w = R * 2 * Math.pow(k, .6) * clamp(1.15 - b.v * .12, .55, 1.1);
+        g.lineWidth = w; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+        // dry bristles along the side of a quick stroke
+        if (b.v > .7) { var n = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2; g.lineWidth = Math.max(1, w * .05); for (var j = -1; j < 2; j += 2) { var o = w * (.58 + .06 * Math.sin(i * 1.7)) * j; g.beginPath(); g.moveTo(a.x + Math.cos(n) * o, a.y + Math.sin(n) * o); g.lineTo(b.x + Math.cos(n) * o, b.y + Math.sin(n) * o); g.stroke(); } }
       }
     });
   })();
@@ -92,22 +95,11 @@
     var box = $('.toys'), poster = $('.poster'); if (!box) return;
     var shelf = matchMedia('(max-width: 899px)').matches;
     var items = $$('li', box), B = [], W, H, R, floorPad, phone;
-    $$('.lead button').forEach(function (word) {
-      var names = word.dataset.toys.split(' '), mine = items.filter(function (li) { return names.indexOf($('a', li).hash.slice(1)) >= 0; }), off;
-      function call() {
-        clearTimeout(off); word.classList.add('on');
-        items.forEach(function (li) { li.classList.toggle('on', mine.indexOf(li) >= 0); });
-        B.forEach(function (b, i) { if (mine.indexOf(b.el) >= 0 && !b.hold) { b.vy = -780 - i * 40; b.w = (i % 2 ? 3 : -3); } });
-        off = setTimeout(rest, 1600);
-      }
-      function rest() { word.classList.remove('on'); items.forEach(function (li) { li.classList.remove('on'); }); }
-      word.addEventListener('click', call); word.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') call(); });
-    });
     if (calm || shelf) return;
     function measure() {
       phone = innerWidth < 900; if (phone) return; box.classList.add('loose');
       var r = box.getBoundingClientRect(), f = $('.face').getBoundingClientRect();
-      W = phone ? r.width : f.left - poster.getBoundingClientRect().left; H = r.height; floorPad = 12;
+      W = phone ? r.width : f.left - poster.getBoundingClientRect().left; H = r.height; floorPad = phone ? 12 : 52;
       R = clamp((phone ? W * .17 : Math.min(W * .15, H * .155)), 54, 128) / 2; box.style.setProperty('--toy', R * 2 + 'px');
     }
     measure();
@@ -151,7 +143,10 @@
   /* ---------- between the parts: the next one grows to full width as it arrives, the old one steps back and dims ---------- */
   if (!calm) (function () {
     var scenes = $$('.scene'), list = [$('.poster')].concat(scenes, [$('.coffee')]), marks = [null].concat(scenes.map(function (s) { return s.previousElementSibling; }), [null]);
-    var stick = matchMedia('(min-width: 900px) and (min-height: 560px)'), tick = 0;
+    var stick = matchMedia('(min-width: 900px) and (min-height: 560px)'), phone = matchMedia('(max-width: 899px)'), tick = 0;
+    // on a phone each part needs its own height to know where to hold
+    var size = new ResizeObserver(function (all) { all.forEach(function (x) { x.target.style.setProperty('--h', x.target.offsetHeight + 'px'); x.target.classList.add('pin'); }); ask(); });
+    list.slice(0, -1).forEach(function (el) { size.observe(el); });
     function draw() {
       tick = 0; var vh = innerHeight;
       var p = list.map(function (el, i) { return i ? clamp(1 - (marks[i] || el).getBoundingClientRect().top / vh, 0, 1) : 1; });
@@ -159,11 +154,12 @@
         var e = 1 - Math.pow(1 - p[i], 2), side = (1 - e) * 9, round = (1 - e) * 70;
         el.style.clipPath = i && p[i] > 0 && p[i] < 1 ? 'inset(0 ' + side.toFixed(2) + '% 0 ' + side.toFixed(2) + '% round ' + round.toFixed(1) + 'px ' + round.toFixed(1) + 'px 0 0)' : '';
         if (p[i] > 0) el.style.setProperty('--in', e.toFixed(3));
-        var out = stick.matches && i < list.length - 1 ? p[i + 1] : 0;
+        var hold = stick.matches || phone.matches, out = hold && i < list.length - 1 ? p[i + 1] : 0;
+        el.classList.toggle('covered', out >= 1);
         el.style.transform = out > 0 && out < 1 ? 'scale(' + (1 - out * .1).toFixed(4) + ')' : '';
         el.style.borderRadius = out > 0 && out < 1 ? (out * 48).toFixed(1) + 'px' : '';
         el.style.setProperty('--out', out < 1 ? out.toFixed(3) : '0');
-        if (i < list.length - 1) el.style.opacity = stick.matches && out >= 1 ? '0' : '';
+        if (i < list.length - 1) el.style.opacity = out >= 1 ? '0' : '';
       });
     }
     function ask() { if (!tick) tick = requestAnimationFrame(draw); }
@@ -323,5 +319,35 @@
     ['pointerup', 'pointercancel'].forEach(function (n) { knob.addEventListener(n, function () { dragA = null; }); });
     knob.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); go(d); } });
     if (calm) draw(20); else loop(s, function (t, dt) { snow -= dt; draw(Date.now() / 1000 % 36000); });
+  })();
+
+  /* ---------- back to the top, and the scroll hint ---------- */
+  (function () {
+    var up = $('.up'), poster = $('.poster');
+    var last = scrollY, back = false, small = matchMedia('(max-width: 899px)');
+    function see() { var y = scrollY, end = y + innerHeight > document.documentElement.scrollHeight - 80; if (Math.abs(y - last) > 4) { back = y < last; last = y; } up.classList.toggle('on', y > innerHeight * .7 && (!small.matches || back || end)); poster.classList.toggle('gone', y > 40); }
+    addEventListener('scroll', see, { passive: true }); addEventListener('resize', see); see();
+  })();
+
+  /* ---------- the suggestion box: the slip drops in, then your email opens with it written ---------- */
+  (function () {
+    var form = $('.idea'), area = $('textarea', form), note = $('.note', form), alt = $('.note.alt', form), text = '', wait = 0;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var idea = area.value.trim(), kind = $('input:checked', form).value;
+      if (!idea) { note.textContent = 'Write your idea on the slip first.'; area.focus(); return; }
+      text = idea;
+      var url = 'mailto:RoninKray@Gmail.com?subject=' + encodeURIComponent('Suggestion: a new ' + kind.toLowerCase()) + '&body=' + encodeURIComponent(idea);
+      $('a', alt).href = url;
+      clearTimeout(wait); form.classList.remove('dropping'); form.offsetWidth; form.classList.add('dropping');
+      wait = setTimeout(function () {
+        note.textContent = 'Your email app is opening. Press send there.'; alt.hidden = false; location.href = url;
+        setTimeout(function () { form.classList.remove('dropping'); }, 900);
+      }, calm ? 0 : 900);
+    });
+    $('.copy', form).addEventListener('click', function () {
+      var b = this, all = 'To: RoninKray@Gmail.com\n\n' + text;
+      if (navigator.clipboard) navigator.clipboard.writeText(all).then(function () { b.textContent = 'Copied'; }, function () { area.select(); }); else area.select();
+    });
   })();
 })();

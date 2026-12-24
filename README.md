@@ -23,3 +23,6 @@ Rōnin's personal site, https://roninkray.github.io/ (repository `roninkray/roni
 - Ko-fi's panel is cropped by fixed numbers in `.kofi-crop` (Ko-fi can't be styled from outside). If Ko-fi changes its page, check them; headless browsers are refused by Ko-fi, so look in a real one.
 
 Try it: `python -m http.server 8000` in this folder.
+
+## Portfolio link
+The portfolio is still on Wix. When it gets its own domain, change `https://roninkray.wixsite.com/portfolio` in `index.html` (the closing section and the footer).
