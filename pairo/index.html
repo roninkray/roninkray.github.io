@@ -2,110 +2,159 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pairo · your phone and your PC, one tap apart</title>
-<meta name="description" content="Pairo sends text, photos and files between your phone and your Windows PC, both ways. Scan a QR code, open the page, share. No account, no cloud on your own Wi-Fi.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pairo: send things between your phone and your PC</title>
+<meta name="description" content="Text, photos and files between your phone and your Windows PC, both ways. Scan a code and share. Nothing to install on the phone, no account, no cloud.">
 <link rel="canonical" href="https://roninkray.github.io/pairo/">
 <meta name="theme-color" content="#15181B">
-<link rel="icon" href="../assets/pairo-icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../assets/ronin-touch.png">
+<link rel="icon" href="../assets/icon-pairo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-pairo.png" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="../assets/touch-pairo.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rōnin">
-<meta property="og:title" content="Pairo · your phone and your PC, one tap apart">
-<meta property="og:description" content="Text, photos and files between your phone and your PC, both ways. Scan a QR code, open the page, share.">
+<meta property="og:title" content="Pairo: send things between your phone and your PC">
+<meta property="og:description" content="Text, photos and files, both ways. Scan a code and share. Nothing to install on the phone.">
 <meta property="og:url" content="https://roninkray.github.io/pairo/">
-<meta property="og:image" content="https://roninkray.github.io/assets/pairo-social.png?v=3">
+<meta property="og:image" content="https://roninkray.github.io/pairo/social-pairo.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pairo: your phone and your PC, one tap apart">
+<meta property="og:image:alt" content="A phone and a PC joined by Pairo's arc, with a photo on its way across">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="../assets/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/pairo.css?v=3">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="pairo.css?v=1">
+<link rel="stylesheet" href="../assets/foot.css?v=4">
 </head>
 <body>
+<svg hidden aria-hidden="true">
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.500 12 3.500l4 4M8 11H6.500A1.500 1.500 0 0 0 5 12.500v6A1.500 1.500 0 0 0 6.500 20h11a1.500 1.500 0 0 0 1.500-1.500v-6a1.500 1.500 0 0 0-1.500-1.500H16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.500"/><path d="M5 15a1.500 1.500 0 0 1-1-1.400V6a2 2 0 0 1 2-2h7.600A1.500 1.500 0 0 1 15 5"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M8 16 18 6M10 6h8v8"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M4 18V7a2 2 0 0 1 2-2h3.500l2 2.500H18a2 2 0 0 1 2 2V18a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-.8 6 3.300 3.500h-11L9.800 10ZM12 13.500V20"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.500h4V7M7 7l.8 12.500h8.400L17 7M10.500 10.500v6M13.500 10.500v6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m8.500 12.200 2.500 2.500 4.500-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+</svg>
+<p id="say" aria-live="polite"></p>
 
-<header class="bar">
-  <a class="back" href="../"><span aria-hidden="true">←</span> Rōnin’s things</a>
-  <a class="tip" href="https://ko-fi.com/RoninKr" rel="noopener">Buy me a coffee</a>
+<header class="top dk">
+  <a class="brand" href="./"><img src="../assets/icon-pairo.svg" alt="" width="34" height="34">Pairo</a>
+  <a class="more" href="../" aria-label="More by Rōnin"><i aria-hidden="true"></i><span>More<span class="by"> by Rōnin</span></span></a>
+  <a class="act" data-get href="https://github.com/roninkray/pairo-app/releases/latest/download/Pairo.exe">Download</a>
+  <button class="act" type="button" data-share>Send the link</button>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="hero-text">
-      <h1 class="name">
-        <svg class="logo" viewBox="0 0 512 512" width="64" height="64" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#24282C"/><path d="M131 326 C131 170 381 170 381 326" fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round"/><circle cx="381" cy="345" r="46" fill="#FF6A3A"/></svg>
-        Pairo
-      </h1>
-      <p class="line">Your phone and your PC, one tap apart.</p>
-      <p class="sub">Text, photos and files from your phone to your PC, and back. Scan a QR code, open the page, share. No app to install on the phone, no account, no cloud.</p>
-      <div class="get">
-        <a class="btn" href="https://github.com/roninkray/dusk/releases/latest/download/Dusk.exe">Get Pairo <span class="with">(comes with <span class="dusk">DUSK</span>)</span></a>
-        <p class="get-note">Pairo is built into <span class="dusk">DUSK</span>, a free widget for Windows 11. Only want Pairo? In <span class="dusk">DUSK</span>’s Settings you can switch off shaking, the ring and the taskbar buttons.</p>
-        <p class="soon"><i aria-hidden="true"></i>Standalone Pairo: coming soon</p>
-      </div>
+<section class="hero dk" aria-labelledby="h-hero">
+  <div class="at-phone"></div>
+  <div class="hero-copy">
+    <h1 id="h-hero"><span>Send it from your&nbsp;phone.</span> <span>Paste it on your&nbsp;PC.</span></h1>
+    <div class="get">
+      <p class="lead">Text, photos and files, both ways. Nothing to install on the phone.</p>
+      <a class="cta" data-get href="https://github.com/roninkray/pairo-app/releases/latest/download/Pairo.exe">Download for Windows</a>
+      <button class="cta" type="button" data-share>Send the link to my computer</button>
+      <p class="also">Free beta. Already inside <a href="../dusk/"><span class="dusk">DUSK</span></a>.</p>
+      <div class="next" hidden></div>
     </div>
-    <figure class="hop">
-      <svg class="hop-arc" viewBox="0 0 440 300" aria-hidden="true"><path d="M62 292 C62 26 378 26 378 262"/><circle cx="378" cy="276" r="22"/></svg>
-      <div class="handset">
-        <video class="loop" src="../assets/pairo-loop.mp4" poster="../assets/pairo-poster.jpg" width="540" height="1080" autoplay muted loop playsinline preload="metadata" aria-label="Pairo on a phone: a photo and a note arrive from the PC, and the note gets pinned"></video>
-      </div>
-      <figcaption class="hop-say"><b>From your PC</b>, on your phone</figcaption>
-    </figure>
-  </section>
+    <p class="try"></p>
+  </div>
+  <div class="at-pc"></div>
+</section>
 
-  <section class="what" aria-labelledby="what-h">
-    <h2 id="what-h">What it does</h2>
-    <ul class="cards">
-      <li>
-        <p class="dir">Phone <span aria-hidden="true">→</span> PC</p>
-        <h3>Share it to your PC</h3>
-        <p>Text lands on the PC’s clipboard, ready for Ctrl+V. Photos and files go into a folder, with a notification.</p>
-      </li>
-      <li>
-        <p class="dir">PC <span aria-hidden="true">→</span> phone</p>
-        <h3>Drop it on your phone</h3>
-        <p>Drag a file or picture onto Pairo on the PC and it shows up on your phone’s page, to open or save.</p>
-      </li>
-      <li>
-        <p class="dir">On the phone</p>
-        <h3>Just a web page</h3>
-        <p>Nothing to install: the page opens in the phone’s browser. Add it to the Home Screen and it feels like an app.</p>
-      </li>
-      <li>
-        <p class="dir">Away from home</p>
-        <h3>Wi-Fi or mobile data</h3>
-        <p>With Tailscale on your PC, Pairo gets an https link of its own that works anywhere. The phone needs nothing extra.</p>
-      </li>
-    </ul>
-  </section>
+<section class="board lt" aria-labelledby="h-board">
+  <div class="copy"><h2 id="h-board">The whiteboard, in your notes.</h2><p class="say">Tap plus in Pairo and take the photo there. It’s ready to paste before you’re back at your desk.</p><p class="try"></p></div>
+  <div class="wall"><svg class="bd-svg" viewBox="0 0 720 430" width="720" height="430" role="img" aria-label="A whiteboard with a plan drawn on it: sketch, print, post, and a list of who does what">
+<g id="board-art"><rect x="0" y="0" width="720" height="420" rx="10" fill="#aeb6bb"/><rect x="9" y="9" width="702" height="402" rx="4" fill="#fcfdfd"/><path d="M9 330 420 9h120L60 411H9Z" fill="#f3f6f7"/><rect x="250" y="410" width="220" height="12" rx="3" fill="#8d979d"/><rect x="282" y="402" width="52" height="9" rx="3" fill="#2f5fb3"/><rect x="342" y="402" width="52" height="9" rx="3" fill="#c5402f"/>
+<g fill="none" stroke="#23313d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M44 146c30-4 88-3 116-1 3 22 2 50 0 74-34 3-82 4-115 1-3-24-3-50-1-74Z"/><path d="M296 143c36-3 84-2 118 1 2 25 3 48-1 76-32 2-80 3-116-1-4-25-3-51-1-76Z"/><path d="M170 184c30-9 80-9 112-1m-18-15 20 16-21 15"/><path d="M354 230c-2 26-6 42-2 66m-14-15 15 17 14-19"/></g>
+<path d="M286 312c44-9 98-10 140-2 12 26 9 50-2 72-42 6-100 7-140-1-10-22-10-48 2-69Z" fill="none" stroke="#2f5fb3" stroke-width="4.500" stroke-linecap="round"/><path d="M36 92c60 7 160 5 236-3" fill="none" stroke="#c5402f" stroke-width="4" stroke-linecap="round"/><path d="M462 116c76-4 150-3 216 1M470 40c-7 90-6 240 1 330" fill="none" stroke="#23313d" stroke-width="3" stroke-linecap="round"/><path d="m492 146 9 11 17-24M492 194l9 11 17-24" fill="none" stroke="#2f8a57" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M494 232h20v20h-20zM494 280h20v20h-20z" fill="none" stroke="#23313d" stroke-width="3"/>
+<g transform="rotate(-4 120 320)"><rect x="60" y="256" width="128" height="116" fill="#ffd34d"/></g><g fill="#23313d" font-family="'Segoe Print','Marker Felt','Bradley Hand','Comic Sans MS',cursive"><text x="38" y="74" font-size="38" fill="#c5402f">Spring poster</text><text x="66" y="192" font-size="27">Sketch</text><text x="325" y="191" font-size="27">Print</text><text x="312" y="356" font-size="30" fill="#2f5fb3">Post it!</text><text x="190" y="156" font-size="19">Thursday</text><text x="490" y="94" font-size="29">Who</text><text x="532" y="160" font-size="22">Ana, words</text><text x="532" y="208" font-size="22">Theo, layout</text><text x="532" y="250" font-size="22">Mia, paper</text><text x="532" y="298" font-size="22">Sam, tape</text><text x="490" y="358" font-size="24" fill="#c5402f">200 copies</text><text transform="rotate(-4 120 320)" x="76" y="302" font-size="21">Ask about</text><text transform="rotate(-4 120 320)" x="76" y="334" font-size="21">thick paper</text></g></g></svg></div>
+  <div class="at-pc"></div>
+</section>
 
-  <section class="steps" aria-labelledby="steps-h">
-    <h2 id="steps-h">Three steps</h2>
-    <ol>
-      <li><b>Get <span class="dusk">DUSK</span> and turn Pairo on.</b> It’s off until you switch it on in Settings › Pairo. Windows asks once to let it through the firewall.</li>
-      <li><b>Scan the QR code.</b> Use your phone’s camera. Pairo’s page opens: that’s your phone paired.</li>
-      <li><b>Share.</b> Type or pick on the page, or drop things on Pairo on your PC. They arrive on the other side.</li>
+<section class="batch lt" aria-labelledby="h-batch">
+  <div class="copy"><h2 id="h-batch">All the good ones at once.</h2><p class="say">Pick as many as you like. They land in a folder, Downloads, From phone, and stay there at full size.</p><p class="try"></p></div>
+  <div class="at-pc"></div>
+  <div class="at-phone"></div>
+</section>
+
+<section class="any lt" aria-labelledby="h-any">
+  <div class="copy"><h2 id="h-any">Share it, from whatever you’re in.</h2>
+    <p class="say">Pairo sits in the phone’s own share menu. Photos and files land in the folder, links and words go to the clipboard.</p>
+    <div class="picks" role="group" aria-label="What you’re looking at on the phone"><button type="button" data-app="page" aria-pressed="true">A web page</button><button type="button" data-app="photo" aria-pressed="false">A photo</button><button type="button" data-app="note" aria-pressed="false">A note</button></div>
+    <p class="try"></p>
+    <p class="small">On an iPhone this is a small Shortcut you add once. Pairo’s menu shows you how.</p></div>
+  <div class="at-phone"></div>
+  <div class="at-pc"></div>
+</section>
+
+<section class="leave dk" aria-labelledby="h-leave">
+  <div class="at-phone"></div>
+  <div class="copy"><h2 id="h-leave">Tickets in your pocket.</h2><p class="say">Drop anything on Pairo’s window and it’s on the phone. Pin what you’ll need at the gate. The list clears itself after 7 days, pinned things stay.</p><p class="try"></p></div>
+  <div class="at-pc"></div>
+</section>
+
+<section class="away dk" aria-labelledby="h-away">
+  <div class="sky"><svg class="road" aria-hidden="true"><path class="way"/><path class="lit"/></svg>
+    <div class="home" aria-hidden="true"><div class="pile"></div><div class="mon"><img src="../assets/icon-pairo.svg" alt="" width="22" height="22"></div></div>
+    <div class="card" aria-hidden="true"><b>Pairo</b><span class="st ok"></span><span class="cs">Connected to PC</span></div>
+    <input type="range" id="far" min="3" max="97" value="7" aria-label="How far the phone is from home"><div class="knob"><i></i></div></div>
+  <div class="copy"><h2 id="h-away">Out of the house, still connected.</h2>
+    <p class="say">At home, phone and PC talk over your Wi-Fi. Add Tailscale to the PC and Pairo gets a private link that works from anywhere.</p>
+    <div class="ctl"><div class="modes" role="group" aria-label="Which code the phone scanned"><button type="button" id="mWifi" aria-pressed="true">Wi-Fi</button><button type="button" id="mAny" aria-pressed="false">Anywhere</button></div><button type="button" class="snap">Send a photo</button></div>
+    <p class="how">Both devices need to be on the same Wi-Fi. For notifications, use the Anywhere code.</p>
+    <p class="try"></p></div>
+</section>
+
+<section class="setup lt" id="setup" aria-labelledby="h-setup">
+  <div class="copy"><h2 id="h-setup">Set it up here first.</h2>
+    <ol class="steps">
+      <li class="now"><div><b>Open Pairo on the PC</b><span>One small file, no admin rights. Windows may warn you, because the app isn’t signed.</span></div></li>
+      <li><div><b>Scan the code</b><span>Press Connect my phone, then use the phone’s normal camera. Pairo opens as a web page.</span></div></li>
+      <li><div><b>Send something</b><span>On the PC, Pairo stays by the clock. On the phone, add the page to your Home Screen.</span></div></li>
     </ol>
-  </section>
+    <p class="try"></p><button type="button" class="again" hidden>Start again</button></div>
+  <div class="bench dev"></div>
+</section>
 
-  <section class="facts" aria-labelledby="facts-h">
-    <h2 id="facts-h">Good to know</h2>
-    <ul>
-      <li>Made and used with an <b>iPhone</b>. Android should work, but it hasn’t been tried on a real Android phone yet.</li>
-      <li>For a <b>Windows 11</b> PC, since it comes inside <span class="dusk">DUSK</span>.</li>
-      <li>On your <b>home Wi-Fi</b> it talks straight to your PC. That connection isn’t encrypted, so use it on networks you trust.</li>
-      <li><b>Away from home</b> it needs Tailscale on the PC. Notifications on the phone need that link too, and on an iPhone, iOS 16.4 or newer with Pairo added to the Home Screen.</li>
-      <li><b>Share from any app</b> on the phone: on iPhone with a Shortcut you add once, on Android once Pairo is installed from its link.</li>
-      <li>Received files are kept in <b>Downloads › From phone</b>. The list on the page clears itself after 7 days; pinned items stay.</li>
-    </ul>
-  </section>
+<section class="know lt" aria-labelledby="h-know">
+  <h2 id="h-know">Good to know</h2>
+  <dl>
+    <div><dt>Which phones</dt><dd>It works on an iPhone. It’s built for Android too, but nobody has tried it on a real Android phone yet.</dd></div>
+    <div><dt>At home</dt><dd>The phone talks straight to your PC. No account, no cloud. That connection isn’t encrypted, so use it on Wi-Fi you trust.</dd></div>
+    <div><dt>Away from home</dt><dd>You need Tailscale on the PC, and nothing on the phone. The long code in your link is its password, so keep the link to yourself.</dd></div>
+    <div><dt>Notifications on the phone</dt><dd>Only with the Anywhere link. An iPhone also needs iOS 16.4 or newer, and Pairo on the Home Screen.</dd></div>
+    <div><dt>Your files</dt><dd>They’re kept in Downloads, From phone. Clearing the list doesn’t delete them.</dd></div>
+    <div><dt>Your PC</dt><dd>Windows 11, or 64-bit Windows 10, where it hasn’t been tried yet. The PC has to be on. Things go to the PC itself, there’s nowhere in between for them to wait.</dd></div>
+  </dl>
+</section>
+
+<section class="end dk" aria-labelledby="h-end">
+  <svg class="swing" aria-hidden="true"><path class="track"/><path class="run"/></svg>
+  <h2 id="h-end">Your turn to send&nbsp;something.</h2>
+  <div class="get">
+    <a class="cta land" data-get href="https://github.com/roninkray/pairo-app/releases/latest/download/Pairo.exe">Download for Windows</a>
+    <button class="cta land" type="button" data-share>Send the link to my computer</button>
+    <p class="also">Want the clipboard, the shortcuts ring and more around it? That’s <a href="../dusk/"><span class="dusk">DUSK</span></a>, with Pairo inside.</p>
+    <div class="next" hidden></div>
+  </div>
+</section>
 </main>
-
-<footer class="foot">
-  <a class="back" href="../"><span aria-hidden="true">←</span> More things I make</a>
-  <a class="tip" href="https://ko-fi.com/RoninKr" rel="noopener">Buy me a coffee</a>
+<div class="dk">
+<footer class="rf">
+  <a class="rf-me" href="../"><span class="rf-mark" aria-hidden="true"></span><span>Made by Rōnin</span></a>
+  <ul class="rf-links">
+    <li><a href="../dusk/">DUSK</a></li>
+    <li><a href="../pairo/" aria-current="page">Pairo</a></li>
+    <li><a href="https://untz.co.il/">UNTZ</a></li>
+    <li><a href="../wisp/">WISP</a></li>
+    <li><a href="../tv/">Rōnin TV</a></li>
+  </ul>
+  <a class="rf-tip" href="../#coffee">Buy me a coffee</a>
 </footer>
-
-<script src="../assets/site.js?v=3" defer></script>
+</div>
+<script src="pairo.js?v=1" defer></script>
 </body>
 </html>

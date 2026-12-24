@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rōnin TV: your own TV station, run from your computer</title>
+<meta name="description" content="Rōnin TV turns a Windows computer into a round-the-clock TV station for the TVs at home. Add the shows you like and it makes the channels, the schedule and the TV guide.">
+<link rel="canonical" href="https://roninkray.github.io/tv/">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="../assets/icon-tv.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/touch-tv.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rōnin">
+<meta property="og:title" content="Rōnin TV: your own TV station, run from your computer">
+<meta property="og:description" content="Add the shows you like. It makes the channels, the schedule and the TV guide, and it's on whether you're watching or not.">
+<meta property="og:url" content="https://roninkray.github.io/tv/">
+<meta property="og:image" content="https://roninkray.github.io/tv/social-tv.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An orange television on a shelf in a dark room, showing a cartoon">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/madefor-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tv.css?v=1">
+<link rel="stylesheet" href="../assets/foot.css?v=4">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#get">Skip to the download</a>
+
+<header class="top">
+  <a class="top-name" href="#top"><img src="../assets/icon-tv.png" width="34" height="34" alt="">Rōnin TV</a>
+  <a class="top-back" href="../"><span class="mark" aria-hidden="true"></span>More by Rōnin</a>
+  <a class="top-get" href="#get">Download</a>
+</header>
+
+<main class="show">
+
+<!-- The television. It stays in the room while the page scrolls. -->
+<div class="stage" id="stage">
+  <div class="set" id="set">
+    <div class="wall" aria-hidden="true"></div>
+    <canvas class="glow" id="glow" width="48" height="42" aria-hidden="true"></canvas>
+    <svg class="cab" viewBox="0 0 1000 870" aria-hidden="true">
+      <defs>
+        <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8350"/><stop offset=".16" stop-color="#F96A41"/><stop offset=".72" stop-color="#E24E3B"/><stop offset="1" stop-color="#A92F35"/></linearGradient>
+        <linearGradient id="lip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC59E"/><stop offset=".2" stop-color="#FF9A6B" stop-opacity=".5"/><stop offset=".6" stop-color="#FF9A6B" stop-opacity="0"/></linearGradient>
+        <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff" stop-opacity=".5"/><stop offset=".7" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b3a2c"/><stop offset=".5" stop-color="#e9ddc6"/><stop offset="1" stop-color="#fffaf0"/></linearGradient>
+        <linearGradient id="well" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050507"/><stop offset="1" stop-color="#23222a"/></linearGradient>
+        <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17161c"/><stop offset="1" stop-color="#26242d"/></linearGradient>
+        <linearGradient id="rod" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6d7280"/><stop offset=".45" stop-color="#eef0f5"/><stop offset="1" stop-color="#5a5f6c"/></linearGradient>
+        <linearGradient id="plank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4b33"/><stop offset=".22" stop-color="#4b2c20"/><stop offset="1" stop-color="#2a1913"/></linearGradient>
+      </defs>
+      <!-- shelf -->
+      <path d="M-60 834H1060V858H-60Z" fill="url(#plank)"/><path d="M-60 834H1060" stroke="#b1764f" stroke-opacity=".5" stroke-width="2"/>
+      <path class="brackets" d="M120 858v34q0 12-12 12M880 858v34q0 12 12 12" fill="none" stroke="#2a1913" stroke-width="12" stroke-linecap="round"/>
+      <ellipse cx="500" cy="836" rx="430" ry="9" fill="#000" opacity=".55"/>
+      <!-- aerial -->
+      <g class="aerial"><path d="M430 128 236 10" stroke="url(#rod)" stroke-width="7" stroke-linecap="round"/><circle cx="234" cy="9" r="9" fill="#e9ddc6"/><path d="M470 128 590 4" stroke="url(#rod)" stroke-width="7" stroke-linecap="round"/><circle cx="592" cy="3" r="9" fill="#e9ddc6"/><path d="M392 130q0-34 58-34t58 34z" fill="#2a2830"/><path d="M404 118q8-14 46-14" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/></g>
+      <!-- feet -->
+      <path d="M150 796 128 834H186L214 796ZM850 796 872 834H814L786 796Z" fill="#1c1a20"/>
+      <!-- shell -->
+      <path id="body" d="M110 122C330 114 670 114 890 122C956 125 980 150 983 214C989 380 989 560 983 716C980 780 956 805 890 808C670 816 330 816 110 808C44 805 20 780 17 716C11 560 11 380 17 214C20 150 44 125 110 122Z" fill="url(#shell)"/>
+      <path d="M110 122C330 114 670 114 890 122C956 125 980 150 983 214C989 380 989 560 983 716C980 780 956 805 890 808C670 816 330 816 110 808C44 805 20 780 17 716C11 560 11 380 17 214C20 150 44 125 110 122Z" fill="none" stroke="url(#lip)" stroke-width="7"/>
+      <path d="M112 136C330 128 670 128 888 136" fill="none" stroke="url(#sheen)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M28 700C40 776 60 794 112 797C330 805 670 805 888 797C940 794 960 776 972 700" fill="none" stroke="#6f1b27" stroke-opacity=".55" stroke-width="9"/>
+      <!-- screen surround -->
+      <path d="M92 146C290 140 516 140 714 146C756 148 772 162 774 204C779 350 779 504 774 650C772 692 756 706 714 708C516 714 290 714 92 708C50 706 34 692 32 650C27 504 27 350 32 204C34 162 50 148 92 146Z" fill="url(#well)" stroke="url(#trim)" stroke-width="5"/>
+      <!-- control panel -->
+      <rect x="794" y="146" width="160" height="562" rx="30" fill="url(#panel)" stroke="url(#trim)" stroke-width="5"/>
+      <g class="grille" stroke="#050507" stroke-width="8" stroke-linecap="round"><path d="M822 612H926M822 632H926M822 652H926M822 672H926"/></g>
+      <g class="numerals" fill="#efe5d2" font-family="'TVText','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="21" text-anchor="middle"><text x="874" y="184">1</text><text x="941" y="234">2</text><text x="916" y="313">3</text><text x="832" y="313">4</text><text x="807" y="234">5</text></g>
+      <g class="ticks" stroke="#efe5d2" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M831 474l-6 6M817 447h-8M822 416l-7-4M843 394l-4-7M874 386v-8M905 394l4-7M926 416l7-4M931 447h8M917 474l6 6"/></g>
+      <!-- name plate -->
+      <rect x="296" y="732" width="214" height="46" rx="9" fill="#16151a"/><rect x="296" y="732" width="214" height="46" rx="9" fill="none" stroke="#e9ddc6" stroke-opacity=".75" stroke-width="2"/>
+      <text id="plate" x="403" y="763" fill="#f4ead8" font-family="'Segoe UI Black','Arial Black','TVText',sans-serif" font-weight="900" font-size="23" letter-spacing="3" text-anchor="middle">RŌNIN</text>
+      <!-- clock on top -->
+      <path d="M716 122v-9M836 122v-9" stroke="#111015" stroke-width="12" stroke-linecap="round"/><path d="M698 60q2-10 12-10H842q10 0 12 10l6 44q1 10-9 10H701q-10 0-9-10Z" fill="#24222a"/><path d="M698 60q2-10 12-10H842q10 0 12 10" fill="none" stroke="#5b5766" stroke-width="2.5"/><rect x="708" y="62" width="136" height="42" rx="6" fill="#0a0708"/>
+      <text id="clock" x="776" y="95" fill="#FF8A3D" font-family="ui-monospace,Consolas,Menlo,monospace" font-weight="700" font-size="34" text-anchor="middle">--:--</text>
+    </svg>
+    <div class="scr" id="scr">
+      <canvas id="tv" width="960" height="720" role="img" aria-label="The television"></canvas>
+      <div class="glass" aria-hidden="true"></div>
+    </div>
+    <div class="knob knob-ch" id="k-ch" role="slider" tabindex="0" aria-label="Channel" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><i></i></div>
+    <div class="knob knob-vol" id="k-vol" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i></i></div>
+    <button class="power" id="k-pow" type="button" aria-pressed="true" aria-label="Television on or off"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5v8M6.6 7a7.6 7.6 0 1 0 10.8 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  </div>
+</div>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<section class="sec hero" id="top" data-mode="tv">
+  <div class="copy">
+    <h1>A TV station that lives in your computer</h1>
+    <div class="get" data-get>
+      <div class="get-before">
+        <p class="lede">Rōnin TV turns a Windows computer into a round-the-clock station for the TVs at home. You add the shows. It makes the channels, the schedule and the guide.</p>
+        <p class="act for-pc"><a class="btn" data-dl href="https://github.com/roninkray/ronin-tv/releases/latest/download/RoninTV-Windows.zip">Download for Windows</a></p>
+        <p class="act for-phone"><button class="btn" data-send type="button">Send the link to my computer</button></p>
+        <p class="fine">Free, <span data-size>192 MB</span>. Nothing else to install on the computer.<span class="for-phone-in"> It runs on Windows, so grab it there.</span></p>
+      </div>
+    </div>
+    <p class="try js-only" id="try-hero">Go on, turn the big knob.</p>
+  </div>
+  <div class="spot"></div>
+</section>
+
+<section class="sec live" id="live-tv" data-mode="tv">
+  <div class="copy">
+    <h2>It's on, even when nobody's watching</h2>
+    <p>Every channel runs by the clock, the way TV used to. You switch on halfway through something, you miss a bit, and there's always something next.</p>
+    <div class="air js-only" id="air"></div>
+    <p class="try js-only" id="try-live">Switch channel, wait a moment, then go back. You'll have missed some.</p>
+  </div>
+  <div class="spot"></div>
+</section>
+
+<section class="sec guide" id="guide" data-mode="guide">
+  <div class="copy">
+    <h2>The next two days are already planned</h2>
+    <p>Rōnin TV fills every channel 48 hours ahead and writes the TV guide to match. It shows up in your TV app like any other guide.</p>
+    <div class="js-only">
+      <label class="ahead" for="ahead"><span>Look ahead</span><output id="ahead-out" for="ahead">Now</output></label>
+      <input class="range" type="range" id="ahead" min="0" max="2880" step="5" value="0">
+      <div class="pickd" id="picked"></div>
+      <p class="try">Drag the picture sideways. The channel knob moves up and down.</p>
+    </div>
+  </div>
+  <div class="spot"></div>
+</section>
+
+<section class="sec shelf flip" id="shows" data-mode="mine">
+  <div class="copy">
+    <h2>It starts empty. You decide what's on</h2>
+    <p>Type a show's name and Rōnin TV looks for its episodes on the Internet Archive. Or press Open folder and put your own videos there, one folder per show.</p>
+    <div class="dash js-only">
+      <div class="find"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Add a show, search by title" aria-label="Add a show, search by title"></div>
+      <div class="found" id="found"></div>
+      <div class="lib" id="lib" aria-live="polite"></div>
+    </div>
+    <p class="fine">The shows on this page are made up, so you can play. In the real thing, only add what you have the right to watch.</p>
+  </div>
+  <div class="spot"></div>
+</section>
+
+<section class="sec build" id="channel" data-mode="mine">
+  <div class="copy">
+    <h2>Mix your own channel</h2>
+    <p class="narrow">You start with one channel that plays everything you add. Make more, and say how often each show comes round, from rarely to lots. The schedule is rebuilt on the spot. What's on now gets to finish first.</p>
+    <div class="js-only">
+      <p class="try" id="try-build">Drag another show onto the TV, or press it. Then change how often it airs.</p>
+      <div class="cards" id="cards"></div>
+      <div class="strip-h"><label>Channel 5 <input id="ch-name" maxlength="22" value="My channel" aria-label="Name of channel 5" autocomplete="off" spellcheck="false"></label><span id="strip-say"></span></div>
+      <div class="strip"><canvas id="strip" width="1600" height="224" role="img" aria-label="Channel 5 for the next 48 hours"></canvas><div class="strip-hours" aria-hidden="true" id="strip-hours"></div></div>
+    </div>
+  </div>
+  <div class="spot"></div>
+</section>
+
+<section class="sec name flip" id="name" data-mode="ident">
+  <div class="copy">
+    <h2>Give your TV a name</h2>
+    <p>It's the first thing Rōnin TV asks. It goes on every channel's logo, and it's the name you'll see in your TV app.</p>
+    <div class="js-only">
+      <input class="brand-in" id="brand" maxlength="40" placeholder="e.g. Grandma's TV" aria-label="Name your TV" autocomplete="off" spellcheck="false" value="Rōnin TV">
+      <div class="tiles"><canvas data-logo="1" width="512" height="512" role="img" aria-label="Logo of channel 1, Saturday Morning"></canvas><canvas data-logo="2" width="512" height="512" role="img" aria-label="Logo of channel 2, Wind and Water"></canvas><canvas data-logo="4" width="512" height="512" role="img" aria-label="Logo of channel 4, Nothing Much"></canvas></div>
+      <p class="try">Type your own. The set gets a new name plate too.</p>
+    </div>
+  </div>
+  <div class="spot"></div>
+</section>
+
+<section class="sec connect" id="connect" data-mode="connect">
+  <div class="copy">
+    <h2>Then type one address into your TV</h2>
+    <ol class="steps" id="steps">
+      <li class="on"><button type="button" data-step="0">Get a TV app that plays IPTV</button><div class="step-in"><p>On Android TV, install OTT Navigator or TiviMate from the Google Play Store.</p></div></li>
+      <li><button type="button" data-step="1">Add a playlist by its address</button><div class="step-in"><p>Choose Add playlist, then Link or URL. Rōnin TV shows you the address on your computer. It looks like this one:</p>
+        <p class="addr">http://192.168.1.25:8000/tv</p>
+        <div class="type js-only"><input id="addr" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Type the address into the TV" placeholder="Type it here"><button class="btn-2" id="addr-go" type="button">Type it for me</button></div></div></li>
+      <li><button type="button" data-step="2">Watch</button><div class="step-in"><p>Your channels, their logos and the guide are in the app. The TV and the computer need to be on the same Wi-Fi.</p></div></li>
+    </ol>
+  </div>
+  <div class="spot"></div>
+</section>
+
+<section class="sec final" id="get" data-mode="night">
+  <div class="copy">
+    <h2>Get Rōnin TV</h2>
+    <div class="get" data-get>
+      <div class="get-before">
+        <p class="act for-pc"><a class="btn" data-dl href="https://github.com/roninkray/ronin-tv/releases/latest/download/RoninTV-Windows.zip">Download for Windows</a></p>
+        <p class="act for-phone"><button class="btn" data-send type="button">Send the link to my computer</button></p>
+        <p class="fine">Free, <span data-size>192 MB</span>. Your browser opens with a three-step welcome.</p>
+        <p class="fine small">Includes FFmpeg (GPLv3), source: <a href="https://ffmpeg.org">ffmpeg.org</a> and <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a>. Show details from <a href="https://www.tvmaze.com">TVmaze</a> (CC BY-SA).</p>
+      </div>
+    </div>
+    <h3>Good to know</h3>
+    <dl class="know">
+      <dt>The computer has to stay on</dt>
+      <dd>It is the station. Rōnin TV sits quietly by the clock and keeps the computer awake while someone is watching. When the computer is off or asleep, so is your TV.</dd>
+      <dt>Windows may warn you the first time</dt>
+      <dd>The app isn't signed, so Windows may say it protected your PC. Press More info, then Run anyway. When it asks about network access, tick both boxes and allow it, or your TV can't reach the computer.</dd>
+      <dt>TV apps to try</dt>
+      <dd><ul class="apps"><li><b>Android TV, Google TV, Fire TV</b> OTT Navigator, TiviMate, Televizo, Kodi</li><li><b>Samsung, LG</b> SS IPTV, Smart IPTV</li><li><b>iPhone, iPad, Apple TV</b> iPlayTV, UHF</li><li><b>Windows, Mac</b> Kodi, or VLC without the guide</li></ul>
+      OTT Player takes the playlist as a file, and can't show your guide or logos.</dd>
+      <dt>It's for your home</dt>
+      <dd>There's no login, so anyone on your Wi-Fi can open its page. It needs the internet, and new versions don't install themselves.</dd>
+      <dt>Shows vary</dt>
+      <dd>Some are easy to find on the Internet Archive, some have a handful of episodes, some have none. For those, your own files fill the gap. Videos under a minute are skipped. The first time you tune in to a show from the Archive, give it 15 to 20 seconds.</dd>
+    </dl>
+  </div>
+  <div class="spot"></div>
+</section>
+</main>
+
+<template id="t-after">
+  <div class="after" tabindex="-1">
+    <p class="after-h">It's downloading. What happens next:</p>
+    <ol>
+      <li>Right-click the zip and choose <b>Extract All</b>. It takes about 480 MB, and won't start from inside the zip.</li>
+      <li>Open the <b>Ronin TV</b> folder and double-click <b>Ronin TV.exe</b>.</li>
+      <li>Windows may say it protected your PC. The app isn't signed, that's all. Have a go here:
+        <span class="smart"><span class="smart-h">Windows protected your PC</span><button type="button" data-more>More info</button><button type="button" data-run hidden>Run anyway</button><span class="smart-ok" hidden>That's it. Same two clicks on the real one.</span></span></li>
+      <li>When Windows asks about network access, tick both boxes and allow it. Your TV needs it.</li>
+    </ol>
+    <p class="fine">Nothing happened? <a data-again href="https://github.com/roninkray/ronin-tv/releases/latest/download/RoninTV-Windows.zip">Start the download again</a></p>
+  </div>
+</template>
+
+<footer class="rf">
+  <a class="rf-me" href="../"><span class="rf-mark" aria-hidden="true"></span><span>Made by Rōnin</span></a>
+  <ul class="rf-links">
+    <li><a href="../dusk/">DUSK</a></li>
+    <li><a href="../pairo/">Pairo</a></li>
+    <li><a href="https://untz.co.il/">UNTZ</a></li>
+    <li><a href="../wisp/">WISP</a></li>
+    <li><a href="../tv/" aria-current="page">Rōnin TV</a></li>
+  </ul>
+  <a class="rf-tip" href="../#coffee">Buy me a coffee</a>
+</footer>
+<script src="shows.js?v=1"></script>
+<script src="tv.js?v=1"></script>
+</body>
+</html>
