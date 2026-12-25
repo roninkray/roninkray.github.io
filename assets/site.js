@@ -106,7 +106,7 @@
     function measure() {
       phone = innerWidth < 900; if (phone) return; box.classList.add('loose');
       var r = box.getBoundingClientRect(), f = $('.face').getBoundingClientRect();
-      W = phone ? r.width : f.left - poster.getBoundingClientRect().left; H = r.height; floorPad = phone ? 12 : $('.more').offsetHeight + 30;
+      W = phone ? r.width : Math.min(f.left, $('.more').getBoundingClientRect().left - 8) - poster.getBoundingClientRect().left; H = r.height; floorPad = phone ? 12 : 52;
       R = clamp((phone ? W * .17 : Math.min(W * .15, H * .155)), 54, 128) / 2; box.style.setProperty('--toy', R * 2 + 'px');
     }
     measure();
@@ -357,7 +357,7 @@
     function links() {
       var text = area.value.trim(), q = encodeURIComponent;
       $('.gmail', ways).href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + q(subject()) + '&body=' + q(text);
-      $('.app', ways).href = 'mailto:' + to + '?subject=' + q(subject()) + '&body=' + q(text);
+      $('.by-mail', ways).href = 'mailto:' + to + '?subject=' + q(subject()) + '&body=' + q(text);
     }
     function offer(say) { links(); ways.hidden = false; note.textContent = say; }
     form.addEventListener('submit', function (e) {

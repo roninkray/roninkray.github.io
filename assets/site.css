@@ -166,6 +166,9 @@ a { color: inherit; }
 .meet.night.night .desk img { animation: none; filter: brightness(.2) saturate(1.3); }
 .meet.night .tile { color: #17171C; }
 .meet.night .t-pr { color: #fff; }
+.meet.night .big-icons a, .meet.night .idea label span { color: #17171C; }
+.meet.night .big-icons a:hover, .meet.night .idea input:checked + span { color: #fff; }
+.meet.night .idea input:checked + span { background: #5B3BD6; }
 .meet.night .neon { background: url(folio/bench.webp) 41.2% 11.5% / 1111% 256% no-repeat; mix-blend-mode: screen; filter: brightness(.68) contrast(3.4); -webkit-mask: radial-gradient(closest-side, #000 72%, transparent); mask: radial-gradient(closest-side, #000 72%, transparent); }
 .meet.night .desk-say, .meet.night .meet-head p, .meet.night .hello > p, .meet.night .idea legend, .meet.night .note { color: #B9B3CC; }
 .meet.night .pill { background: rgba(40, 32, 62, .8); box-shadow: none; color: #fff; }
