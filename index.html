@@ -20,9 +20,9 @@
 <meta property="og:image:alt" content="Rōnin smiling, with a hand-drawn logo of the same face traced on top, next to the signature">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/madefor-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/foot.css?v=6">
+<link rel="stylesheet" href="assets/foot.css?v=7">
 <link rel="stylesheet" href="assets/tip.css?v=6">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -239,7 +239,12 @@
   </figure>
 
   <a class="more" href="#dusk" aria-label="Scroll down to DUSK">
-    <svg viewBox="0 0 240 112" aria-hidden="true">
+    <span class="sticker" aria-hidden="true">
+      <svg class="turn" viewBox="0 0 120 120"><defs><path id="rim" d="M60 14a46 46 0 1 1-.1 0"/></defs>
+        <text><textPath href="#rim" textLength="286" lengthAdjust="spacing">SCROLL ✦ THERE’S MORE ✦ </textPath></text></svg>
+      <svg class="drop-arrow" viewBox="0 0 40 48"><path d="M20 4v34M7 26l13 14 13-14"/></svg>
+    </span>
+    <svg class="hintworld" viewBox="0 0 240 112" aria-hidden="true">
       <defs>
         <linearGradient id="pl" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#2B2E8E"/><stop offset=".5" stop-color="#8A52B8"/><stop offset="1" stop-color="#FFB089"/></linearGradient>
         <path id="orb" d="M16 74a104 25 0 1 1 208 0a104 25 0 1 1-208 0"/>
@@ -381,9 +386,24 @@
     <a href="https://roninkray.wixsite.com/portfolio/about" target="_blank" rel="noopener">About</a>
   </nav>
 
-  <a class="bench" href="https://roninkray.wixsite.com/portfolio" target="_blank" rel="noopener" aria-label="Open the portfolio">
-    <img src="assets/folio/bench.webp" width="2000" height="740" alt="Rōnin’s product designs on a white desk, under a neon version of the logo and signature" loading="lazy">
-  </a>
+  <div class="bench">
+    <div class="desk">
+      <img src="assets/folio/bench.webp" width="2000" height="740" alt="Rōnin’s product designs on a white desk, under a neon version of the logo and signature" loading="lazy">
+      <a class="spot low" href="https://roninkray.wixsite.com/portfolio/vinyls" target="_blank" rel="noopener" style="--x:11.75%;--y:5.41%;--w:20.50%;--h:28.38%"><b>Vinyls</b></a>
+      <a class="spot" href="https://roninkray.wixsite.com/portfolio/e-canter" target="_blank" rel="noopener" style="--x:3.25%;--y:33.11%;--w:12.75%;--h:48.65%"><b>E-canter kettle</b></a>
+      <a class="spot" href="https://roninkray.wixsite.com/-portfolio/apparel" target="_blank" rel="noopener" style="--x:29.50%;--y:52.03%;--w:18.25%;--h:21.62%"><b>Footwear</b></a>
+      <a class="spot" href="https://roninkray.wixsite.com/portfolio/hammer" target="_blank" rel="noopener" style="--x:33.25%;--y:81.76%;--w:12.25%;--h:14.19%"><b>Hammer 2.0</b></a>
+      <a class="spot" href="https://roninkray.wixsite.com/portfolio/rk23" target="_blank" rel="noopener" style="--x:48.25%;--y:35.14%;--w:5.25%;--h:56.08%"><b>RK.23 vacuum</b></a>
+      <a class="spot" href="https://roninkray.wixsite.com/portfolio/punch-bowl" target="_blank" rel="noopener" style="--x:55.25%;--y:45.95%;--w:17.50%;--h:27.70%"><b>Punch Bowl</b></a>
+      <a class="spot" href="https://roninkray.wixsite.com/portfolio/screw-cups" target="_blank" rel="noopener" style="--x:71.00%;--y:58.11%;--w:9.50%;--h:36.49%"><b>Screw Cups</b></a>
+      <a class="spot" href="https://roninkray.wixsite.com/portfolio/the-soupporter" target="_blank" rel="noopener" style="--x:81.25%;--y:43.24%;--w:18.00%;--h:27.03%"><b>SoUPPORTER</b></a>
+      <a class="spot" href="https://roninkray.wixsite.com/portfolio/screw-cups" target="_blank" rel="noopener" style="--x:85.50%;--y:70.95%;--w:7.25%;--h:25.00%"><b>Screw Cups</b></a>
+      <a class="spot low" href="https://roninkray.wixsite.com/portfolio/glitched-pots" target="_blank" rel="noopener" style="--x:74.00%;--y:12.16%;--w:11.75%;--h:12.16%"><b>Glitched Pots</b></a>
+      <a class="spot low" href="https://roninkray.wixsite.com/portfolio/ohjo" target="_blank" rel="noopener" style="--x:86.25%;--y:13.24%;--w:5.25%;--h:16.22%"><b>OHJO jar opener</b></a>
+      <button type="button" class="neon" style="--x:37.5%;--y:7%;--w:9%;--h:39%" aria-label="The neon sign" aria-pressed="false"></button>
+    </div>
+  </div>
+  <p class="desk-say">Pick anything on the desk.</p>
 
   <div class="meet-head">
     <h2 id="h-meet">I design real things too.</h2>
@@ -437,8 +457,12 @@
       </fieldset>
       <div class="slip"><textarea name="text" rows="4" maxlength="1200" aria-label="Your message" placeholder="I wish there was a thing that..."></textarea></div>
       <div class="box"><i aria-hidden="true"></i><button class="drop" type="submit">Drop it in the box</button></div>
-      <p class="note" role="status">It opens in your email, ready to send.</p>
-      <p class="note alt" hidden><a href="mailto:RoninKray@Gmail.com">Open the email again</a><button type="button" class="copy">Copy it instead</button></p>
+      <p class="note" role="status"></p>
+      <div class="ways" hidden>
+        <a class="way gmail" target="_blank" rel="noopener">Send with Gmail</a>
+        <a class="way app">Mail app</a>
+        <button type="button" class="way copy">Copy the text</button>
+      </div>
     </form>
   </div>
 </section>
@@ -459,6 +483,6 @@
 <a class="up" href="#top" aria-label="Back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg></a>
 
 <script src="assets/tip.js?v=6" defer></script>
-<script src="assets/site.js?v=9" defer></script>
+<script src="assets/site.js?v=10" defer></script>
 </body>
 </html>

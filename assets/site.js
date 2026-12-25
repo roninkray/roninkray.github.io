@@ -106,7 +106,7 @@
     function measure() {
       phone = innerWidth < 900; if (phone) return; box.classList.add('loose');
       var r = box.getBoundingClientRect(), f = $('.face').getBoundingClientRect();
-      W = phone ? r.width : f.left - poster.getBoundingClientRect().left; H = r.height; floorPad = phone ? 12 : $('.more').offsetHeight * .9 + 8;
+      W = phone ? r.width : f.left - poster.getBoundingClientRect().left; H = r.height; floorPad = phone ? 12 : $('.more').offsetHeight + 30;
       R = clamp((phone ? W * .17 : Math.min(W * .15, H * .155)), 54, 128) / 2; box.style.setProperty('--toy', R * 2 + 'px');
     }
     measure();
@@ -328,6 +328,8 @@
     if (calm) draw(20); else loop(s, function (t, dt) { snow -= dt; draw(Date.now() / 1000 % 36000); });
   })();
 
+  if (!calm) setInterval(function () { if (scrollY < 5 && !document.hidden) { spun += .5; var s = $('.sticker .turn'); if (s) s.style.transform = 'rotate(' + spun + 'deg)'; } }, 40);
+  var spun = 0;
   var words = $('.say-scroll textPath'), turn = $('animate', words);
   // one turn of the orbit is exactly one "SCROLL", whatever size the letters are
   function orbit() { var one = words.getComputedTextLength() / 8; if (one) turn.setAttribute('to', String(-one)); }
@@ -339,35 +341,100 @@
   (function () {
     var up = $('.up'), poster = $('.poster');
     var last = scrollY, back = false, small = matchMedia('(max-width: 899px)');
-    function see() { var y = scrollY, end = y + innerHeight > document.documentElement.scrollHeight - 80; if (Math.abs(y - last) > 4) { back = y < last; last = y; } up.classList.toggle('on', y > innerHeight * .7 && (!small.matches || back || end)); poster.classList.toggle('gone', y > innerHeight * .45); poster.style.setProperty('--lift', (calm ? 0 : -Math.min(y * .35, 120)) + 'px'); }
+    function see() { var y = scrollY, end = y + innerHeight > document.documentElement.scrollHeight - 80; if (Math.abs(y - last) > 4) { back = y < last; last = y; } up.classList.toggle('on', y > innerHeight * .7 && (!small.matches || back || end)); var wide = innerWidth >= 900; poster.classList.toggle('gone', y > (wide ? 90 : innerHeight * .45)); poster.style.setProperty('--lift', (calm || wide ? 0 : -Math.min(y * .35, 120)) + 'px');
+    if (!calm) poster.style.setProperty('--spin', (y * 1.6) + 'deg'); }
     addEventListener('scroll', see, { passive: true }); addEventListener('resize', see); see();
   })();
 
-  /* ---------- the suggestion box: the slip drops in, then your email opens with it written ---------- */
+  /* ---------- the suggestion box. With a Web3Forms key it sends from the page; without one it offers Gmail, the mail app or copy ---------- */
   (function () {
-    var form = $('.idea'), area = $('textarea', form), note = $('.note', form), alt = $('.note.alt', form), text = '', wait = 0;
+    var KEY = '';   // free key from web3forms.com, sent to RoninKray@Gmail.com. It is meant to be public.
+    var form = $('form.idea'); if (!form) return;
+    var area = $('textarea', form), note = $('.note', form), ways = $('.ways', form), drop = $('.drop', form), to = 'RoninKray@Gmail.com';
+    function kind() { return $('input:checked', form).value; }
+    function subject() { return kind() === 'Inquiry' ? 'Inquiry' : 'Suggestion: a new ' + kind().toLowerCase(); }
+    function fall() { form.classList.remove('dropping'); void form.offsetWidth; if (!calm) form.classList.add('dropping'); }
+    function links() {
+      var text = area.value.trim(), q = encodeURIComponent;
+      $('.gmail', ways).href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + q(subject()) + '&body=' + q(text);
+      $('.app', ways).href = 'mailto:' + to + '?subject=' + q(subject()) + '&body=' + q(text);
+    }
+    function offer(say) { links(); ways.hidden = false; note.textContent = say; }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var idea = area.value.trim(), kind = $('input:checked', form).value;
-      if (!idea) { note.textContent = 'Write something on the slip first.'; area.focus(); return; }
-      text = idea;
-      var url = 'mailto:RoninKray@Gmail.com?subject=' + encodeURIComponent(kind === 'Inquiry' ? 'Inquiry' : 'Suggestion: a new ' + kind.toLowerCase()) + '&body=' + encodeURIComponent(idea);
-      $('a', alt).href = url;
-      clearTimeout(wait); form.classList.remove('dropping'); form.offsetWidth; form.classList.add('dropping');
-      wait = setTimeout(function () {
-        note.textContent = 'Your email app is opening. Press send there.'; alt.hidden = false; location.href = url;
-        setTimeout(function () { form.classList.remove('dropping'); }, 900);
-      }, calm ? 0 : 900);
+      var text = area.value.trim();
+      if (!text) { note.textContent = 'Write something on the slip first.'; area.focus(); return; }
+      if (!KEY) { offer('Almost in. How would you like to send it?'); return; }
+      drop.disabled = true; note.textContent = 'Sending...';
+      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: KEY, subject: subject(), message: text, from_name: 'Suggestion box' }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { if (!d.success) throw 0; fall(); ways.hidden = true; note.textContent = 'It’s in the box. Thank you!'; setTimeout(function () { area.value = ''; }, 700); })
+        .catch(function () { offer('That didn’t go through. Send it one of these ways:'); })
+        .then(function () { drop.disabled = false; });
+    });
+    ways.addEventListener('click', function (e) { if (e.target.closest('a')) { links(); fall(); note.textContent = 'Press send there, and it’s in.'; } });
+    $('.copy', ways).addEventListener('click', function () {
+      var all = 'To: ' + to + '\nSubject: ' + subject() + '\n\n' + area.value.trim();
+      navigator.clipboard.writeText(all).then(function () { note.textContent = 'Copied. Paste it in any message to ' + to + '.'; }, function () { note.textContent = 'Couldn’t copy. The address is ' + to + '.'; });
     });
     form.addEventListener('change', function () {
-      var ask = $('input:checked', form).value === 'Inquiry';
+      var ask = kind() === 'Inquiry';
       $('legend', form).textContent = ask ? 'What would you like to ask?' : 'What should I make next?';
       area.placeholder = ask ? 'Hi Rōnin, I wanted to ask...' : 'I wish there was a thing that...';
-      if (!area.value.trim()) note.textContent = 'It opens in your email, ready to send.';
+      if (!ways.hidden) links();
     });
-    $('.copy', form).addEventListener('click', function () {
-      var b = this, all = 'To: RoninKray@Gmail.com\n\n' + text;
-      if (navigator.clipboard) navigator.clipboard.writeText(all).then(function () { b.textContent = 'Copied'; }, function () { area.select(); }); else area.select();
+    area.addEventListener('input', function () { if (!ways.hidden) links(); });
+  })();
+
+  /* ---------- the desk and the easter eggs ---------- */
+  (function () {
+    var meet = $('.meet'), poster = $('.poster'), bench = $('.bench'), neon = $('.neon');
+    function centre() { bench.scrollLeft = (bench.scrollWidth - bench.clientWidth) * .46; }
+    centre(); addEventListener('load', centre);
+    neon.addEventListener('click', function () { var on = meet.classList.toggle('night'); neon.setAttribute('aria-pressed', on); });
+    var apps = [['dusk', 'dusk/'], ['pairo', 'pairo/'], ['untz', 'https://untz.co.il/'], ['wisp', 'wisp/'], ['tv', 'tv/']];
+    // 1. shake the mouse over the header, like DUSK: a ring of the apps opens under it
+    var turns = [], last = 0, dir = 0, ring = null, timer;
+    function shut() { if (ring) { ring.remove(); ring = null; } }
+    poster.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var dx = e.clientX - last; last = e.clientX;
+      if (Math.abs(dx) < 14 || Math.abs(dx) > 400) return;
+      var d = dx > 0 ? 1 : -1, now = Date.now(); if (d === dir) return; dir = d;
+      turns.push(now); while (turns.length && now - turns[0] > 700) turns.shift();
+      if (turns.length < 5 || ring) return;
+      ring = document.createElement('div'); ring.className = 'ring-egg';
+      ring.style.left = clamp(e.clientX, 110, innerWidth - 110) + 'px'; ring.style.top = clamp(e.clientY, 110, innerHeight - 110) + 'px';
+      apps.forEach(function (a, i) {
+        var l = document.createElement('a'), g = -Math.PI / 2 + i * Math.PI * 2 / apps.length;
+        l.href = a[1]; l.style.setProperty('--dx', Math.cos(g) * 82 + 'px'); l.style.setProperty('--dy', Math.sin(g) * 82 + 'px'); l.style.animationDelay = i * 45 + 'ms';
+        l.innerHTML = '<img alt="' + a[0] + '" src="assets/icon-' + a[0] + '.png">'; ring.appendChild(l);
+      });
+      document.body.appendChild(ring); clearTimeout(timer); timer = setTimeout(shut, 6000); turns = [];
     });
+    addEventListener('scroll', shut, { passive: true }); addEventListener('click', shut);
+    // 2. type a word
+    var typed = '';
+    addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey || !e.key || e.key.length !== 1 || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+      typed = (typed + e.key.toLowerCase()).slice(-5);
+      if (/untz$/.test(typed) && !calm) { poster.classList.remove('rave'); void poster.offsetWidth; poster.classList.add('rave'); }
+      if (/dusk$/.test(typed)) { poster.classList.add('dusky'); setTimeout(function () { poster.classList.remove('dusky'); }, 8000); }
+      if (/ronin$/.test(typed)) boss();
+    });
+    // 3. the owner's: the little mark in the footer, five times (or type ronin)
+    var taps = 0, wait, mark = $('.rf-me');
+    function boss() {
+      if ($('.boss')) return;
+      var b = document.createElement('p'); b.className = 'boss'; b.setAttribute('role', 'status'); b.textContent = 'Welcome back, boss. Go make something.'; document.body.appendChild(b);
+      setTimeout(function () { b.remove(); }, 3600);
+      for (var i = 0; !calm && i < 26; i++) {
+        var m = document.createElement('img'); m.className = 'rain'; m.alt = ''; m.src = 'assets/icon-' + apps[i % 5][0] + '.png';
+        m.style.left = Math.random() * 94 + 'vw'; m.style.animationDelay = Math.random() * 1.2 + 's'; m.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+        m.addEventListener('animationend', function () { this.remove(); }); document.body.appendChild(m);
+      }
+    }
+    if (mark) mark.addEventListener('click', function (e) { e.preventDefault(); clearTimeout(wait); if (++taps >= 5) { taps = 0; boss(); return; } wait = setTimeout(function () { taps = 0; scrollTo(0, 0); }, 450); });
+    console.log('Hi, curious one. Try shaking your mouse at the top, or type "dusk" or "untz".');
   })();
 })();
