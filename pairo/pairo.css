@@ -313,3 +313,25 @@ html:not(.js) .away .copy { margin-inline: auto; }
 .till { position: relative; width: 356px; max-width: 100%; padding: 8px 8px 14px; border-radius: 44px; background: #121212; box-shadow: inset 0 0 0 8px #050607, 0 0 0 1.500px var(--rim), var(--shadow); }
 .till .sb { padding-top: 8px; } .till .kofi-crop { border-radius: 0; } .till .kofi-wait { color: var(--soft); } .till .kofi-alt { margin: 10px 0 8px; color: var(--soft); }
 @media (max-width: 999px) { .treat { display: flex; flex-direction: column; align-items: center; padding: 72px 8px 56px; } .treat .copy { align-self: center; padding-inline: 12px; margin-bottom: 34px; } .treat .swing, .me { display: none; } }
+
+/* ---------- languages: the switch, the app's own language, and Hebrew ---------- */
+:root { --lang-top: 18px; --lang-right: clamp(16px, 2.5vw, 48px); }
+.top { padding-right: calc(clamp(16px, 2.5vw, 48px) + 236px); }
+.applang { margin-top: 8px; font-size: 14px; color: var(--soft); }
+@media (max-width: 759px) {
+  :root { --lang-top: 8px; --lang-right: 12px; }
+  .top { padding-top: 54px; padding-right: clamp(16px, 2.5vw, 48px); }
+  .hero { padding-top: 124px; }
+}
+.lang-he :is(.hero-copy, .copy, .get, .there-in, .know) { direction: rtl; }
+.lang-he .try { padding-left: 0; padding-right: 22px; }
+.lang-he .try::before { left: auto; right: 0; }
+.lang-he .steps { margin-left: 0; margin-right: -14px; }
+.lang-he .next ol { padding-left: 0; padding-right: 1.2em; }
+.lang-he .away .try { text-align: right; }
+.lang-he .app textarea { direction: ltr; }   /* the demo keeps the app's own English */
+@media (max-width: 999px) {
+  .lang-he .hero .try { padding-left: 20px; padding-right: 42px; }
+  .lang-he .hero .try::before { left: auto; right: 20px; }
+  .lang-he .steps { margin-right: 0; }
+}

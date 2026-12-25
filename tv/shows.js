@@ -13,6 +13,14 @@ const hex = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
 const blend = (a, b, k) => { a = hex(a); b = hex(b); return "rgb(" + a.map((v, i) => Math.round(mix(v, b[i], k))).join() + ")"; };
 const ramp = (stops, k) => { k = clamp(k, 0, .9999) * (stops.length - 1); const i = floor(k); return blend(stops[i], stops[i + 1], k - i); };
 const INK = "#1b1418";
+const tr = window.tr;
+// the pen only knows Latin capitals: Hebrew and Russian are set in the system's own type
+const FOREIGN = /[\u0400-\u04FF\u0590-\u05FF]/, HEBREW = /[\u0590-\u05FF]/;
+const face = size => (document.documentElement.lang === "he" ? "700 " : "800 ") + size * 1.3 + "px " + (document.documentElement.lang === "he" ? "Arial" : "'Segoe UI',system-ui,Arial") + ",sans-serif";
+function bidi(c) {   // Hebrew reads right to left on a canvas too
+  if (c.bidi) return; c.bidi = true;
+  ["fillText", "strokeText", "measureText"].forEach(k => { const f = c[k].bind(c); c[k] = (s, ...a) => { c.direction = HEBREW.test(s) ? "rtl" : "ltr"; return f(s, ...a); }; });
+}
 
 /* ── hand lettering: one-stroke capitals on a 4 × 6 grid ── */
 const GLYPH = { A: "062046 1434", B: "06003041423303 3344453606", C: "4130100105163645", D: "06002041452606", E: "40000646 0333", F: "400006 0333",
@@ -33,7 +41,7 @@ for (const ch in GLYPH) {
 
 /* ── the pen: wobbly ink, redrawn a few times a second like cel animation ── */
 class Pen {
-  constructor(ctx) { this.c = ctx; this.k = 0; this.b = 0; this.still = false; }
+  constructor(ctx) { this.c = ctx; this.k = 0; this.b = 0; this.still = false; bidi(ctx); }
   frame(t) { this.b = this.still ? 0 : floor(t * 6) % 3; this.k = 0; this.c.lineJoin = this.c.lineCap = "round"; }
   j(a) { const s = sin(++this.k * 78.233 + this.b * 37.719) * 43758.5453; return (s - floor(s) - .5) * 2 * a; }
   paint(fill, stroke, w) {
@@ -78,11 +86,16 @@ class Pen {
     this.oval(x, y, r, r * 1.08, white, INK, 3.5); this.c.fillStyle = INK; this.c.beginPath(); this.c.arc(x + lx * r * .45, y + ly * r * .45, r * .42, 0, TAU); this.c.fill();
   }
   wash(col, x = 0, y = 0, w = 640, h = 480) { this.c.fillStyle = col; this.c.fillRect(x, y, w, h); }
-  measure(s, size) { const u = size / 6; let w = 0; for (const ch of s) w += ch === " " ? 2.7 * u : ((glyphs[ch] || glyphs["-"]).w + 1.75) * u; return w - 1.75 * u; }
+  measure(s, size) { s = tr(s).toUpperCase(); if (FOREIGN.test(s)) { this.c.save(); this.c.font = face(size); const m = this.c.measureText(s).width; this.c.restore(); return m; } const u = size / 6; let w = 0; for (const ch of s) w += ch === " " ? 2.7 * u : ((glyphs[ch] || glyphs["-"]).w + 1.75) * u; return w - 1.75 * u; }
   text(str, x, y, size, col, o = {}) {
-    str = String(str).toUpperCase(); const u = size / 6, w = o.w || size * .17;
+    str = tr(String(str)).toUpperCase(); const u = size / 6, w = o.w || size * .17;
     if (o.max) { const m = this.measure(str, size); if (m > o.max) return this.text(str, x, y + (size - size * o.max / m) / 2, size * o.max / m, col, Object.assign({}, o, { max: 0, w: 0 })); }
     let cx = x - (o.align === "center" ? this.measure(str, size) / 2 : o.align === "right" ? this.measure(str, size) : 0);
+    if (FOREIGN.test(str)) {
+      const c = this.c, dy = o.dance ? sin((o.t || 0) * 5) * o.dance : 0; c.save(); c.font = face(size); c.textAlign = "left"; c.textBaseline = "alphabetic"; c.lineJoin = "round";
+      if (o.edge) { c.strokeStyle = o.edge; c.lineWidth = size * .3; c.strokeText(str, cx, y + size + dy); }
+      c.fillStyle = col; c.fillText(str, cx, y + size + dy); c.restore(); return;
+    }
     const k0 = this.k, draw = (colour, width) => {
       let px = cx; this.k = k0;
       for (const ch of str) {
@@ -136,15 +149,15 @@ function drawSnails(p, t, ep) {
       p.oval(ax, 226 - up, 9, 10, "#2b2026", 0, 0); p.line([[ax - 4, 217 - up], [ax - 8, 207 - up]], "#2b2026", 2.5); p.line([[ax + 4, 217 - up], [ax + 8, 207 - up]], "#2b2026", 2.5);
       if (rnd(s) > .6) p.poly([[ax + 9, 226 - up], [ax + 9, 200 - up], [ax + 25, 207 - up], [ax + 10, 213 - up]], rnd(s + 5) > .5 ? "#F2B632" : "#fff", INK, 2.5); } }
   p.wash("#E8B26B", 0, 268, 640, 212); p.line([[0, 268], [640, 268]], INK, 4, false);
-  const tr = cm * 62;
-  for (let i = 0; i < 9; i++) { const x = ((i * 90 - tr) % 810 + 810) % 810 - 80; p.line([[x, 340], [x + 46, 340]], "#fff", 6, false); }
-  for (let i = floor(cm / 10); i < floor(cm / 10) + 3; i++) { const x = 320 + (i * 10 - cm) * 62; if (x > -60 && x < 700) { p.line([[x, 268], [x, 236]], INK, 5, false); p.box(x - 32, 212, 64, 28, "#fff"); p.text(i * 10 + "cm", x, 219, 13, INK, { align: "center" }); } }
-  for (let i = 0; i < 14; i++) { const x = ((i * 61 + rnd(i) * 40 - tr) % 760 + 760) % 760 - 60; p.oval(x, 286 + rnd(i + 3) * 170, 4 + rnd(i) * 5, 3, "#C98A45", 0, 0); }
+  const rd = cm * 62;
+  for (let i = 0; i < 9; i++) { const x = ((i * 90 - rd) % 810 + 810) % 810 - 80; p.line([[x, 340], [x + 46, 340]], "#fff", 6, false); }
+  for (let i = floor(cm / 10); i < floor(cm / 10) + 3; i++) { const x = 320 + (i * 10 - cm) * 62; if (x > -60 && x < 700) { p.line([[x, 268], [x, 236]], INK, 5, false); p.box(x - 32, 212, 64, 28, "#fff"); p.text(tr("{0}cm", i * 10), x, 219, 13, INK, { align: "center" }); } }
+  for (let i = 0; i < 14; i++) { const x = ((i * 61 + rnd(i) * 40 - rd) % 760 + 760) % 760 - 60; p.oval(x, 286 + rnd(i + 3) * 170, 4 + rnd(i) * 5, 3, "#C98A45", 0, 0); }
   p.at(300 + gap * 46, 326, .92, () => snail(p, t, "#E5533D", "#F2B632", "7", 0));
   p.at(300 - gap * 46, 410, 1.12, () => snail(p, t + 1.3, "#7A5BC7", "#2E9E8F", "3", 0));
   p.box(22, 20, 250, 60, "#1b1418", 0, 0, .6);
-  p.text(gap > 0 ? "1 Turbo" : "1 Doris", 36, 29, 15, "#F2B632"); p.text(abs(gap * 7).toFixed(1) + " mm ahead", 36, 54, 13, "#fff");
-  p.text(floor(cm) + " of 200 cm", 620, 28, 16, INK, { align: "right", edge: "#fff" });
+  p.text(gap > 0 ? "1 Turbo" : "1 Doris", 36, 29, 15, "#F2B632"); p.text(tr("{0} mm ahead", abs(gap * 7).toFixed(1)), 36, 54, 13, "#fff");
+  p.text(tr("{0} of 200 cm", floor(cm)), 620, 28, 16, INK, { align: "right", edge: "#fff" });
   p.say(cut < 1.5 ? "" : pick(["And they are still going", "The pace is unbearable", "Nobody has overtaken since Tuesday", "A leaf. There is a leaf on the track", "The crowd has brought sandwiches"], t, 7));
 }
 
@@ -189,7 +202,7 @@ function drawOlga(p, t, ep) {
   arm(400, 252, 5, 540 - k * 30, 170 + (k < .1 ? 0 : 20)); 
   p.limb([[420, 236], [470, 270], [430 + cos(t * 3) * 34, 300]], "#D9507A", 20); p.line([[430 + cos(t * 3) * 34, 300], [380 + cos(t * 3) * 34, 316]], "#B98048", 9, false);
   p.box(18, 336, 122, 78, "#fff"); p.text("In the pot", 30, 346, 12, INK); p.text(n + 1, 78, 370, 32, "#D9507A", { align: "center", max: 104 });
-  p.say(k < .62 ? "Next, " + FOODN[n % 6] : pick(["Perfect", "Stir until it stops looking at you", "Season to taste. Whose taste, I can't say", "More", "My mother used two boots"], t, beat));
+  p.say(k < .62 ? tr("Next, {0}", tr(FOODN[n % 6])) : pick(["Perfect", "Stir until it stops looking at you", "Season to taste. Whose taste, I can't say", "More@soup", "My mother used two boots"], t, beat));
 }
 
 /* ───────────────────────── 3. Captain Mop ───────────────────────── */
@@ -226,7 +239,7 @@ function drawMop(p, t, ep) {
     p.line([[-108, -40], [-108, -62], [-92, -62], [-92, -52]], INK, 9, false); p.line([[-108, -40], [-108, -62], [-92, -62], [-92, -52]], "#C7CDD4", 4, false);
   }, tilt);
   waves(368, "#2C7F92", 1, 10, 52); waves(420, "#1F6578", 1.6, 12, 64);
-  p.say("Day " + (40 + floor(t / 9)) + ". " + pick(["Still no land", "Saw a door. It was closed", "The whale has better manners than my crew", "I have no crew", "Used the last of the bubble bath", "The sea is wet again"], t, 9));
+  p.say(tr("Day {0}. {1}", 40 + floor(t / 9), tr(pick(["Still no land", "Saw a door. It was closed", "The whale has better manners than my crew", "I have no crew", "Used the last of the bubble bath", "The sea is wet again"], t, 9))));
 }
 
 /* ───────────────────────── 4. The Weather, by Kevin ───────────────────────── */
@@ -245,8 +258,8 @@ function drawKevin(p, t, ep) {
   p.eye(kx - 16, ky - 16, 10, sin(t * .8), .3, t); p.eye(kx + 16, ky - 16, 10, sin(t * .8), .3, t);
   rain ? p.line([[kx - 12, ky + 6], [kx, ky + 1], [kx + 12, ky + 6]], INK, 4) : p.line([[kx - 14, ky], [kx, ky + 9], [kx + 14, ky]], INK, 4);
   p.poly([[kx, ky + 18], [kx + 9, ky + 26], [kx + 5, ky + 52], [kx, ky + 58], [kx - 5, ky + 52], [kx - 9, ky + 26]], "#D9483B", INK, 3);
-  p.text(rain ? "Rain" : "Fine, for now", 26, 22, 18, "#fff", { edge: INK }); p.text("Forecast " + (n + 1), 614, 22, 14, "#fff", { align: "right", edge: INK });
-  p.say(rain ? pick([A[0] + ". I'm so sorry", "It follows me wherever I go", "Heavy showers in " + A[0], "I had asked for sunshine"], t, 5.5) : "Now over to " + B[0]);
+  p.text(rain ? "Rain" : "Fine, for now", 26, 22, 18, "#fff", { edge: INK }); p.text(tr("Forecast {0}", n + 1), 614, 22, 14, "#fff", { align: "right", edge: INK });
+  p.say(rain ? pick([tr("{0}. I'm so sorry", tr(A[0])), "It follows me wherever I go", tr("Heavy showers in {0}", tr(A[0])), "I had asked for sunshine"], t, 5.5) : tr("Now over to {0}", tr(B[0])));
 }
 
 /* ───────────────────────── 5. Inspector Crumb ───────────────────────── */
@@ -279,7 +292,7 @@ function drawCrumb(p, t, ep) {
     const kind = clues % 4, mx = 330 + sin(t * .9) * 26, my = 226 + cos(t * 1.1) * 14;
     p.at(320, 230, 1.7, () => { if (kind === 0) { p.blob([[-34, 0], [-20, -26], [6, -30], [30, -14], [34, 12], [6, 28], [-24, 22]], "#3a3735"); p.oval(-10, -10, 7, 4, "#e8e2d2", 0, 0, -.5); } if (kind === 1) { p.poly([[-46, 6], [16, 4], [40, 14], [16, 22], [-46, 18]], "#d9d2c4"); p.box(-70, 2, 26, 20, "#3a3735"); } if (kind === 2) for (let i = 0; i < 9; i++) p.oval(-44 + i * 11, sin(i * 4) * 14, 4 + rnd(i) * 5, 4, "#d9d2c4", INK, 3); if (kind === 3) { p.box(-34, -26, 68, 52, "#e8e2d2"); p.text("IOU 1", 0, -14, 12, INK, { align: "center" }); p.text("crumpet", 0, 6, 9, INK, { align: "center" }); } });
     p.oval(mx, my, 118, 118, "rgba(255,255,255,.16)", INK, 15); p.line([[mx + 84, my + 86], [mx + 210, my + 220]], INK, 30, false); p.line([[mx + 92, my + 94], [mx + 206, my + 214]], "#4b4743", 17, false); p.line([[mx - 74, my - 46], [mx - 46, my - 76]], "#fff", 8, false);
-    p.text("Clue " + clues, 26, 24, 24, "#fff", { edge: INK });
+    p.text(tr("Clue {0}", clues), 26, 24, 24, "#fff", { edge: INK });
     p.say(["The jam was still warm", "A butter knife. Too clean", "Crumbs. But not mine", "He owed somebody a crumpet"][kind]);
   } else {
     p.wash("#3f3c39"); for (let i = 0; i < 9; i++) p.poly([[330, 44 + i * 24], [600, 26 + i * 24], [600, 36 + i * 24], [330, 54 + i * 24]], "#e8e2d2", 0, 0, .4);
@@ -320,7 +333,7 @@ function drawMoon(p, t, ep) {
     p.limb([[-24, -98], [-52, -112 - reach * 24], [-66, -134 - reach * 34]], "#EDEAF3", 16); p.limb([[28, -98], [52, -84], [50, -62 + sin(t) * 4]], "#EDEAF3", 16);
     p.blob([[30, -58], [86, -58], [78, -26], [38, -26]], "#B98048"); p.line([[32, -46], [84, -46]], INK, 3);
   });
-  p.text("Socks lost " + (3 + floor(t / 40 + .5)), 26, 26, 15, "#fff");
+  p.text(tr("Socks lost {0}", 3 + floor(t / 40 + .5)), 26, 26, 15, "#fff");
   p.say(pick(["Nothing dries up here", "It's very quiet", "Whose are these?", "I should have separated the colours", "Good view, though"], t, 10));
 }
 
@@ -338,8 +351,8 @@ function drawFish(p, t, ep) {
   // Gerald, reading the paper
   p.at(210, 330 + sin(t * .7) * 8, 1.35, () => { fish(p, t * .35, "#7A9CC6", "#4A6FA5", 1.25); p.line([[14, -8], [38, -8]], INK, 3, false); p.oval(26, -6, 12, 12, 0, INK, 3); p.poly([[54, -34], [92, -40], [92, 24], [54, 28]], "#F6F1DF"); p.poly([[92, -40], [126, -32], [126, 30], [92, 24]], "#E6DFC6"); p.text("Wet", 60, -26, 9, INK); [0, 1, 2, 3].forEach(i => { p.line([[60, -8 + i * 8], [86, -10 + i * 8]], "#8d8882", 2, false); p.line([[98, -10 + i * 9], [120, -6 + i * 9]], "#8d8882", 2, false); }); });
   for (let i = 0; i < 9; i++) { const r = (t * .16 + rnd(i)) % 1; p.oval(150 + i * 48 + sin(t * 2 + i) * 6, 400 - r * 400, 4 + rnd(i) * 7, 4 + rnd(i) * 7, "rgba(255,255,255,.25)", "#fff", 2.5); }
-  const m = floor(t / 60); p.text(m < 1 ? "Minute one" : m + (m === 1 ? " minute" : " minutes") + " of fish", 26, 24, 16, "#fff", { edge: INK });
-  p.say(pick(["Fish", "Still fish", "That one is Gerald", "He's on the crossword", "Fish", "One of them turned round"], t, 8));
+  const m = floor(t / 60); p.text(m < 1 ? tr("Minute one of fish") : tr(m === 1 ? "{0} minute of fish" : "{0} minutes of fish", m), 26, 24, 16, "#fff", { edge: INK });
+  p.say(pick(["Fish@say", "Still fish", "That one is Gerald", "He's on the crossword", "Fish@say", "One of them turned round"], t, 8));
 }
 
 /* ───────────────────────── 8. The Night Bus ───────────────────────── */
@@ -373,7 +386,7 @@ function drawBus(p, t, ep) {
     p.oval(226, -34, 9, 11, "#FFF3C4"); p.c.fillStyle = "rgba(255,240,180,.2)"; p.c.beginPath(); p.c.moveTo(232, -40); p.c.lineTo(420, -70); p.c.lineTo(420, 34); p.c.lineTo(232, -26); p.c.fill();
     [-134, 146].forEach(x => { p.oval(x, -6, 34, 33, "#241c22", INK, 5); p.oval(x, -6, 15, 15, "#C7CDD4"); const a = d / 34; p.line([[x, -6], [x + cos(a) * 14, -6 + sin(a) * 14]], INK, 4, false); });
   });
-  p.say(stop ? pick(["Mind the gap. It's quite old", "Evening", "No, this isn't the 14", "Have your ticket or a good story ready"], t, leg) : "Next stop, " + STOPS[(n + 1) % 6]);
+  p.say(stop ? pick(["Mind the gap. It's quite old", "Evening", "No, this isn't the 14", "Have your ticket or a good story ready"], t, leg) : tr("Next stop, {0}", tr(STOPS[(n + 1) % 6])));
 }
 
 /* ───────────────────────── the list ───────────────────────── */
@@ -396,5 +409,6 @@ window.SHOWS = [
   { id: "bus", name: "The Night Bus", col: "#9B6BD6", mins: [20, 22, 19], poster: [9, 330, 260, 320], draw: drawBus, desc: "A cat drives. Nobody asks where to.",
     eps: ["Not the 14", "The Potted Passenger", "Request Stop", "Exact Change", "Left Sock Lane", "Last One Home"], tune: [92, "triangle", [0, 7, 10, 7, 3, 10, 12, 10, -2, 5, 8, 5, 2, 8, 10, 8]] },
 ];
+window.SHOWS.forEach(s => { s.en = s.name; s.name = tr(s.name); s.desc = tr(s.desc); s.eps = s.eps.map(e => tr(e)); });
 window.TVPen = Pen; window.TVkit = { clamp, mix, ease, rnd, floor, INK, blend };
 })();

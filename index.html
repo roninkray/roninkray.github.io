@@ -22,8 +22,9 @@
 <link rel="preload" href="assets/madefor-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/foot.css?v=7">
 <link rel="stylesheet" href="assets/tip.css?v=6">
-<link rel="stylesheet" href="assets/site.css?v=11">
+<link rel="stylesheet" href="assets/site.css?v=12">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/cursor.css?v=12">
 </head>
 <body>
 
@@ -34,6 +35,9 @@
   <a href="#untz"><img src="assets/icon-untz.png" width="40" height="40" alt="UNTZ"></a>
   <a href="#wisp"><img src="assets/icon-wisp.svg" width="40" height="40" alt="WISP"></a>
   <a href="#tv"><img src="assets/icon-tv.png" width="40" height="40" alt="Homemade TV"></a>
+  <a class="rail-ico" href="#coffee" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v5a5.5 5.5 0 0 1-11 0zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></svg></a>
+  <a class="rail-ico" href="#meet" aria-label="Portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg></a>
+  <a class="rail-ico" href="#work" aria-label="Let’s get to work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg></a>
 </nav>
 
 <main>
@@ -109,7 +113,7 @@
       </svg>
     </h1>
     <p class="head">I make things<br>for <em>fun<svg viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 20C52 8 128 4 194 9C150 12 96 17 62 26"/></svg></em>.</p>
-    <p class="lead">For my computer, my phone and my friends.</p>
+    <p class="lead">For my computer, my phone and my friends. Try them too!</p>
   </div>
 
   <canvas class="paint" aria-hidden="true"></canvas>
@@ -272,14 +276,13 @@
 <!-- ============ One scene per project ============
      data-updated: for 7 days after it, the "New" line (p.fresh) shows. -->
 <i class="at" id="dusk"></i>
-<section class="scene s-dusk" data-updated="2026-12-24" aria-labelledby="h-dusk">
+<section class="scene s-dusk" aria-labelledby="h-dusk">
   <div class="planet" aria-hidden="true"></div>
   <div class="say">
     <img class="app" src="assets/icon-dusk.svg" width="76" height="76" alt="">
     <h2 id="h-dusk"><span class="dusk">DUSK</span></h2>
     <p class="big">Everything handy, right at your cursor.</p>
     <p>A free widget for Windows 11. Shake the mouse and what you copied, your apps, emoji and quick actions open where you are.</p>
-    <p class="fresh"><b>New</b> Its download now comes from GitHub, and the page fits phones.</p>
     <p class="go"><a class="btn" href="dusk/">Play with <span class="dusk">DUSK</span></a></p>
   </div>
   <div class="desk">
@@ -295,13 +298,12 @@
 </section>
 
 <i class="at" id="pairo"></i>
-<section class="scene s-pairo" data-updated="2026-12-24" aria-labelledby="h-pairo">
+<section class="scene s-pairo" aria-labelledby="h-pairo">
   <div class="say">
     <img class="app" src="assets/icon-pairo.svg" width="76" height="76" alt="">
     <h2 id="h-pairo">Pairo</h2>
     <p class="big">Your phone and your PC, one throw apart.</p>
     <p>Text, photos and files go straight across, both ways. Scan a code once. Nothing to install on the phone, no account.</p>
-    <p class="fresh"><b>New</b> Pairo is now its own app, with a page of its own.</p>
     <p class="go"><a class="btn" href="pairo/">See what it’s for</a></p>
   </div>
   <div class="hop">
@@ -314,13 +316,12 @@
 </section>
 
 <i class="at" id="untz"></i>
-<section class="scene s-untz" data-updated="2026-12-24" aria-labelledby="h-untz">
+<section class="scene s-untz" aria-labelledby="h-untz">
   <canvas class="floor" aria-hidden="true"></canvas>
   <h2 id="h-untz" class="kick-h"><button class="kick" type="button" aria-describedby="kick-tip"><img src="assets/untz-logo.svg" width="420" height="420" alt="UNTZ" draggable="false"></button></h2>
   <div class="say">
     <p class="big">Israel’s underground rave scene, in one place.</p>
     <p>Parties here and abroad, artists to book, music from the labels, and a radio that never stops. In Hebrew and English.</p>
-    <p class="fresh"><b>New</b> UNTZ joined the shelf.</p>
     <p class="go"><a class="btn" href="https://untz.co.il/">Go to UNTZ</a><span id="kick-tip" class="tip">Hold the logo. It has sound.</span></p>
     <ul class="follow" aria-label="UNTZ elsewhere">
       <li><a href="https://www.facebook.com/UNTZCREW/" target="_blank" rel="noopener" aria-label="UNTZ on Facebook" data-tip="UNTZ on Facebook"><i style="--i:url(social/facebook.png)"></i></a></li>
@@ -332,7 +333,7 @@
 </section>
 
 <i class="at" id="wisp"></i>
-<section class="scene s-wisp" data-updated="2026-12-24" aria-labelledby="h-wisp">
+<section class="scene s-wisp" aria-labelledby="h-wisp">
   <canvas class="smoke" aria-hidden="true"></canvas>
   <svg class="bowl" viewBox="11 27 26 18" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8B78FF"/><stop offset="1" stop-color="#C8A8FF"/></linearGradient></defs><path fill="url(#bg1)" d="M12.5 28h23c-.5 4.9-3.9 8.2-7.8 9.100V42.200c0 .9-.7 1.6-1.6 1.600h-4.200c-.9 0-1.6-.7-1.6-1.600V37.100c-3.9-.9-7.3-4.2-7.8-9.100z"/></svg>
   <div class="say">
@@ -340,13 +341,12 @@
     <h2 id="h-wisp">WISP</h2>
     <p class="big">The hookah companion for home, lounges and shops.</p>
     <p>Know what’s on your shelf, put a bowl together from it, and remember which ones were good. Lounges run their tables with it. For adults, 18+.</p>
-    <p class="fresh"><b>New</b> A page of its own, with a demo you can try.</p>
     <p class="go"><a class="btn" href="wisp/">Look inside WISP</a></p>
   </div>
 </section>
 
 <i class="at" id="tv"></i>
-<section class="scene s-tv" data-updated="2026-12-24" aria-labelledby="h-tv">
+<section class="scene s-tv" aria-labelledby="h-tv">
   <div class="set">
     <div class="tube"><canvas width="480" height="360" aria-hidden="true"></canvas><span class="ch" aria-live="polite">1</span></div>
     <div class="side"><button class="knob" type="button" aria-label="Next channel"><i></i></button><span class="grille" aria-hidden="true"></span></div>
@@ -356,7 +356,6 @@
     <h2 id="h-tv">Homemade TV</h2>
     <p class="big">Your own TV station, on all day.</p>
     <p>A Windows app that turns the shows you choose into real channels, with a guide. Switch the TV on and something is already playing.</p>
-    <p class="fresh"><b>New</b> You can download it now.</p>
     <p class="go"><a class="btn" href="tv/">Tune in</a><span class="tip">Try the knob.</span></p>
   </div>
 </section>
@@ -387,19 +386,23 @@
   </nav>
 
   <div class="bench">
-    <div class="desk">
+    <div class="bench-top">
       <img src="assets/folio/bench.webp" width="2000" height="740" alt="Rōnin’s product designs on a white desk, under a neon version of the logo and signature" loading="lazy">
-      <a class="spot" href="https://roninkray.wixsite.com/portfolio/the-claw" target="_blank" rel="noopener" style="--x:18.60%;--y:24.30%;--w:9.90%;--h:64.00%"><b>The Claw</b></a>
-      <a class="spot" href="https://roninkray.wixsite.com/portfolio/e-canter" target="_blank" rel="noopener" style="--x:3.25%;--y:33.11%;--w:12.75%;--h:48.65%"><b>E-canter kettle</b></a>
-      <a class="spot" href="https://roninkray.wixsite.com/-portfolio/apparel" target="_blank" rel="noopener" style="--x:29.50%;--y:52.03%;--w:18.25%;--h:21.62%"><b>Footwear</b></a>
-      <a class="spot" href="https://roninkray.wixsite.com/portfolio/hammer" target="_blank" rel="noopener" style="--x:33.25%;--y:81.76%;--w:12.25%;--h:14.19%"><b>Hammer 2.0</b></a>
-      <a class="spot" href="https://roninkray.wixsite.com/portfolio/rk23" target="_blank" rel="noopener" style="--x:48.25%;--y:35.14%;--w:5.25%;--h:56.08%"><b>RK.23 vacuum</b></a>
-      <a class="spot" href="https://roninkray.wixsite.com/portfolio/punch-bowl" target="_blank" rel="noopener" style="--x:55.25%;--y:45.95%;--w:17.50%;--h:27.70%"><b>Punch Bowl</b></a>
-      <a class="spot" href="https://roninkray.wixsite.com/portfolio/screw-cups" target="_blank" rel="noopener" style="--x:71.00%;--y:58.11%;--w:9.50%;--h:36.49%"><b>Screw Cups</b></a>
-      <a class="spot" href="https://roninkray.wixsite.com/portfolio/the-soupporter" target="_blank" rel="noopener" style="--x:81.25%;--y:43.24%;--w:18.00%;--h:27.03%"><b>SoUPPORTER</b></a>
-      <a class="spot" href="https://roninkray.wixsite.com/portfolio/screw-cups" target="_blank" rel="noopener" style="--x:85.50%;--y:70.95%;--w:7.25%;--h:25.00%"><b>Screw Cups</b></a>
-      <a class="spot low" href="https://roninkray.wixsite.com/portfolio/glitched-pots" target="_blank" rel="noopener" style="--x:74.00%;--y:12.16%;--w:11.75%;--h:12.16%"><b>Glitched Pots</b></a>
-      <a class="spot low" href="https://roninkray.wixsite.com/portfolio/ohjo" target="_blank" rel="noopener" style="--x:86.25%;--y:13.24%;--w:5.25%;--h:16.22%"><b>OHJO jar opener</b></a>
+      <svg class="glows" viewBox="0 0 2000 740" aria-label="Products on the desk">
+        <defs><filter id="soft" x="-60%" y="-40%" width="220%" height="180%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+        <a href="https://roninkray.wixsite.com/portfolio/e-canter" target="_blank" rel="noopener" aria-label="E-canter kettle" style="--i:0"><path class="halo" d="M90 250 130 240 175 244 205 260 240 262 272 290 300 340 314 390 312 450 298 470 308 480 296 512 300 540 340 555 370 562 368 585 330 602 230 610 140 608 95 598 96 550 76 515 70 470 62 390 66 320Z" filter="url(#soft)"/><path class="edge" d="M90 250 130 240 175 244 205 260 240 262 272 290 300 340 314 390 312 450 298 470 308 480 296 512 300 540 340 555 370 562 368 585 330 602 230 610 140 608 95 598 96 550 76 515 70 470 62 390 66 320Z"/></a>
+        <a href="https://roninkray.wixsite.com/portfolio/the-claw" target="_blank" rel="noopener" aria-label="The Claw" style="--i:1"><path class="halo" d="M352 182 378 178 405 205 428 268 447 312 496 322 498 354 524 368 518 392 478 408 472 412 494 478 528 512 524 530 516 536 572 644 566 652 558 648 504 540 484 508 450 420 440 432 394 436 384 418 388 398 374 386 372 366 392 352 408 334 386 300 362 230Z" filter="url(#soft)"/><path class="edge" d="M352 182 378 178 405 205 428 268 447 312 496 322 498 354 524 368 518 392 478 408 472 412 494 478 528 512 524 530 516 536 572 644 566 652 558 648 504 540 484 508 450 420 440 432 394 436 384 418 388 398 374 386 372 366 392 352 408 334 386 300 362 230Z"/></a>
+        <a href="https://roninkray.wixsite.com/-portfolio/apparel" target="_blank" rel="noopener" aria-label="Footwear" style="--i:2"><path class="halo" d="M589 484 592 505 620 533 627 533 638 543 648 547 752 548 780 539 798 519 848 528 903 528 908 522 922 519 939 510 952 497 952 488 946 480 924 477 906 468 851 426 827 400 829 384 825 382 797 392 789 392 773 382 756 384 761 396 761 411 755 418 705 418 704 407 696 402 672 407 638 403 634 406 635 432 597 462Z" filter="url(#soft)"/><path class="edge" d="M589 484 592 505 620 533 627 533 638 543 648 547 752 548 780 539 798 519 848 528 903 528 908 522 922 519 939 510 952 497 952 488 946 480 924 477 906 468 851 426 827 400 829 384 825 382 797 392 789 392 773 382 756 384 761 396 761 411 755 418 705 418 704 407 696 402 672 407 638 403 634 406 635 432 597 462Z"/></a>
+        <a href="https://roninkray.wixsite.com/portfolio/hammer" target="_blank" rel="noopener" aria-label="Hammer 2.0" style="--i:3"><path class="halo" d="M667 631 669 646 682 653 731 653 796 646 799 670 816 683 858 698 868 709 895 709 903 701 902 680 888 669 871 668 852 650 838 644 835 627 824 618 800 617 759 622 758 613 764 609 730 609 688 617Z" filter="url(#soft)"/><path class="edge" d="M667 631 669 646 682 653 731 653 796 646 799 670 816 683 858 698 868 709 895 709 903 701 902 680 888 669 871 668 852 650 838 644 835 627 824 618 800 617 759 622 758 613 764 609 730 609 688 617Z"/></a>
+        <a href="https://roninkray.wixsite.com/portfolio/rk23" target="_blank" rel="noopener" aria-label="RK.23 vacuum" style="--i:4"><path class="halo" d="M995 261 990 268 990 408 986 418 982 532 985 550 984 644 970 651 970 666 982 673 1036 675 1054 671 1054 657 1057 654 1057 648 1051 647 1049 637 1049 578 1053 576 1053 400 1038 384 1037 289 1017 269 1007 263Z" filter="url(#soft)"/><path class="edge" d="M995 261 990 268 990 408 986 418 982 532 985 550 984 644 970 651 970 666 982 673 1036 675 1054 671 1054 657 1057 654 1057 648 1051 647 1049 637 1049 578 1053 576 1053 400 1038 384 1037 289 1017 269 1007 263Z"/></a>
+        <a href="https://roninkray.wixsite.com/portfolio/punch-bowl" target="_blank" rel="noopener" aria-label="Punch Bowl" style="--i:5"><path class="halo" d="M1183 362 1185 348 1222 345 1250 342 1320 342 1345 348 1382 350 1380 356 1340 358 1336 372 1400 376 1445 382 1456 394 1444 408 1436 440 1410 466 1370 480 1400 520 1420 545 1405 548 1360 494 1345 500 1340 520 1300 534 1250 532 1212 515 1205 490 1180 480 1140 530 1126 535 1128 524 1165 505 1170 470 1138 450 1122 420 1110 392 1122 376 1180 370Z" filter="url(#soft)"/><path class="edge" d="M1183 362 1185 348 1222 345 1250 342 1320 342 1345 348 1382 350 1380 356 1340 358 1336 372 1400 376 1445 382 1456 394 1444 408 1436 440 1410 466 1370 480 1400 520 1420 545 1405 548 1360 494 1345 500 1340 520 1300 534 1250 532 1212 515 1205 490 1180 480 1140 530 1126 535 1128 524 1165 505 1170 470 1138 450 1122 420 1110 392 1122 376 1180 370Z"/></a>
+        <a href="https://roninkray.wixsite.com/portfolio/screw-cups" target="_blank" rel="noopener" aria-label="Screw Cups" style="--i:6"><path class="halo" d="M1420 540 1432 532 1500 532 1508 480 1502 468 1510 450 1508 432 1530 427 1590 429 1606 440 1600 470 1604 520 1598 545 1608 580 1596 610 1590 620 1590 680 1570 688 1512 686 1495 704 1440 702 1432 690 1436 640 1422 625 1430 600 1424 585Z" filter="url(#soft)"/><path class="edge" d="M1420 540 1432 532 1500 532 1508 480 1502 468 1510 450 1508 432 1530 427 1590 429 1606 440 1600 470 1604 520 1598 545 1608 580 1596 610 1590 620 1590 680 1570 688 1512 686 1495 704 1440 702 1432 690 1436 640 1422 625 1430 600 1424 585Z"/></a>
+        <a href="https://roninkray.wixsite.com/portfolio/the-soupporter" target="_blank" rel="noopener" aria-label="SoUPPORTER" style="--i:7"><path class="halo" d="M1630 330 1665 324 1740 325 1775 336 1772 346 1870 354 1944 370 1946 408 1982 410 1982 422 1946 432 1942 505 1920 535 1870 550 1780 552 1690 545 1630 525 1628 432 1596 408 1596 396 1630 380 1626 370 1648 362 1632 345Z" filter="url(#soft)"/><path class="edge" d="M1630 330 1665 324 1740 325 1775 336 1772 346 1870 354 1944 370 1946 408 1982 410 1982 422 1946 432 1942 505 1920 535 1870 550 1780 552 1690 545 1630 525 1628 432 1596 408 1596 396 1630 380 1626 370 1648 362 1632 345Z"/></a>
+        <a href="https://roninkray.wixsite.com/portfolio/screw-cups" target="_blank" rel="noopener" aria-label="Screw Cups" style="--i:8"><path class="halo" d="M1745 529 1739 534 1737 614 1745 626 1743 690 1736 696 1782 704 1828 700 1831 631 1841 615 1844 545 1836 534 1817 529Z" filter="url(#soft)"/><path class="edge" d="M1745 529 1739 534 1737 614 1745 626 1743 690 1736 696 1782 704 1828 700 1831 631 1841 615 1844 545 1836 534 1817 529Z"/></a>
+        <a href="https://roninkray.wixsite.com/portfolio/glitched-pots" target="_blank" rel="noopener" aria-label="Glitched Pots" style="--i:9"><path class="halo" d="M1484 120 1486 136 1490 138 1489 155 1494 161 1496 175 1700 175 1716 115 1703 114 1700 105 1685 101 1683 104 1660 109 1659 115 1645 115 1644 120 1629 120 1619 116 1619 103 1622 102 1617 101 1613 95 1608 95 1607 92 1588 92 1587 98 1569 101 1567 105 1571 106 1571 114 1562 119 1540 119 1536 117 1535 110 1529 110 1525 104 1505 104 1501 109 1495 110 1493 119Z" filter="url(#soft)"/><path class="edge" d="M1484 120 1486 136 1490 138 1489 155 1494 161 1496 175 1700 175 1716 115 1703 114 1700 105 1685 101 1683 104 1660 109 1659 115 1645 115 1644 120 1629 120 1619 116 1619 103 1622 102 1617 101 1613 95 1608 95 1607 92 1588 92 1587 98 1569 101 1567 105 1571 106 1571 114 1562 119 1540 119 1536 117 1535 110 1529 110 1525 104 1505 104 1501 109 1495 110 1493 119Z"/></a>
+        <a href="https://roninkray.wixsite.com/portfolio/ohjo" target="_blank" rel="noopener" aria-label="OHJO jar opener" style="--i:10"><path class="halo" d="M1758 193 1759 201 1770 202 1770 213 1774 208 1779 208 1780 201 1809 201 1809 191 1763 190ZM1737 109 1730 120 1728 170 1784 171 1787 164 1795 164 1800 172 1806 171 1805 154 1799 136 1787 124 1781 110 1777 107Z" filter="url(#soft)"/><path class="edge" d="M1758 193 1759 201 1770 202 1770 213 1774 208 1779 208 1780 201 1809 201 1809 191 1763 190ZM1737 109 1730 120 1728 170 1784 171 1787 164 1795 164 1800 172 1806 171 1805 154 1799 136 1787 124 1781 110 1777 107Z"/></a>
+      </svg>
+      <b class="tag" aria-hidden="true"></b>
       <button type="button" class="neon" style="--x:37.5%;--y:7%;--w:9%;--h:39%" aria-label="The neon sign" aria-pressed="false"></button>
     </div>
   </div>
@@ -434,20 +437,20 @@
   </div>
   <p class="all"><a class="solid" href="https://roninkray.wixsite.com/portfolio" target="_blank" rel="noopener">See the whole portfolio</a></p>
 
-  <div class="talk">
-    <div class="hello">
-      <h3>Say hello</h3>
-      <p>For inquiries, ideas, or just to talk about a thing you saw here.</p>
-      <ul class="follow big-icons">
+</section>
+
+<section class="work" id="work" aria-labelledby="h-work">
+  <div class="hello">
+    <h2 id="h-work">Let’s get to work.</h2>
+    <p>Got a project, a question, or a thing you wish existed? Bring it.</p>
+    <ul class="follow big-icons">
         <li><a href="https://www.instagram.com/roninkray/" target="_blank" rel="noopener" aria-label="Instagram" data-tip="Instagram"><i style="--i:url(social/instagram.png)"></i></a></li>
         <li><a href="https://www.facebook.com/RonenKr/" target="_blank" rel="noopener" aria-label="Facebook" data-tip="Facebook"><i style="--i:url(social/facebook.png)"></i></a></li>
         <li><a href="https://www.linkedin.com/in/roninkr/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn"><i style="--i:url(social/linkedin.png)"></i></a></li>
         <li><a href="mailto:RoninKray@Gmail.com" aria-label="Email" data-tip="Email"><i style="--i:url(social/email.png)"></i></a></li>
       </ul>
-      <p class="mail"><a href="mailto:RoninKray@Gmail.com">RoninKray@Gmail.com</a></p>
-    </div>
-
-    <form class="idea" novalidate>
+  </div>
+  <form class="idea" novalidate>
       <h3>The suggestion box</h3>
       <fieldset><legend>What should I make next?</legend>
         <label><input type="radio" name="kind" value="Product" checked><span>A product</span></label>
@@ -456,6 +459,7 @@
         <label><input type="radio" name="kind" value="Inquiry"><span>Inquiries</span></label>
       </fieldset>
       <div class="slip"><textarea name="text" rows="4" maxlength="1200" aria-label="Your message" placeholder="I wish there was a thing that..."></textarea></div>
+      <label class="reply"><span>Your email</span><input type="email" name="email" autocomplete="email" maxlength="120" placeholder="So I can answer you"></label>
       <div class="box"><i aria-hidden="true"></i><button class="drop" type="submit">Drop it in the box</button></div>
       <p class="note" role="status"></p>
       <div class="ways" hidden>
@@ -464,7 +468,6 @@
         <button type="button" class="way copy">Copy the text</button>
       </div>
     </form>
-  </div>
 </section>
 </main>
 
@@ -482,7 +485,10 @@
 
 <a class="up" href="#top" aria-label="Back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg></a>
 
+<script src="assets/words.js?v=1" defer></script>
+<script src="assets/lang.js?v=1" defer></script>
 <script src="assets/tip.js?v=6" defer></script>
-<script src="assets/site.js?v=11" defer></script>
+<script src="assets/cursor.js?v=12" defer></script>
+<script src="assets/site.js?v=12" defer></script>
 </body>
 </html>

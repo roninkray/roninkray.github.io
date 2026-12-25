@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/madefor-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/tip.css?v=5">
-<link rel="stylesheet" href="tv.css?v=2">
+<link rel="stylesheet" href="tv.css?v=3">
 <link rel="stylesheet" href="../assets/foot.css?v=7">
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -104,7 +104,8 @@
         <p class="lede">Homemade TV turns a Windows computer into a round-the-clock station for the TVs at home. You add the shows. It makes the channels, the schedule and the guide.</p>
         <p class="act for-pc"><a class="btn" data-dl href="https://github.com/roninkray/homemade-tv/releases/latest/download/HomemadeTV-Windows.zip">Download for Windows</a></p>
         <p class="act for-phone"><button class="btn" data-send type="button">Send the link to my computer</button></p>
-        <p class="fine">Free, <span data-size>192 MB</span>. Nothing else to install on the computer.<span class="for-phone-in"> It runs on Windows, so grab it there.</span></p>
+        <p class="fine" data-i18n>Free, <span data-size>192 MB</span>. Nothing else to install on the computer.<span class="for-phone-in"> It runs on Windows, so grab it there.</span></p>
+        <p class="fine app-lang">App language: English (dashboard, setup and the menu by the clock). The “Start here” page in the download is also in Hebrew.</p>
       </div>
     </div>
     <p class="try js-only" id="try-hero">Go on, turn the big knob.</p>
@@ -198,8 +199,9 @@
       <div class="get-before">
         <p class="act for-pc"><a class="btn" data-dl href="https://github.com/roninkray/homemade-tv/releases/latest/download/HomemadeTV-Windows.zip">Download for Windows</a></p>
         <p class="act for-phone"><button class="btn" data-send type="button">Send the link to my computer</button></p>
-        <p class="fine">Free, <span data-size>192 MB</span>. Your browser opens with a three-step welcome.</p>
-        <p class="fine small">Includes FFmpeg (GPLv3), source: <a href="https://ffmpeg.org">ffmpeg.org</a> and <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a>. Show details from <a href="https://www.tvmaze.com">TVmaze</a> (CC BY-SA).</p>
+        <p class="fine" data-i18n>Free, <span data-size>192 MB</span>. Your browser opens with a three-step welcome.</p>
+        <p class="fine app-lang">App language: English (dashboard, setup and the menu by the clock). The “Start here” page in the download is also in Hebrew.</p>
+        <p class="fine small" data-i18n>Includes FFmpeg (GPLv3), source: <a href="https://ffmpeg.org">ffmpeg.org</a> and <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a>. Show details from <a href="https://www.tvmaze.com">TVmaze</a> (CC BY-SA).</p>
       </div>
     </div>
     <p class="try js-only" id="try-sleep">Getting late? The TV on this page has a sleep timer. It's the key with the moon.</p>
@@ -244,13 +246,13 @@
   <div class="after" tabindex="-1">
     <p class="after-h">It's downloading. What happens next:</p>
     <ol>
-      <li>Right-click the zip and choose <b>Extract All</b>. It takes about 480 MB, and won't start from inside the zip.</li>
-      <li>Open the <b>Homemade TV</b> folder and double-click <b>Homemade TV.exe</b>.</li>
-      <li>Windows may say it protected your PC. The app isn't signed, that's all. Have a go here:
+      <li data-i18n>Right-click the zip and choose <b>Extract All</b>. It takes about 480 MB, and won't start from inside the zip.</li>
+      <li data-i18n>Open the <b>Homemade TV</b> folder and double-click <b>Homemade TV.exe</b>.</li>
+      <li data-i18n>Windows may say it protected your PC. The app isn't signed, that's all. Have a go here:
         <span class="smart"><span class="smart-h">Windows protected your PC</span><button type="button" data-more>More info</button><button type="button" data-run hidden>Run anyway</button><span class="smart-ok" hidden>That's it. Same two clicks on the real one.</span></span></li>
       <li>When Windows asks about network access, tick both boxes and allow it. Your TV needs it.</li>
     </ol>
-    <p class="fine">Nothing happened? <a data-again href="https://github.com/roninkray/homemade-tv/releases/latest/download/HomemadeTV-Windows.zip">Start the download again</a></p>
+    <p class="fine" data-i18n>Nothing happened? <a data-again href="https://github.com/roninkray/homemade-tv/releases/latest/download/HomemadeTV-Windows.zip">Start the download again</a></p>
   </div>
 </template>
 
@@ -270,8 +272,10 @@
     <li><a href="mailto:RoninKray@Gmail.com" aria-label="Email" title="Email"><span class="rf-ico rf-email" aria-hidden="true"></span></a></li>
   </ul>
 </footer>
-<script src="shows.js?v=1"></script>
-<script src="tv.js?v=2"></script>
+<script src="words.js?v=1" defer></script>
+<script src="../assets/lang.js?v=1" defer></script>
+<script src="shows.js?v=2" defer></script>
+<script src="tv.js?v=3" defer></script>
 <script src="../assets/tip.js?v=5" defer></script>
 </body>
 </html>

@@ -139,6 +139,14 @@ const Smoke = (() => {
 })();
 
 /* ---------- small helpers ---------- */
+// Hebrew and Russian: words.js has the dictionary, ../assets/lang.js translates whole strings by itself.
+// tr() is for what's put together here; in Hebrew, whatever gets Hebrew words reads right to left.
+const LANG = document.documentElement.lang, DICT = (window.I18N || {})[LANG] || {};
+const tr = (s, v = {}) => (DICT[s] ?? s).replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m);
+if (LANG === 'he') {
+  const turn = n => { if (n.nodeType === 3) { const p = n.parentElement; if (p && p.dir !== 'rtl' && /[\u0590-\u05FF]/.test(n.nodeValue) && !p.closest('svg, .langs')) p.dir = 'rtl'; } else for (const c of n.childNodes) turn(c); };
+  new MutationObserver(all => all.forEach(m => m.type === 'characterData' ? turn(m.target) : m.addedNodes.forEach(turn))).observe(document.body, { childList: true, subtree: true, characterData: true });
+}
 const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => {
   const n = document.createElement(tag);
@@ -164,7 +172,7 @@ const I = {
   vase: 'M6 2h4M7 2v3.2L3.8 12A1.6 1.6 0 0 0 5.3 14.5h5.4A1.6 1.6 0 0 0 12.2 12L9 5.2V2', tongs: 'M4 14.5L7.4 2.5M12 14.5L8.6 2.5M5.2 10h5.6', coals: 'M2.5 12l2-4h7l2 4zM4.5 8l1.2-3.5h4.6L11.5 8',
 };
 const calmly = matchMedia('(prefers-reduced-motion: reduce)');
-const grams = n => (Math.round(n * 10) / 10) + ' g';
+const grams = n => tr('{n} g', { n: Math.round(n * 10) / 10 });
 const money = n => '$' + Math.round(n).toLocaleString('en-US');
 
 /* ---------- the tins: four made-up brands, each with its own label ---------- */
@@ -218,7 +226,7 @@ function bowlArt(mix, fresh = []) {
   const row = (list, y0, y1, d0) => { let x = 300; return list.map((t, i) => { const w = 260 * t.g / sum(list), isNew = fresh.includes(t.id);
     const r = `<g${isNew ? ` class="pour" style="--d:${d0 + i * 90}ms"` : ''}><rect x="${(x - .5).toFixed(1)}" y="${y0}" width="${(w + 1).toFixed(1)}" height="${y1 - y0}" fill="${t.c}"/></g>` + (i ? `<path d="M${x.toFixed(1)} ${y0}V${y1}" stroke="#08070D" stroke-opacity=".7" stroke-width="2.5"/>` : ''); x += w; return r; }).join(''); };
   const g = (id, a) => `<linearGradient id="${n}${id}" gradientUnits="userSpaceOnUse" x1="294" x2="566" y1="0" y2="0">${a.map((c, i) => `<stop offset="${i / (a.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
-  return `<svg viewBox="276 48 308 366" role="img" aria-label="${mix.length ? 'Bowl with ' + mix.map(t => t.name).join(', ') : 'An empty bowl'}"><defs>
+  return `<svg viewBox="276 48 308 366" role="img" aria-label="${mix.length ? tr('Bowl with {list}', { list: mix.map(t => t.name).join(', ') }) : tr('An empty bowl')}"><defs>
     ${g('a', ['#15132B', '#35306A', '#7C70C4', '#453D86', '#262250', '#100E22'])}${g('r', ['#2E2960', '#C9BFFA', '#2A2558'])}
     <clipPath id="${n}c"><path d="${CHAMBER}"/></clipPath><clipPath id="${n}t"><path d="M296 20H564V${cut}C520 ${dip} 340 ${dip} 296 ${cut}Z"/></clipPath>
     <linearGradient id="${n}i" gradientUnits="userSpaceOnUse" x1="312" x2="548" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".18" stop-color="#000" stop-opacity=".08"/><stop offset=".38" stop-color="#fff" stop-opacity=".16"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
@@ -239,13 +247,13 @@ const chosen = [];
 const bowlHost = $('.bowl'), endHost = $('.end');
 const level = t => (t.left > 28 ? 'ok' : t.left > 14 ? 'mid' : 'low');
 function drawShelf() {
-  $('#shelf').replaceChildren(...TINS.map(t => btn('tin', [el('span', { class: 'tin-pic', html: tinArt(t) }), el('span', { class: 'tin-left ' + level(t) }, el('i', { style: `--l:${t.left / FULL}` }), el('small', { text: grams(t.left) })), el('b', { text: t.name }), el('small', { text: t.brand + (t.strong ? ', strong' : t.cold ? ', cooling' : ', light') })], () => toggle(t), { 'data-id': t.id, 'aria-pressed': 'false' })));
+  $('#shelf').replaceChildren(...TINS.map(t => btn('tin', [el('span', { class: 'tin-pic', html: tinArt(t) }), el('span', { class: 'tin-left ' + level(t) }, el('i', { style: `--l:${t.left / FULL}` }), el('small', { text: grams(t.left) })), el('b', { text: t.name }), el('small', { text: t.brand + ', ' + tr(t.strong ? 'strong' : t.cold ? 'cooling' : 'light') })], () => toggle(t), { 'data-id': t.id, 'aria-pressed': 'false' })));
 }
 function toggle(t) {
   const i = chosen.indexOf(t.id);
   if (i >= 0) chosen.splice(i, 1);
   else if (chosen.length === 4) return say('Four is the most in one bowl. Take one out first.');
-  else if (t.left < 5) return say(t.name + ' is nearly empty.');
+  else if (t.left < 5) return say(tr('{name} is nearly empty.', { name: t.name }));
   else chosen.push(t.id);
   say(''); drawMix(i < 0 ? [t.id] : []);
 }
@@ -269,7 +277,7 @@ $('#pick').onclick = () => {
 $('#mix').onclick = () => {
   if (!chosen.length) return;
   const mix = split(chosen.map(tin)), short = mix.find(p => p.g > tin(p.id).left + .05);
-  if (short) return say(`Only ${grams(short.left)} of ${short.name} left, and this mix needs ${grams(short.g)}. Add a tin or change one.`);
+  if (short) return say(tr('Only {left} of {name} left, and this mix needs {need}. Add a tin or change one.', { left: grams(short.left), name: short.name, need: grams(short.g) }));
   for (const p of mix) { const t = tin(p.id); t.left = Math.max(0, Math.round((t.left - p.g) * 10) / 10); const b = document.querySelector(`.tin[data-id="${t.id}"] .tin-left`); b.className = 'tin-left ' + level(t); b.firstChild.style.setProperty('--l', t.left / FULL); b.lastChild.textContent = grams(t.left); }
   deck.unshift({ mix, mine: true }); drawDeck(); Smoke.tint(endHost, mix.map(t => t.c));
   say('20 g taken from your shelf. This bowl now waits below to be rated.');
@@ -306,7 +314,8 @@ function rate(k) {
   const o = deck.shift(), card = pile.lastElementChild; if (!o) return;
   const fams = [...new Set(o.mix.map(t => t.fam))];
   fams.forEach(f => { taste[f] = Math.max(6, Math.min(97, taste[f] + VERDICT[k][1])); });
-  drawTaste(); $('.learnt').textContent = `${VERDICT[k][0]}. ${k === 'bad' ? 'Less' : 'More'} ${fams.map(f => f.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' and $1')} from now on.`;
+  drawTaste(); const list = fams.map(f => tr(f).toLowerCase()).join(', ');
+  $('.learnt').textContent = tr(`{verdict}. ${k === 'bad' ? 'Less' : 'More'} {list} from now on.`, { verdict: tr(VERDICT[k][0]), list: DICT[fams[0]] ? list : list.replace(/, ([^,]*)$/, ' and $1') });
   deck.push({ mix: o.mix }); // the pile goes round, so there is always one to try
   card.style.setProperty('--' + k, 1); card.classList.add('off', k);
   setTimeout(drawDeck, calmly.matches ? 0 : 300);
@@ -339,7 +348,7 @@ function dial(k, label, icon) {
   const R = 52, L = 2 * Math.PI * R;
   const step = d => { if (C.on) return; C[k] = Math.max(1, Math.min(20, C[k] + d)); if (k === 'flip' && C.flip >= C.ready) C.ready = Math.min(20, C.flip + 1); if (k === 'ready' && C.ready <= C.flip) C.flip = Math.max(1, C.ready - 1); drawDials(); };
   return el('div', { class: 'dial ' + k, 'data-k': k }, el('span', { class: 'dial-l' }, ic(icon), label), el('div', { class: 'ring', html: `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${R}"/><circle class="arc" cx="60" cy="60" r="${R}" stroke-dasharray="${L}" transform="rotate(-90 60 60)" style="--len:${L}"/></svg><b></b><small>min</small>` }),
-    el('div', { class: 'pm' }, btn('round', ic(I.minus), () => step(-1), { 'aria-label': 'Less, ' + label }), btn('round', ic(I.plus), () => step(1), { 'aria-label': 'More, ' + label })));
+    el('div', { class: 'pm' }, btn('round', ic(I.minus), () => step(-1), { 'aria-label': tr('Less, {what}', { what: tr(label) }) }), btn('round', ic(I.plus), () => step(1), { 'aria-label': tr('More, {what}', { what: tr(label) }) })));
 }
 function drawDials() {
   const box = $('#dials');
@@ -392,17 +401,17 @@ function drawRoom() {
   paintRoom();
 }
 function paintRoom() {
-  for (const b of document.querySelectorAll('.tb')) { const t = T[b.dataset.n], w = t.s === 'smoking' ? t.n + ' min' : WORD[t.s]; b.className = 'tb ' + t.s + (t.shape === 'booth' ? ' bo' : ''); b.querySelector('small').textContent = w; b.setAttribute('aria-label', `Table ${b.dataset.n}, ${w || 'free'}`); }
+  for (const b of document.querySelectorAll('.tb')) { const t = T[b.dataset.n], w = t.s === 'smoking' ? tr('{n} min', { n: t.n }) : WORD[t.s]; b.className = 'tb ' + t.s + (t.shape === 'booth' ? ' bo' : ''); b.querySelector('small').textContent = w; b.setAttribute('aria-label', tr('Table {n}, {what}', { n: b.dataset.n, what: tr(w || 'free') })); }
   const wait = Object.entries(T).filter(([, t]) => ['req', 'help', 'coals'].includes(t.s)).sort((a, b) => (b[0] === '4') - (a[0] === '4'));
-  $('#waits').replaceChildren(...(wait.length ? wait.map(([n, t]) => btn('wait ' + t.s, [ic(t.s === 'coals' ? I.flame : I.bell), el('b', { text: 'Table ' + n }), WORD[t.s]], () => openTable(n))) : [el('p', { text: 'Nothing is waiting.' })]));
+  $('#waits').replaceChildren(...(wait.length ? wait.map(([n, t]) => btn('wait ' + t.s, [ic(t.s === 'coals' ? I.flame : I.bell), el('b', { text: tr('Table {n}', { n }) }), WORD[t.s]], () => openTable(n))) : [el('p', { text: 'Nothing is waiting.' })]));
 }
 /** A window over the room. */
 let sheet = null, sheetFor = null;
 function closeSheet(focus = true) { if (!sheet) return; sheet.remove(); sheet = null; if (focus) document.querySelector(`.tb[data-n="${sheetFor}"]`)?.focus({ preventScroll: true }); }
 function openSheet(n, title, body, acts, cls = '') {
   closeSheet(false); sheetFor = n;
-  sheet = el('div', { class: 'sheet ' + cls, role: 'dialog', 'aria-label': `Table ${n}: ${title}`, onkeydown: e => { if (e.key === 'Escape') closeSheet(); } },
-    btn('x', ic(I.cross), () => closeSheet(), { 'aria-label': 'Close' }), el('p', { class: 'sheet-k', text: 'Table ' + n }), el('h4', { text: title }), ...body, el('div', { class: 'acts' }, acts));
+  sheet = el('div', { class: 'sheet ' + cls, role: 'dialog', 'aria-label': tr('Table {n}: {title}', { n, title: tr(title) }), onkeydown: e => { if (e.key === 'Escape') closeSheet(); } },
+    btn('x', ic(I.cross), () => closeSheet(), { 'aria-label': 'Close' }), el('p', { class: 'sheet-k', text: tr('Table {n}', { n }) }), el('h4', { text: title }), ...body, el('div', { class: 'acts' }, acts));
   $('#room').append(sheet); (sheet.querySelector('.acts .btn') || sheet).focus({ preventScroll: true });
 }
 const mixLine = mix => el('ul', { class: 'parts' }, mix.map(t => el('li', { style: `--c:${t.c}` }, el('b', { text: t.name }), el('span', { text: grams(t.g) }))));
@@ -415,9 +424,9 @@ function serve(n) {
 function openTable(n) {
   const t = T[n], P = (label, run, icon = I.tick) => btn('btn primary', [ic(icon), label], () => { closeSheet(false); run(); }), G = (label, run) => btn('btn glass', label, () => { closeSheet(false); run(); });
   if (t.s === 'free') return bookTable(n);
-  if (t.s === 'req') return openSheet(n, t.guest ? 'New order, from the phone' : `New order from ${t.who}`, [el('div', { class: 'mini', html: bowlArt(t.mix) }), mixLine(t.mix), t.level != null ? el('p', { class: 'sheet-p', text: `Strength ${t.level}, ice ${t.ice}` }) : ''], [G('Decline', () => setT(n, 'free', { mix: null, declined: true })), P('Accept', () => setT(n, 'busy', { step: 1 }))]);
+  if (t.s === 'req') return openSheet(n, t.guest ? 'New order, from the phone' : tr('New order from {name}', { name: t.who }), [el('div', { class: 'mini', html: bowlArt(t.mix) }), mixLine(t.mix), t.level != null ? el('p', { class: 'sheet-p', text: tr('Strength {level}, ice {ice}', t) }) : ''], [G('Decline', () => setT(n, 'free', { mix: null, declined: true })), P('Accept', () => setT(n, 'busy', { step: 1 }))]);
   if (t.s === 'busy') { const heating = t.step >= 2; return openSheet(n, 'Preparing', [t.mix ? mixLine(t.mix) : '', el('p', { class: 'sheet-p', text: heating ? 'The coals are on.' : 'The bowl is packed. Put the coals on.' })], [heating ? P('Served', () => serve(n)) : P('Coals on', () => setT(n, 'busy', { step: 2 }), I.flame)]); }
-  if (t.s === 'smoking') return openSheet(n, 'Smoking', [t.mix ? mixLine(t.mix) : '', el('p', { class: 'sheet-p', text: `Served ${t.n} min ago. WISP rings when the coals need changing.` })], [G('Check out', () => setT(n, 'free', { mix: null, step: 0 }))]);
+  if (t.s === 'smoking') return openSheet(n, 'Smoking', [t.mix ? mixLine(t.mix) : '', el('p', { class: 'sheet-p', text: tr('Served {n} min ago. WISP rings when the coals need changing.', t) })], [G('Check out', () => setT(n, 'free', { mix: null, step: 0 }))]);
   if (t.s === 'coals') return openSheet(n, 'Time to change the coals', [el('p', { class: 'sheet-p', text: 'It rings on every phone until someone answers.' })], [P('Changed', () => { setT(n, 'smoking'); }, I.flame)], 'hot');
   const back = t.was || 'smoking';
   if (t.s === 'help') return openSheet(n, 'A table needs you', [el('p', { class: 'sheet-p', text: t.why })], [G('2 more min', () => {}), P('On it', () => { setT(n, 'taken'); setTimeout(() => { if (T[n].s === 'taken') setT(n, back, { n: T[n].n || 22, mix: T[n].mix || mk('rose', 'lemon') }); }, 5000); })], 'call');
@@ -428,7 +437,7 @@ function bookTable(n) {
   const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Strength' }, ['Light', 'Medium', 'Strong'].map(w => btn('', w, e => { lv = w; for (const x of e.currentTarget.parentNode.children) x.setAttribute('aria-pressed', x === e.currentTarget); }, { 'aria-pressed': String(w === lv) })));
   openSheet(n, 'New reservation', [el('p', { class: 'sheet-p', text: 'How many hookahs?' }), el('div', { class: 'count' }, btn('round', ic(I.minus), () => set(-1), { 'aria-label': 'One less' }), b, btn('round', ic(I.plus), () => set(1), { 'aria-label': 'One more' })), seg],
     [btn('btn primary', [ic(I.shuffle), 'Mix'], () => { const mix = lv === 'Light' ? mk('peach', 'lemon', 'rose') : lv === 'Strong' ? mk('cherry', 'blue', 'mint') : mk('apple', 'cherry', 'mint');
-      openSheet(n, k > 1 ? `${k} hookahs, ${lv.toLowerCase()}` : `${lv} mix`, [el('div', { class: 'mini', html: bowlArt(mix, mix.map(t => t.id)) }), mixLine(mix)], [btn('btn primary', [ic(I.tick), 'Reserve'], () => { closeSheet(false); setT(n, 'busy', { step: 1, mix, declined: false }); })]); })]);
+      openSheet(n, k > 1 ? tr('{n} hookahs, {strength}', { n: k, strength: DICT[lv] ? tr(lv.toLowerCase() + ' mix') : lv.toLowerCase() }) : tr(`${lv} mix`), [el('div', { class: 'mini', html: bowlArt(mix, mix.map(t => t.id)) }), mixLine(mix)], [btn('btn primary', [ic(I.tick), 'Reserve'], () => { closeSheet(false); setT(n, 'busy', { step: 1, mix, declined: false }); })]); })]);
 }
 
 /* The guest's phone */
@@ -437,7 +446,7 @@ const FL = { Fruity: ['fruity', ['peach', 'apple']], Citrus: ['citrus', ['lemon'
 const levelWord = v => (v < 1 ? 'Very light' : v < 4 ? 'Light' : v < 7 ? 'Medium' : v < 9 ? 'Strong' : 'Very strong'), iceWord = v => (v < 1 ? 'Off' : v < 4 ? 'A little' : v < 7 ? 'Cool' : 'Icy');
 function vslider(k, label, icon, wordOf) {
   const num = el('b'), cap = el('span', { class: 'vs-w' }), box = el('div', { class: 'vs ' + k, role: 'slider', tabindex: '0', 'aria-label': label, 'aria-valuemin': 0, 'aria-valuemax': 10 }, el('i'), num, ic(icon));
-  const show = () => { const v = G[k]; box.style.setProperty('--p', v / 10); num.textContent = v; cap.textContent = wordOf(v); box.setAttribute('aria-valuenow', v); box.setAttribute('aria-valuetext', wordOf(v)); box.classList.toggle('high', v > 8); box.classList.toggle('lowv', v < 2); };
+  const show = () => { const v = G[k]; box.style.setProperty('--p', v / 10); num.textContent = v; cap.textContent = wordOf(v); box.setAttribute('aria-valuenow', v); box.setAttribute('aria-valuetext', tr(wordOf(v))); box.classList.toggle('high', v > 8); box.classList.toggle('lowv', v < 2); };
   const at = e => { const r = box.getBoundingClientRect(); G[k] = Math.max(0, Math.min(10, Math.round((r.bottom - e.clientY) / r.height * 10.5))); show(); };
   box.addEventListener('pointerdown', e => { box.setPointerCapture(e.pointerId); box.classList.add('held'); at(e); }); box.addEventListener('pointermove', e => { if (box.classList.contains('held')) at(e); });
   ['pointerup', 'pointercancel'].forEach(x => box.addEventListener(x, () => box.classList.remove('held')));
@@ -506,8 +515,8 @@ function drawBoard() {
   const tabs = [...box.querySelectorAll('.tabs button')]; tabs.forEach((b, i) => b.setAttribute('aria-pressed', i === B.p));
   box.querySelector('.lens').style.transform = `translateX(${B.p * 100}%)`;
   const put = (k, a, b) => { const t = box.querySelector(`[data-k=${k}]`); t.children[1].textContent = a; t.children[2].textContent = b; };
-  put('n', total.toLocaleString('en-US'), L.served && B.p < 3 ? `${L.served} from the room above` : 'served'); put('inc', money(total * L.price), `at ${money(L.price)} a hookah`); put('serve', d.serve + ' min', 'from order to served'); put('great', d.great + '%', 'of the ones guests rated');
-  box.querySelector('.chart-t').textContent = 'Busiest, ' + d.by;
+  put('n', total.toLocaleString('en-US'), L.served && B.p < 3 ? tr('{n} from the room above', { n: L.served }) : 'served'); put('inc', money(total * L.price), tr('at {price} a hookah', { price: money(L.price) })); put('serve', tr('{n} min', { n: d.serve }), 'from order to served'); put('great', d.great + '%', 'of the ones guests rated');
+  box.querySelector('.chart-t').textContent = tr('Busiest, ' + d.by);
   const wrap = box.querySelector('.bars'), same = wrap.children.length === bars.length && wrap.dataset.p === String(B.p);
   if (!same) { wrap.dataset.p = B.p; wrap.style.setProperty('--n', bars.length); wrap.replaceChildren(...bars.map(([l], i) => el('div', { class: 'col', style: `--i:${i}` }, el('b'), el('i'), el('span', { text: l })))); }
   [...wrap.children].forEach((c, i) => { c.style.setProperty('--v', bars[i][1] / top); c.classList.toggle('peak', bars[i][1] === top); c.children[0].textContent = bars[i][1]; });
@@ -558,9 +567,9 @@ function drawPack() {
     el('div', { class: 'looks', role: 'group', 'aria-label': 'Choose a style' }, Object.entries(LOOKS).map(([k, [a, b]]) => btn('', [el('b', { text: a }), el('small', { text: b })], () => { K.look = k; rebuild(); }, { 'aria-pressed': String(K.look === k), 'data-f': 'l' + k }))),
     el('div', { class: 'budget' }, el('span', { text: 'Budget' }), btn('round', ic(I.minus), () => { K.budget = Math.max(120, K.budget - 30); rebuild(); }, { 'aria-label': 'Less', 'data-f': 'b-' }), el('b', { text: money(K.budget) }), btn('round', ic(I.plus), () => { K.budget = Math.min(600, K.budget + 30); rebuild(); }, { 'aria-label': 'More', 'data-f': 'b+' })),
     el('div', { class: 'leans', role: 'group', 'aria-label': 'Packages' }, LEANS.map(([k, a]) => btn('', [el('b', { text: money(cost(K.packs[k])) }), el('small', { text: a })], () => { K.lean = k; drawPack(); }, { 'aria-pressed': String(K.lean === k), 'data-f': 'k' + k }))),
-    el('p', { class: 'lean-t', role: 'status', text: `${LEANS.find(l => l[0] === K.lean)[2]}. ${have.length} pieces, ${gap > 0 ? money(gap) + ' over' : money(-gap) + ' under'} the budget.` }),
+    el('p', { class: 'lean-t', role: 'status', text: tr(`{about}. {n} pieces, {sum} ${gap > 0 ? 'over' : 'under'} the budget.`, { about: tr(LEANS.find(l => l[0] === K.lean)[2]), n: have.length, sum: money(Math.abs(gap)) }) }),
     el('ul', { class: 'items' }, Object.keys(KIND).map(k => { const i = p[k], x = i == null ? null : stock(k)[i]; return el('li', { class: x ? '' : 'out' }, ic(I[k]), el('span', {}, el('b', { text: x ? x[0] : KIND[k] }), el('small', { text: x ? KIND[k] : 'Not in the package' })), x ? el('em', { text: money(x[1]) }) : '',
-      x ? btn('round', ic(I.swap), () => { p[k] = (i + 1) % 3; drawPack(); }, { 'aria-label': `Swap the ${KIND[k].toLowerCase()} for another`, title: 'Swap for another', 'data-f': 's' + k }) : '', btn('round', ic(x ? I.cross : I.plus), () => { p[k] = x ? null : 0; drawPack(); }, { 'aria-label': (x ? 'Take out: ' : 'Add: ') + KIND[k], title: x ? 'Take it out' : 'Add', 'data-f': 'x' + k })); })));
+      x ? btn('round', ic(I.swap), () => { p[k] = (i + 1) % 3; drawPack(); }, { 'aria-label': tr('Swap the {what} for another', { what: DICT[KIND[k]] ? tr(KIND[k]) : KIND[k].toLowerCase() }), title: 'Swap for another', 'data-f': 's' + k }) : '', btn('round', ic(x ? I.cross : I.plus), () => { p[k] = x ? null : 0; drawPack(); }, { 'aria-label': tr(x ? 'Take out: {what}' : 'Add: {what}', { what: tr(KIND[k]) }), title: x ? 'Take it out' : 'Add', 'data-f': 'x' + k })); })));
   if (foc) box.querySelector(`[data-f="${foc}"]`)?.focus({ preventScroll: true });
   const s = $('#set'); s.innerHTML = setArt(p, K.look); const now = []; s.querySelectorAll('.pc').forEach(g => { now.push(g.dataset.p); if (drawnSet.length && !drawnSet.includes(g.dataset.p)) g.classList.add('drop'); }); drawnSet = now;
 }

@@ -25,6 +25,10 @@ html:not(.js) .scr { background: url(poster.jpg) center / cover; }
 .mark { width: 14px; height: 24px; background: currentColor; -webkit-mask: url(../assets/ronin-mark.svg) center / contain no-repeat; mask: url(../assets/ronin-mark.svg) center / contain no-repeat; }
 .top-get { margin-left: auto; font-weight: 650; }
 
+/* the language switch (../assets/lang.js) sits top right; the header makes room for it */
+:root { --lang-top: 22px; --lang-right: var(--pad); }
+.top { padding-right: calc(var(--pad) + 240px); }
+
 /* words */
 h1, h2 { margin: 0; font-weight: 800; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
 h1 { font-size: clamp(38px, min(5.1vw, 9.4vh), 92px); }
@@ -258,7 +262,9 @@ ol.steps { counter-reset: s; } .js .steps button[data-step]::before { counter-in
 @media (min-width: 2200px) and (min-height: 1100px) { .copy { zoom: 1.2; min-height: 83.3vh; } .guide .spot { width: min(100%, 106vh); } }
 @media (min-width: 1000px) { html:not(.js) .sec, html:not(.js) .copy { min-height: 0; } html:not(.js) .hero .copy { min-height: 86vh; } html:not(.js) .sec.flip .copy { grid-column: 1; } }
 @media (max-width: 999.9px) {
-  .top { position: relative; padding-top: 10px; padding-bottom: 6px; gap: 18px; }
+  :root { --lang-top: 10px; }
+  .top { padding-right: var(--pad); }
+  .top { position: relative; padding-top: 52px; padding-bottom: 6px; gap: 18px; }
   .top .top-get { display: none; } .top a { white-space: nowrap; } .top-back { margin-left: auto; }
   .hall { display: contents; }
   .stage { --W: min(100vw - 20px, 520px, 62vh); position: sticky; top: calc(var(--W) * -.155); display: flex; justify-content: center; background: linear-gradient(var(--bg) 92%, rgba(11, 13, 18, 0)); overflow-x: clip; padding: 8px 0 12px; }
@@ -284,3 +290,19 @@ ol.steps { counter-reset: s; } .js .steps button[data-step]::before { counter-in
 @media (max-width: 999.9px) and (max-height: 520px) { .stage { position: relative; top: 0; } #guide .try, #try-build { display: none; } }
 @media (max-width: 420px) { .type { flex-wrap: wrap; } .type input, .type button { flex: 1 1 100%; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { animation: none !important; transition: none !important; } .off .scr canvas { visibility: hidden; } }
+
+/* ── Hebrew: the words read right to left, the page keeps its layout ── */
+.lang-he body { font-family: "TVText", Arial, sans-serif; }   /* Segoe UI has no heavy Hebrew: it falls to Times */
+.lang-he :is(h1, h2, .kofi-wait) { font-weight: 700; letter-spacing: 0; }   /* 800 would pick Arial Black, which has no Hebrew */
+.lang-he :is(.ch-n, .ch-x, .ch-t > span:first-of-type, .pickd b, .pickd span, .res b, .res span, .res em, .card b, .lib, .found .fine, #strip-say) { direction: rtl; text-align: right; }
+.lang-he .try[dir="rtl"] { padding-left: 0; padding-right: 28px; }
+.lang-he .try[dir="rtl"]::before { left: auto; right: 0; }
+.lang-he .try[dir="rtl"]::after { left: auto; right: 7.5px; }
+.lang-he .try.done[dir="rtl"]::after { left: auto; right: 6.5px; }
+.lang-he .steps button[data-step] { direction: rtl; text-align: right; }
+.lang-he .step-in { margin: 0 30px 0 0; }
+.lang-he .step-in .addr { direction: ltr; text-align: left; }
+.lang-he .after { direction: rtl; }
+.lang-he .after ol { padding: 0 22px 0 0; }
+.lang-he .after li { padding: 0 4px 0 0; }
+.lang-he :is(.apps li, .know dt, .know dd) { direction: rtl; }

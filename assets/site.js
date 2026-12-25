@@ -51,6 +51,7 @@
   if (!calm) (function () {
     var poster = $('.poster'), back = fit($('.paint'), 1.5), wipe = $('.face-wipe'), top = fit(wipe, 1.5), face = $('.face'), pts = [], dirty = false;
     poster.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'touch') return;   // computers have the new cursor instead
       var r = poster.getBoundingClientRect(), p = { x: e.clientX - r.left, y: e.clientY - r.top }, l = pts[pts.length - 1];
       if (l && !l.gap) { var d = Math.hypot(p.x - l.x, p.y - l.y); if (d < 5) return; if (d > 220) l.gap = true; }
       p.t = performance.now(); p.v = l && !l.gap ? Math.hypot(p.x - l.x, p.y - l.y) / Math.max(8, p.t - l.t) : 0; pts.push(p); if (pts.length > 140) pts.shift();
@@ -173,15 +174,13 @@
     addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); draw();
   })();
 
-  /* ---------- "New" lines, and the rail ---------- */
-  $$('.scene[data-updated]').forEach(function (s) { var a = Date.now() - Date.parse(s.dataset.updated); if (a > -864e5 && a < 7 * 864e5) s.classList.add('is-new'); });
+  /* ---------- the rail: every part of the page ---------- */
   (function () {
-    var rail = $('.rail'), links = $$('.rail a:not(.rail-me)'), marks = $$('.at'), coffee = $('#coffee'), tick = 0;
+    var rail = $('.rail'), links = $$('.rail a:not(.rail-me)'), marks = $$('.at, #coffee, #meet, #work'), tick = 0;
     function see() {
       tick = 0; var mid = innerHeight * .5, now = null;
       marks.forEach(function (m) { if (m.getBoundingClientRect().top < mid) now = m.id; });
-      var c = coffee.getBoundingClientRect().top < mid;
-      rail.classList.toggle('on', !!now && !c); rail.inert = !now || c;
+      rail.classList.toggle('on', !!now); rail.inert = !now;
       links.forEach(function (a) { var h = a.hash === '#' + now; a.classList.toggle('here', h); if (h) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     }
     addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(see); }, { passive: true }); addEventListener('resize', see); see();
@@ -348,9 +347,9 @@
 
   /* ---------- the suggestion box. With a Web3Forms key it sends from the page; without one it offers Gmail, the mail app or copy ---------- */
   (function () {
-    var KEY = '';   // free key from web3forms.com, sent to RoninKray@Gmail.com. It is meant to be public.
+    var KEY = 'b01787ca-9dbd-420f-a6bc-d9cf950363cb';   // free key from web3forms.com, sent to RoninKray@Gmail.com. It is meant to be public.
     var form = $('form.idea'); if (!form) return;
-    var area = $('textarea', form), note = $('.note', form), ways = $('.ways', form), drop = $('.drop', form), to = 'RoninKray@Gmail.com';
+    var area = $('textarea', form), mail = $('.reply input', form), note = $('.note', form), ways = $('.ways', form), drop = $('.drop', form), to = 'RoninKray@Gmail.com';
     function kind() { return $('input:checked', form).value; }
     function subject() { return kind() === 'Inquiry' ? 'Inquiry' : 'Suggestion: a new ' + kind().toLowerCase(); }
     function fall() { form.classList.remove('dropping'); void form.offsetWidth; if (!calm) form.classList.add('dropping'); }
@@ -364,11 +363,13 @@
       e.preventDefault();
       var text = area.value.trim();
       if (!text) { note.textContent = 'Write something on the slip first.'; area.focus(); return; }
+      var from = mail.value.trim();
+      if (from ? !mail.checkValidity() : kind() === 'Inquiry') { note.textContent = from ? 'That email doesn’t look right.' : 'Add your email, so I can answer.'; mail.focus(); return; }
       if (!KEY) { offer('Almost in. How would you like to send it?'); return; }
       drop.disabled = true; note.textContent = 'Sending...';
-      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: KEY, subject: subject(), message: text, from_name: 'Suggestion box' }) })
+      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: KEY, subject: subject(), message: text, from_name: 'Suggestion box', email: from || undefined }) })
         .then(function (r) { return r.json(); })
-        .then(function (d) { if (!d.success) throw 0; fall(); ways.hidden = true; note.textContent = 'It’s in the box. Thank you!'; setTimeout(function () { area.value = ''; }, 700); })
+        .then(function (d) { if (!d.success) throw 0; fall(); ways.hidden = true; note.textContent = 'It’s in the box. Thank you!'; setTimeout(function () { area.value = ''; mail.value = ''; }, 700); })
         .catch(function () { offer('That didn’t go through. Send it one of these ways:'); })
         .then(function () { drop.disabled = false; });
     });
@@ -391,6 +392,12 @@
     var meet = $('.meet'), poster = $('.poster'), bench = $('.bench'), neon = $('.neon');
     function centre() { bench.scrollLeft = (bench.scrollWidth - bench.clientWidth) * .46; }
     centre(); addEventListener('load', centre);
+    var tag = $('.tag'), top = $('.bench-top');
+    $$('.glows a').forEach(function (a) {
+      function show() { var r = a.getBoundingClientRect(), o = top.getBoundingClientRect(); tag.textContent = a.getAttribute('aria-label'); tag.style.left = clamp(r.left + r.width / 2 - o.left, 80, o.width - 80) + 'px'; tag.style.top = Math.max(34, r.top - o.top - 8) + 'px'; tag.classList.add('on'); }
+      function hide() { tag.classList.remove('on'); }
+      a.addEventListener('pointerenter', show); a.addEventListener('focus', show); a.addEventListener('pointerleave', hide); a.addEventListener('blur', hide);
+    });
     neon.addEventListener('click', function () { var on = meet.classList.toggle('night'); neon.setAttribute('aria-pressed', on); });
     var apps = [['dusk', 'dusk/'], ['pairo', 'pairo/'], ['untz', 'https://untz.co.il/'], ['wisp', 'wisp/'], ['tv', 'tv/']];
     // 1. shake the mouse over the header, like DUSK: a ring of the apps opens under it

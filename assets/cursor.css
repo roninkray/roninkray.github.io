@@ -1,0 +1,12 @@
+/* One cursor for the whole page (mouse only): an exact dot and a springy ring that takes the colour of the part you're in,
+   wraps what you can press, and says what you can do. */
+html.cur:not(.cur-off), html.cur:not(.cur-off) * { cursor: none !important; }
+html.cur input[type=email], html.cur textarea, html.cur iframe { cursor: auto !important; }
+.cur-ring, .cur-dot { position: fixed; left: 0; top: 0; z-index: 2147483000; pointer-events: none; transition: opacity .15s; }
+.cur-dot { width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px rgba(10, 6, 20, .75); }
+.cur-ring { --c: #fff; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--c); box-shadow: 0 0 16px var(--c), 0 0 0 1px rgba(10, 6, 20, .35), inset 0 0 10px var(--c); transition: opacity .15s, width .25s cubic-bezier(.2, .9, .2, 1.2), height .25s cubic-bezier(.2, .9, .2, 1.2), border-radius .25s, border-color .3s; }
+.cur-ring b { position: absolute; left: 50%; top: calc(100% + 8px); translate: -50% 0; padding: 3px 9px 4px; border-radius: 999px; background: #17121F; color: #fff; font: 700 12px/1.2 Madefor, system-ui, sans-serif; white-space: nowrap; opacity: 0; transition: opacity .15s; }
+.cur-ring.say b { opacity: 1; }
+.cur-ring.wrap { box-shadow: 0 0 22px var(--c), 0 0 0 1px rgba(10, 6, 20, .35); }
+.cur-off .cur-ring, .cur-off .cur-dot { opacity: 0; }
+.cur-spark { position: fixed; z-index: 2147482999; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; pointer-events: none; }
