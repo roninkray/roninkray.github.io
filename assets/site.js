@@ -12,19 +12,23 @@
     function step(t) { if (!on) { id = 0; return; } var dt = Math.min(.05, (t - last) / 1000 || .016); last = t; if (!el.closest('.covered')) fn(t / 1000, dt); id = requestAnimationFrame(step); }
     new IntersectionObserver(function (e) { on = e[e.length - 1].isIntersecting; if (on && !id) { last = performance.now(); id = requestAnimationFrame(step); } }, { rootMargin: '40px' }).observe(el);
   }
+  var lite = matchMedia('(max-width: 899px), (pointer: coarse)').matches;
   // a canvas that follows its box, drawn in CSS pixels
   function fit(cv, cap) {
     var o = { w: 0, h: 0, g: cv.getContext('2d') };
-    function size() { var d = Math.min(devicePixelRatio || 1, cap || 2); o.w = cv.clientWidth; o.h = cv.clientHeight; cv.width = Math.round(o.w * d); cv.height = Math.round(o.h * d); o.g.setTransform(d, 0, 0, d, 0, 0); if (o.redraw) o.redraw(); }
+    function size() { var d = Math.min(devicePixelRatio || 1, lite ? 1 : cap || 2); o.w = cv.clientWidth; o.h = cv.clientHeight; cv.width = Math.round(o.w * d); cv.height = Math.round(o.h * d); o.g.setTransform(d, 0, 0, d, 0, 0); if (o.redraw) o.redraw(); }
     new ResizeObserver(size).observe(cv); size(); return o;
   }
 
   /* ---------- the signature: signs itself, again when you press it, and once more by the coffee ---------- */
   if (calm) $('.poster').classList.remove('wait'); else (function () {
     var name = $('.name'), pen = $('#pen'), end = $('.coffee-sign'), ink = $('g', end), poster = $('.poster');
-    function sign() { var p = $$('path, .rest', pen).concat($$('.head em path')); p.forEach(function (x) { x.style.animation = 'none'; }); name.getBoundingClientRect(); p.forEach(function (x) { x.style.animation = ''; }); }
+    // a mask with hundreds of animated lines is heavy, so it comes off once the drawing is done
+    var masked = $$('[mask]', poster).map(function (el) { return [el, el.getAttribute('mask')]; }), off;
+    function rest(ms) { clearTimeout(off); off = setTimeout(function () { masked.forEach(function (m) { m[0].removeAttribute('mask'); }); }, ms); }
+    function sign() { masked.forEach(function (m) { m[0].setAttribute('mask', m[1]); }); rest(6000); var p = $$('path, .rest', pen).concat($$('.head em path')); p.forEach(function (x) { x.style.animation = 'none'; }); name.getBoundingClientRect(); p.forEach(function (x) { x.style.animation = ''; }); }
     name.addEventListener('click', sign);
-    function ready() { if (document.visibilityState !== 'visible') return; document.removeEventListener('visibilitychange', ready); requestAnimationFrame(function () { poster.classList.remove('wait'); }); }
+    function ready() { if (document.visibilityState !== 'visible') return; document.removeEventListener('visibilitychange', ready); requestAnimationFrame(function () { poster.classList.remove('wait'); rest(6000); }); }
     function loaded() { document.addEventListener('visibilitychange', ready); ready(); }
     if (document.readyState === 'complete') loaded(); else addEventListener('load', loaded);
     var away = false;
@@ -39,11 +43,10 @@
   })();
 
   /* ---------- the logo on the face leans a little after the mouse (on phones, after the scroll) ---------- */
-  if (!calm) (function () {
+  if (!calm && !lite) (function () {
     var poster = $('.poster'), mark = $('.face-mark'), tx = 0, ty = 0, x = 0, y = 0;
     poster.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; var f = $('.face').getBoundingClientRect(), k = f.width * .022; tx = clamp((e.clientX - f.left) / f.width - .5, -1, .5) * k; ty = clamp(e.clientY / innerHeight - .5, -.5, .5) * k; });
     poster.addEventListener('pointerleave', function () { tx = ty = 0; });
-    if (matchMedia('(hover: none)').matches) addEventListener('scroll', function () { ty = -Math.min(14, scrollY * .04); }, { passive: true });
     loop(poster, function (t, dt) { var k = 1 - Math.exp(-dt * 6); x += (tx - x) * k; y += (ty - y) * k; mark.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px)'; });
   })();
 
@@ -78,23 +81,6 @@
       paint(back.g, 0, 0, R, now, life);
       paint(top.g, (P.left - W.left) / s, (P.top - W.top) / s, R, now, life);
     });
-  })();
-
-  /* ---------- the portrait: press it and red paint covers the photo, so only the drawn face stays. Press again to bring it back ---------- */
-  (function () {
-    var btn = $('.face-btn'), cv = $('.face-wipe'), c = fit(cv, 1.5), full = 0, want = 0, at = { x: .4, y: .33 };
-    btn.addEventListener('click', function (e) {
-      var r = cv.getBoundingClientRect(); at = e.detail ? { x: (e.clientX - r.left) / c.w, y: (e.clientY - r.top) / c.h } : { x: .4, y: .33 };
-      want = want ? 0 : 1; btn.setAttribute('aria-pressed', String(!!want)); $('.poster').classList.add('used'); if (calm) { full = want; paint(); }
-    });
-    function paint() {
-      var g = c.g; g.clearRect(0, 0, c.w, c.h); if (!full) return; g.fillStyle = red;
-      var r = full * Math.hypot(c.w, c.h) * 1.12, seed = 2 + full * 3; g.beginPath();
-      for (var i = 0; i <= 40; i++) { var a = i / 40 * TAU, q = r * (1 + .05 * Math.sin(a * 5 + seed) + .035 * Math.sin(a * 11 - seed * 2)); g.lineTo(at.x * c.w + Math.cos(a) * q, at.y * c.h + Math.sin(a) * q); }
-      g.fill();
-    }
-    c.redraw = paint;
-    loop(btn, function (t, dt) { if (full === want) return; full += (want - full) * Math.min(1, dt * 5); if (Math.abs(want - full) < .002) full = want; paint(); });
   })();
 
   /* ---------- the logos in the poster: loose things that fall, roll and can be thrown ---------- */
@@ -159,12 +145,16 @@
       var p = list.map(function (el, i) { return i ? clamp(1 - (marks[i] || el).getBoundingClientRect().top / vh, 0, 1) : 1; });
       list.forEach(function (el, i) {
         var e = 1 - Math.pow(1 - p[i], 2), side = (1 - e) * 9, round = (1 - e) * 70;
-        el.style.clipPath = i && p[i] > 0 && p[i] < 1 ? 'inset(0 ' + side.toFixed(2) + '% 0 ' + side.toFixed(2) + '% round ' + round.toFixed(1) + 'px ' + round.toFixed(1) + 'px 0 0)' : '';
+        el.style.clipPath = !lite && i && p[i] > 0 && p[i] < 1 ? 'inset(0 ' + side.toFixed(2) + '% 0 ' + side.toFixed(2) + '% round ' + round.toFixed(1) + 'px ' + round.toFixed(1) + 'px 0 0)' : '';
         if (p[i] > 0) el.style.setProperty('--in', e.toFixed(3));
         var hold = stick.matches || phone.matches, out = hold && i < list.length - 1 ? p[i + 1] : 0;
         el.classList.toggle('covered', out >= 1);
-        el.style.transform = out > 0 && out < 1 ? 'scale(' + (1 - out * .1).toFixed(4) + ')' : '';
-        el.style.borderRadius = out > 0 && out < 1 ? (out * 48).toFixed(1) + 'px' : '';
+        if (lite) el.style.visibility = out >= 1 ? 'hidden' : '';
+        // phones: the arriving part grows with a plain scale (clip-path on a whole screen is heavy there)
+        var grow = lite && i && p[i] > 0 && p[i] < 1 && !(out > 0);
+        el.style.transformOrigin = grow ? '50% 0' : '';
+        el.style.transform = out > 0 && out < 1 ? 'scale(' + (1 - out * .1).toFixed(4) + ')' : grow ? 'scale(' + (1 - (1 - e) * .18).toFixed(4) + ')' : '';
+        el.style.borderRadius = out > 0 && out < 1 ? (out * 48).toFixed(1) + 'px' : grow ? round.toFixed(1) + 'px ' + round.toFixed(1) + 'px 0 0' : '';
         el.style.setProperty('--out', out < 1 ? out.toFixed(3) : '0');
         if (i < list.length - 1) el.style.opacity = out >= 1 ? '0' : '';
       });
@@ -326,21 +316,13 @@
     if (calm) draw(20); else loop(s, function (t, dt) { snow -= dt; draw(Date.now() / 1000 % 36000); });
   })();
 
-  if (!calm) setInterval(function () { if (scrollY < 5 && !document.hidden) { spun += .5; var s = $('.sticker .turn'); if (s) s.style.transform = 'rotate(' + spun + 'deg)'; } }, 40);
-  var spun = 0;
-  var words = $('.say-scroll textPath'), turn = $('animate', words);
-  // one turn of the orbit is exactly one "SCROLL", whatever size the letters are
-  function orbit() { var one = words.getComputedTextLength() / 8; if (one) turn.setAttribute('to', String(-one)); }
-  if (document.fonts) document.fonts.ready.then(orbit); addEventListener('resize', orbit);
-  if (calm && $('.more svg').pauseAnimations) $('.more svg').pauseAnimations();
   var meet = $('.meet'); if (!calm) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { meet.classList.add('in'); o.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' }).observe(meet);
 
   /* ---------- back to the top, and the scroll hint ---------- */
   (function () {
-    var up = $('.up'), poster = $('.poster');
+    var up = $('.up'), poster = $('.poster'), turn = $('.sticker .turn');
     var last = scrollY, back = false, small = matchMedia('(max-width: 899px)');
-    function see() { var y = scrollY, end = y + innerHeight > document.documentElement.scrollHeight - 80; if (Math.abs(y - last) > 4) { back = y < last; last = y; } up.classList.toggle('on', y > innerHeight * .7 && (!small.matches || back || end)); var wide = innerWidth >= 900; poster.classList.toggle('gone', y > (wide ? 90 : innerHeight * .45)); poster.style.setProperty('--lift', (calm || wide ? 0 : -Math.min(y * .35, 120)) + 'px');
-    if (!calm) poster.style.setProperty('--spin', (y * 1.6) + 'deg'); }
+    function see() { var y = scrollY, end = y + innerHeight > document.documentElement.scrollHeight - 80; if (Math.abs(y - last) > 4) { back = y < last; last = y; } up.classList.toggle('on', y > innerHeight * .7 && (!small.matches || back || end)); var wide = innerWidth >= 900; poster.classList.toggle('gone', y > (wide ? 90 : innerHeight * .45)); if (!calm && !small.matches && y < innerHeight) turn.style.rotate = (y * 1.6) + 'deg'; }
     addEventListener('scroll', see, { passive: true }); addEventListener('resize', see); see();
   })();
 
@@ -398,7 +380,7 @@
       a.addEventListener('pointerenter', show); a.addEventListener('focus', show); a.addEventListener('pointerleave', hide); a.addEventListener('blur', hide);
     });
     neon.addEventListener('click', function () { var on = meet.classList.toggle('night'); neon.setAttribute('aria-pressed', on); });
-    var apps = [['dusk', 'dusk/'], ['pairo', 'pairo/'], ['untz', 'https://untz.co.il/'], ['wisp', 'wisp/'], ['tv', 'tv/']];
+    var apps = [['untz', 'https://untz.co.il/'], ['pairo', 'pairo/'], ['dusk', 'dusk/'], ['wisp', 'wisp/'], ['tv', 'tv/']];
     // 1. shake the mouse over the header, like DUSK: a ring of the apps opens under it
     var turns = [], last = 0, dir = 0, ring = null, timer;
     function shut() { if (ring) { ring.remove(); ring = null; } }

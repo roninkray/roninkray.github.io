@@ -25,3 +25,8 @@
 .rf-email { -webkit-mask-image: url(social/email.png); mask-image: url(social/email.png); }
 @media (max-width: 640px) { .rf-social { margin: -4px 0 -4px -11px; } }
 @media (prefers-reduced-motion: reduce) { .rf-social a, .rf-ico { transition: none; } }
+
+/* text on these pages can't be selected, only what you type */
+body { -webkit-user-select: none; user-select: none; }
+input, textarea, [contenteditable], .selectable { -webkit-user-select: text; user-select: text; }
+img, svg { -webkit-user-drag: none; }

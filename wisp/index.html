@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WISP: the hookah companion for home, lounges and shops</title>
-<meta name="description" content="WISP keeps count of your tins and mixes a bowl from what you have. In a lounge it runs the floor, from a guest's order to the last coal change. Try the demo. For adults only.">
+<meta name="description" content="WISP is a hookah's companion: your tins at home, the floor of a lounge, and a preview for shops. Try the demo. For adults only.">
 <link rel="canonical" href="https://roninkray.github.io/wisp/">
 <meta name="theme-color" content="#08070D">
 <meta name="color-scheme" content="dark">
@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="../assets/touch-wisp.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rōnin">
-<meta property="og:title" content="WISP: know your shelf, run your lounge">
-<meta property="og:description" content="The hookah companion for home smokers, lounges and smoke shops. Try it here, then open the demo. For adults only.">
+<meta property="og:title" content="WISP: a hookah's companion">
+<meta property="og:description" content="For home, lounge and shop. See it, then try the demo. For adults only.">
 <meta property="og:url" content="https://roninkray.github.io/wisp/">
 <meta property="og:image" content="https://roninkray.github.io/wisp/social-wisp.png">
 <meta property="og:image:width" content="1200">
@@ -22,33 +22,24 @@
 <meta property="og:image:alt" content="WISP's bowl with a thin twist of lilac smoke, next to the words Know your shelf. Run your lounge.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="onest-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/foot.css?v=13">
-<link rel="stylesheet" href="../assets/tip.css?v=5">
-<link rel="stylesheet" href="wisp.css?v=3">
+<link rel="stylesheet" href="../assets/foot.css?v=14">
+<link rel="stylesheet" href="../assets/tip.css?v=14">
+<link rel="stylesheet" href="wisp.css?v=9">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 
-<!-- The mark's bowl, used by the hero and the end -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <linearGradient id="wg" gradientUnits="userSpaceOnUse" x1="14" y1="44" x2="33" y2="24"><stop offset="0" stop-color="#7F6BFA"/><stop offset=".55" stop-color="#B69BFF"/><stop offset="1" stop-color="#F3C2EA"/></linearGradient>
-  <linearGradient id="ws" gradientUnits="userSpaceOnUse" x1="24" y1="29" x2="24" y2="4"><stop offset="0" stop-color="#C8A8FF"/><stop offset=".7" stop-color="#FFC4DF"/><stop offset="1" stop-color="#FFC4DF" stop-opacity=".2"/></linearGradient>
-  <symbol id="cup" viewBox="12 27.6 24 16.6"><path d="M12.5 28h23c-.5 4.9-3.9 8.2-7.8 9.1V42.2c0 .9-.7 1.6-1.6 1.6h-4.2c-.9 0-1.6-.7-1.6-1.6V37.1c-3.9-.9-7.3-4.2-7.8-9.1z" fill="url(#wg)"/><path d="M14.6 29.9c.9 2.9 3.2 4.9 6.1 5.6" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width=".7" stroke-linecap="round"/></symbol>
-  <symbol id="curl" viewBox="14 2 20 25"><g fill="none" stroke="url(#ws)" stroke-linecap="round"><path d="M24 25c-4.8-3.2-5-7.4-.7-10.2 4.2-2.7 4.4-7 .2-10.3" stroke-width="2.6"/><path d="M29.2 19.6c2.1-1.4 2.3-3.5.6-5.1" stroke-width="1.6" opacity=".7"/></g></symbol>
-</defs></svg>
-
 <main id="main">
 
-<section class="hero" data-smoke aria-labelledby="h1">
+<section class="hero" aria-labelledby="h1">
   <header class="top">
     <a class="brand" href="#main" aria-label="WISP, top of the page"><img src="../assets/icon-wisp.svg" width="40" height="40" alt=""><span>WISP</span></a>
     <a class="more" href="../"><i aria-hidden="true"></i><span>More by Rōnin</span></a>
-    <a class="btn glass" href="https://wiisp.vercel.app/demo" target="_blank" rel="noopener">Open the demo</a>
   </header>
   <div class="hero-say">
-    <h1 id="h1">Know your shelf. Run&nbsp;your&nbsp;lounge.</h1>
-    <p class="lede">WISP is a hookah companion that opens in your browser. At home it keeps count of your tins and mixes from what you have. In a lounge it runs the floor. In a shop it puts a set together.</p>
+    <h1 id="h1">A hookah’s companion.</h1>
+    <p class="lede">It opens in your browser, at home, in a lounge and at the shop counter.</p>
     <div class="go">
       <a class="btn primary" href="https://wiisp.vercel.app/demo" target="_blank" rel="noopener">Open the demo</a>
       <a class="plain" href="https://wiisp.vercel.app/" target="_blank" rel="noopener">Go to the real app</a>
@@ -56,114 +47,60 @@
     <p class="applang">The app is in English, Hebrew and Russian.</p>
     <p class="small">The demo is your own sample copy. No sign-in, and nothing real is touched. It asks your age first.</p>
   </div>
+  <div class="hero-art"><img class="bowl" src="hero-bowl-320.webp" srcset="hero-bowl-320.webp 320w, hero-bowl-480.webp 480w" sizes="(max-width: 820px) 56vw, 420px" width="480" height="520" alt="A bowl in the app, split into three flavours" fetchpriority="high"></div>
+  <nav class="doors" aria-label="The three parts of WISP">
+    <a class="d-home" href="#home"><b>Home</b><span>your shelf</span></a>
+    <a class="d-lounge" href="#lounge"><b>Lounge</b><span>the floor</span></a>
+    <a class="d-shop" href="#shop"><b>Shop</b><span>the counter</span></a>
+  </nav>
   <p class="adults"><b>18+</b> WISP is for adults. The legal age depends on where you are.</p>
-  <div class="mark" aria-hidden="true"><svg class="still-curl"><use href="#curl"/></svg><svg class="cup" data-bowl><use href="#cup"/></svg></div>
 </section>
 
-<section class="home" id="home" aria-labelledby="h-home">
-  <div class="home-l">
-    <h2 id="h-home">Every tin, and how much is left in it.</h2>
-    <p class="say">This is WISP Home. Pick what you feel like, or let it choose. It works out the grams, takes them off your shelf, and the bowl shows what went where.</p>
-    <p class="try js-only">Try it: tap tins to add them, up to four.</p>
-    <div class="shelf js-only" id="shelf"></div>
+<section class="part home" id="home" aria-labelledby="h-home">
+  <div class="say-col">
+    <h2 id="h-home">Home</h2>
+    <p class="line">Your tins, your taste, your coals.</p>
+    <ul class="tries"><li><a href="https://wiisp.vercel.app/demo?part=home" target="_blank" rel="noopener">Try Home</a></li></ul>
   </div>
-  <div class="bowl js-only" data-smoke data-reach="1.12">
-    <div class="bowl-draw" id="bowl" data-bowl="0.045"></div>
-    <div class="bowl-ui">
-      <ul class="parts" id="parts" aria-live="polite"></ul>
-      <div class="acts">
-        <button class="btn glass" type="button" id="pick"><svg viewBox="0 0 16 16"><path d="M1.5 4.5h2.6c3.4 0 4.4 7 7.8 7h2.6M1.5 11.5h2.6c1.3 0 2.2-1 3-2.3M9 6.8c.8-1.3 1.7-2.3 2.9-2.3h2.6M12.5 2.5l2 2-2 2M12.5 9.5l2 2-2 2"/></svg>Choose for me</button>
-        <button class="btn primary" type="button" id="mix"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg>Mix</button>
-      </div>
-      <p class="said" id="said" role="status"></p>
-    </div>
+  <div class="shots">
+    <figure class="phone shelf"><img src="home-shelf-390.webp" srcset="home-shelf-390.webp 390w, home-shelf-600.webp 600w" sizes="(max-width: 820px) 76vw, 320px" width="600" height="1298" alt="The Home shelf: tins with the grams left in each" loading="lazy" decoding="async"><figcaption>Every tin, down to the gram.</figcaption></figure>
+    <figure class="phone rate"><img src="home-rate-390.webp" srcset="home-rate-390.webp 390w, home-rate-600.webp 600w" sizes="(max-width: 820px) 44vw, 270px" width="600" height="1298" alt="Rating a bowl: bad, great or good" loading="lazy" decoding="async"><figcaption>Say how it was. It learns your taste.</figcaption></figure>
+    <figure class="card coals"><img src="home-coals-390.webp" srcset="home-coals-390.webp 390w, home-coals-600.webp 600w" sizes="(max-width: 820px) 44vw, 290px" width="600" height="729" alt="The coal timer: when to flip and when they are ready" loading="lazy" decoding="async"><figcaption>A timer watches the coals.</figcaption></figure>
   </div>
 </section>
 
-<section class="rate" aria-labelledby="h-rate">
-  <div class="deck js-only" id="deck"></div>
-  <div class="rate-r">
-    <h2 id="h-rate">Say how it was. The next one fits better.</h2>
-    <p class="say">Right for good, left for bad, and a button for great. WISP learns what you like from that, and mixes accordingly.</p>
-    <div class="taste js-only" id="taste"></div>
+<section class="part lounge" id="lounge" aria-labelledby="h-lounge">
+  <div class="say-col">
+    <h2 id="h-lounge">Lounge</h2>
+    <p class="line">From the guest’s phone to the last coal change.</p>
+  </div>
+  <figure class="room">
+    <picture><source media="(max-width: 600px)" srcset="lounge-floor-s-720.webp" width="720" height="740"><img src="lounge-floor-800.webp" srcset="lounge-floor-800.webp 800w, lounge-floor-1200.webp 1200w" sizes="(max-width: 820px) 92vw, 62vw" width="1200" height="986" alt="The floor map: every table in the colour of what it is doing" loading="lazy" decoding="async"></picture>
+    <figcaption>The whole floor on one map.</figcaption>
+  </figure>
+  <figure class="phone guest"><img src="lounge-guest-390.webp" srcset="lounge-guest-390.webp 390w, lounge-guest-600.webp 600w" sizes="(max-width: 820px) 70vw, 300px" width="600" height="1298" alt="The guest page: a mix of three flavours in the bowl" loading="lazy" decoding="async"><figcaption>Guests order from the table. Nothing to install.</figcaption></figure>
+  <figure class="card insights"><img src="lounge-insights-390.webp" srcset="lounge-insights-390.webp 390w, lounge-insights-600.webp 600w" sizes="(max-width: 820px) 86vw, 380px" width="600" height="795" alt="Owner insights: hookahs, income, serving time, ratings and busiest days" loading="lazy" decoding="async"><figcaption>Owners see how it adds up.</figcaption></figure>
+  <ul class="tries"><li><a href="https://wiisp.vercel.app/demo?part=guest" target="_blank" rel="noopener">As a guest</a></li><li><a href="https://wiisp.vercel.app/demo?part=floor" target="_blank" rel="noopener">On the floor</a></li><li><a href="https://wiisp.vercel.app/demo?part=owner" target="_blank" rel="noopener">As the lounge owner</a></li></ul>
+</section>
+
+<section class="part shop" id="shop" aria-labelledby="h-shop">
+  <div class="say-col">
+    <h2 id="h-shop">Shop</h2>
+    <p class="line">A set, built at the counter.</p>
+    <p class="soon">Coming soon. The demo shows a preview.</p>
+    <ul class="tries"><li><a href="https://wiisp.vercel.app/demo?part=counter" target="_blank" rel="noopener">Behind the counter</a></li><li><a href="https://wiisp.vercel.app/demo?part=shop-owner" target="_blank" rel="noopener">As the shop owner</a></li></ul>
+  </div>
+  <div class="counter">
+    <figure class="card set"><img src="shop-set-390.webp" srcset="shop-set-390.webp 390w, shop-set-600.webp 600w" sizes="(max-width: 820px) 86vw, 340px" width="600" height="737" alt="Choosing what goes in a set, and the budget" loading="lazy" decoding="async"><figcaption>What goes in, and for how much.</figcaption></figure>
+    <figure class="card taste"><img src="shop-taste-390.webp" srcset="shop-taste-390.webp 390w, shop-taste-600.webp 600w" sizes="(max-width: 820px) 86vw, 340px" width="600" height="669" alt="Setting the number of flavours, strength and ice" loading="lazy" decoding="async"><figcaption>How it should taste.</figcaption></figure>
+    <figure class="card who"><img src="shop-guest-590.webp" width="590" height="356" alt="A sample customer’s card, showing what they share from Home" loading="lazy" decoding="async"><figcaption>A customer can share their taste from Home.</figcaption></figure>
   </div>
 </section>
 
-<section class="heat" aria-labelledby="h-coals">
-  <div class="coals-say">
-    <h2 id="h-coals">It watches the coals.</h2>
-    <p class="say">Set when to flip them and when they are ready. WISP rings for both, and again when the hookah is ready.</p>
-    <p class="fine js-only">Here a minute takes a second.</p>
-  </div>
-  <div class="coals-art" id="coalart" aria-hidden="true"></div>
-  <div class="dials js-only" id="dials"></div>
-</section>
-
-<section class="lounge" aria-labelledby="h-lounge">
-  <div class="lounge-h">
-    <h2 id="h-lounge">One order, seen from both sides.</h2>
-    <p class="say">In a lounge the guest orders from their own phone, and the staff see it on the map of the room. These two are connected: order on the phone, then look at table 4.</p>
-  </div>
-  <div class="guest" id="table">
-    <h3>At the table</h3>
-    <p>Guests scan the code on their table. Nothing to install.</p>
-    <div class="table-top">
-      <div class="qr">
-        <svg viewBox="-2 -2 33 33" role="img" aria-label="QR code that opens the guest page of the demo"><path fill="#15121F" d="M0 0h7v1h-7zM8 0h6v1h-6zM17 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h4v1h-4zM13 1h1v1h-1zM16 1h1v1h-1zM18 1h2v1h-2zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h7v1h-7zM18 2h2v1h-2zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h1v1h-1zM11 3h3v1h-3zM16 3h2v1h-2zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM16 4h2v1h-2zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h3v1h-3zM14 5h1v1h-1zM17 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM12 7h2v1h-2zM16 7h1v1h-1zM18 7h1v1h-1zM0 8h1v1h-1zM3 8h8v1h-8zM14 8h1v1h-1zM17 8h2v1h-2zM21 8h1v1h-1zM24 8h1v1h-1zM26 8h3v1h-3zM0 9h1v1h-1zM2 9h2v1h-2zM7 9h2v1h-2zM11 9h1v1h-1zM15 9h7v1h-7zM23 9h2v1h-2zM26 9h2v1h-2zM0 10h1v1h-1zM3 10h4v1h-4zM8 10h8v1h-8zM20 10h2v1h-2zM26 10h1v1h-1zM0 11h2v1h-2zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM17 11h1v1h-1zM20 11h1v1h-1zM22 11h4v1h-4zM28 11h1v1h-1zM1 12h3v1h-3zM6 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM20 12h3v1h-3zM28 12h1v1h-1zM1 13h2v1h-2zM7 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM15 13h2v1h-2zM18 13h1v1h-1zM22 13h7v1h-7zM1 14h2v1h-2zM4 14h13v1h-13zM19 14h2v1h-2zM23 14h2v1h-2zM26 14h1v1h-1zM28 14h1v1h-1zM0 15h6v1h-6zM8 15h3v1h-3zM14 15h3v1h-3zM18 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h2v1h-2zM10 16h1v1h-1zM14 16h3v1h-3zM20 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM0 17h3v1h-3zM4 17h2v1h-2zM8 17h2v1h-2zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM17 17h5v1h-5zM24 17h1v1h-1zM26 17h2v1h-2zM0 18h2v1h-2zM3 18h1v1h-1zM6 18h1v1h-1zM9 18h2v1h-2zM12 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM22 18h1v1h-1zM24 18h2v1h-2zM28 18h1v1h-1zM0 19h3v1h-3zM7 19h2v1h-2zM14 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM25 19h2v1h-2zM0 20h8v1h-8zM9 20h1v1h-1zM11 20h1v1h-1zM13 20h5v1h-5zM19 20h9v1h-9zM8 21h5v1h-5zM14 21h2v1h-2zM17 21h2v1h-2zM20 21h1v1h-1zM24 21h2v1h-2zM0 22h7v1h-7zM8 22h2v1h-2zM11 22h2v1h-2zM14 22h2v1h-2zM17 22h1v1h-1zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h4v1h-4zM14 23h1v1h-1zM16 23h2v1h-2zM19 23h2v1h-2zM24 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h3v1h-3zM12 24h4v1h-4zM19 24h7v1h-7zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h2v1h-2zM11 25h1v1h-1zM13 25h1v1h-1zM15 25h5v1h-5zM21 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM9 26h1v1h-1zM11 26h3v1h-3zM15 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM23 26h2v1h-2zM26 26h3v1h-3zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h2v1h-2zM14 27h2v1h-2zM19 27h1v1h-1zM21 27h3v1h-3zM25 27h2v1h-2zM28 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h2v1h-2zM13 28h1v1h-1zM16 28h1v1h-1zM18 28h3v1h-3zM24 28h2v1h-2z"/></svg>
-        <b>Table 4</b>
-        <button class="btn dark js-only" type="button" id="scan">Scan it</button>
-        <small>Or point a real phone at it: it opens the guest part of the demo.</small>
-      </div>
-      <div class="phone js-only"><div class="screen" id="phone"></div></div>
-    </div>
-  </div>
-  <div class="floor" id="floor">
-    <h3>On the floor</h3>
-    <p>Every table wears the colour of what it is doing. Tap one to act on it.</p>
-    <div class="room-wrap js-only">
-      <div class="waits" id="waits" aria-live="polite"></div>
-      <div class="room" id="room"></div>
-      <ul class="key" id="key" aria-label="Table colours"></ul>
-    </div>
-  </div>
-</section>
-
-<section class="owner" id="owner" aria-labelledby="h-owner">
-  <div class="owner-h">
-    <h2 id="h-owner">The owner sees how it adds&nbsp;up.</h2>
-    <p class="say">What was served, how fast, what guests thought of it, and which hours to staff. Change the price and the takings follow.</p>
-  </div>
-  <div class="board js-only" id="board"></div>
-</section>
-
-<section class="shop" id="shop" aria-labelledby="h-shop">
-  <div class="shop-say">
-    <h2 id="h-shop">A first set, built at the counter.</h2>
-    <p class="say">For shops: say how much to spend and which look they like. WISP puts three packages together from what is in stock, and any piece can be swapped.</p>
-  </div>
-  <div class="set js-only" id="set" role="img" aria-label="The chosen package, drawn"></div>
-  <div class="pack js-only" id="pack"></div>
-</section>
-
-<section class="end" data-smoke aria-labelledby="h-end">
-  <div class="mark" aria-hidden="true"><svg class="still-curl"><use href="#curl"/></svg><svg class="cup" data-bowl><use href="#cup"/></svg></div>
-  <div class="end-in">
-    <h2 id="h-end">Now try the real thing, with sample&nbsp;data.</h2>
-    <p class="say">Start wherever you like. You can switch sides inside the demo.</p>
-    <ul class="starts">
-      <li><a href="https://wiisp.vercel.app/demo?part=home" target="_blank" rel="noopener">At home <span>shelf, mixes, timers</span></a></li>
-      <li><a href="https://wiisp.vercel.app/demo?part=guest" target="_blank" rel="noopener">As a guest <span>order from the table</span></a></li>
-      <li><a href="https://wiisp.vercel.app/demo?part=floor" target="_blank" rel="noopener">On the floor <span>tables, orders, coals</span></a></li>
-      <li><a href="https://wiisp.vercel.app/demo?part=owner" target="_blank" rel="noopener">As the lounge owner <span>insights, prices, team</span></a></li>
-      <li><a href="https://wiisp.vercel.app/demo?part=counter" target="_blank" rel="noopener">Behind the counter <span>packages, customers</span></a></li>
-      <li><a href="https://wiisp.vercel.app/demo?part=shop-owner" target="_blank" rel="noopener">As the shop owner <span>stock, reorders, sales</span></a></li>
-    </ul>
-    <p class="small" data-i18n>Home is for anyone of legal age. Lounges and shops join as partners: <a href="https://wiisp.vercel.app/" target="_blank" rel="noopener">ask from the real app</a>.</p>
-  </div>
-  <div class="facts">
-    <p>English, Hebrew and Russian. No advertising or tracking cookies. WISP does not sell, deliver or ship tobacco.</p>
-    <p><b>18+</b> WISP is only for adults of legal age where they live. Smoking hookah harms your health, like cigarettes, and the water does not filter out the poisons. If you want to quit, talk to a doctor.</p>
-  </div>
+<section class="facts" aria-label="Good to know">
+  <p data-i18n>Home is for anyone of legal age. Lounges and shops join as partners: <a href="https://wiisp.vercel.app/" target="_blank" rel="noopener">ask from the real app</a>.</p>
+  <p>English, Hebrew and Russian. No advertising or tracking cookies. WISP does not sell, deliver or ship tobacco.</p>
+  <p><b>18+</b> WISP is only for adults of legal age where they live. Smoking hookah harms your health, like cigarettes, and the water does not filter out the poisons. If you want to quit, talk to a doctor.</p>
 </section>
 
 <section class="round-on" id="coffee" aria-labelledby="h-coffee">
@@ -176,12 +113,16 @@
 
 </main>
 
+<nav class="switch" aria-label="Jump to a part">
+  <a class="d-home" href="#home">Home</a><a class="d-lounge" href="#lounge">Lounge</a><a class="d-shop" href="#shop">Shop</a>
+</nav>
+
 <footer class="rf">
   <a class="rf-me" href="../"><span class="rf-mark" aria-hidden="true"></span><span>Made by Rōnin</span></a>
   <ul class="rf-links">
-    <li><a href="../dusk/">DUSK</a></li>
-    <li><a href="../pairo/">Pairo</a></li>
     <li><a href="https://untz.co.il/">UNTZ</a></li>
+    <li><a href="../pairo/">Pairo</a></li>
+    <li><a href="../dusk/">DUSK</a></li>
     <li><a href="../wisp/" aria-current="page">WISP</a></li>
     <li><a href="../tv/">Homemade TV</a></li>
   </ul>
@@ -192,9 +133,9 @@
     <li><a href="mailto:RoninKray@Gmail.com" aria-label="Email" title="Email"><span class="rf-ico rf-email" aria-hidden="true"></span></a></li>
   </ul>
 </footer>
-<script src="words.js?v=1" defer></script>
-<script src="../assets/lang.js?v=1" defer></script>
-<script src="../assets/tip.js?v=5" defer></script>
-<script src="wisp.js?v=3" defer></script>
+<script src="words.js?v=9" defer></script>
+<script src="../assets/lang.js?v=2" defer></script>
+<script src="../assets/tip.js?v=14" defer></script>
+<script src="wisp.js?v=9" defer></script>
 </body>
 </html>

@@ -11,7 +11,6 @@
   function add(en, he, ru) { W.he[en] = he; W.ru[en] = ru; }
 
   // ── the page ──
-  add('Homemade TV: your own TV station, run from your computer', 'Homemade TV: תחנת טלוויזיה משלכם, מהמחשב', 'Homemade TV: ваш собственный телеканал прямо с компьютера');
   add('Skip to the download', 'דילוג להורדה', 'Перейти к скачиванию');
   add('More by Rōnin', 'עוד דברים של Rōnin', 'Ещё от Rōnin');
   add('Download', 'להורדה', 'Скачать');
@@ -20,10 +19,6 @@
   add('Volume', 'עוצמת קול', 'Громкость');
   add('Television on or off', 'הדלקה וכיבוי של הטלוויזיה', 'Включить или выключить телевизор');
   add('Sleep timer, off', 'טיימר שינה, כבוי', 'Таймер сна выключен');
-  add('A TV station that lives in your computer', 'תחנת טלוויזיה שגרה בתוך המחשב', 'Телеканал, который живёт у вас в компьютере');
-  add('Homemade TV turns a Windows computer into a round-the-clock station for the TVs at home. You add the shows. It makes the channels, the schedule and the guide.',
-    'Homemade TV הופכת מחשב Windows לתחנה שמשדרת מסביב לשעון לטלוויזיות בבית. אתם מוסיפים תוכניות, והיא מכינה את הערוצים, לוח השידורים ומדריך הטלוויזיה.',
-    'Homemade TV превращает компьютер с Windows в круглосуточный телеканал для домашних телевизоров. Вы добавляете передачи, а каналы, расписание и телепрограмму она делает сама.');
   add('Download for Windows', 'הורדה ל-Windows', 'Скачать для Windows');
   add('Send the link to my computer', 'לשלוח את הקישור למחשב שלי', 'Отправить ссылку на компьютер');
   add('Free, <span data-size="">192 MB</span>. Nothing else to install on the computer.<span class="for-phone-in"> It runs on Windows, so grab it there.</span>',
@@ -35,18 +30,15 @@
   add('App language: English (dashboard, setup and the menu by the clock). The “Start here” page in the download is also in Hebrew.',
     'שפת התוכנה: אנגלית (לוח הבקרה, ההגדרה הראשונית והתפריט שליד השעון). דף ה-Start here שבהורדה קיים גם בעברית.',
     'Язык программы: английский (панель управления, первая настройка и меню у часов). Страница Start here в архиве есть также на иврите.');
-  add('Go on, turn the big knob.', 'קדימה, סובבו את הכפתור הגדול.', 'Ну же, покрутите большую ручку.');
   add("It's on, even when nobody's watching", 'זה משדר גם כשאף אחד לא צופה', 'Эфир идёт, даже когда никто не смотрит');
   add("Every channel runs by the clock, the way TV used to. You switch on halfway through something, you miss a bit, and there's always something next.",
     'כל ערוץ רץ לפי השעון, כמו פעם. מדליקים באמצע משהו, מפספסים קצת, ותמיד יש משהו אחר כך.',
     'Каждый канал идёт по часам, как раньше на телевидении. Включаете на середине, что-то пропускаете, а дальше всегда есть что посмотреть.');
-  add("Switch channel, wait a moment, then go back. You'll have missed some.", 'החליפו ערוץ, חכו רגע וחזרו. משהו כבר יתפספס.', 'Переключите канал, подождите и вернитесь. Что-то уже пройдёт мимо.');
   add('The next two days are already planned', 'היומיים הקרובים כבר מתוכננים', 'Ближайшие два дня уже расписаны');
   add('Homemade TV fills every channel 48 hours ahead and writes the TV guide to match. It shows up in your TV app like any other guide.',
     'Homemade TV ממלאת כל ערוץ 48 שעות קדימה וכותבת מדריך טלוויזיה בהתאם. הוא מופיע באפליקציית הטלוויזיה כמו כל מדריך אחר.',
     'Homemade TV заполняет каждый канал на 48 часов вперёд и составляет под это телепрограмму. В приложении на телевизоре она выглядит как обычная.');
   add('Look ahead', 'להציץ קדימה', 'Заглянуть вперёд');
-  add('Drag the picture sideways. The channel knob moves up and down.', 'גררו את התמונה הצידה. כפתור הערוצים זז למעלה ולמטה.', 'Тяните картинку вбок. Ручка каналов листает вверх и вниз.');
   add("It starts empty. You decide what's on", 'בהתחלה זה ריק. אתם מחליטים מה משדרים', 'Сначала тут пусто. Что показывать, решаете вы');
   add("Type a show's name and Homemade TV looks for its episodes on the Internet Archive. Or press Open folder and put your own videos there, one folder per show.",
     'כתבו שם של תוכנית ו-Homemade TV תחפש את הפרקים ב-Internet Archive. או לחצו על Open folder ושימו שם סרטונים משלכם, תיקייה לכל תוכנית.',
@@ -59,11 +51,9 @@
   add("You start with one channel that plays everything you add. Make more, and say how often each show comes round, from rarely to lots. The schedule is rebuilt on the spot. What's on now gets to finish first.",
     'מתחילים עם ערוץ אחד שמשדר את כל מה שמוסיפים. אפשר ליצור עוד, ולקבוע כמה פעמים כל תוכנית חוזרת, מלעיתים רחוקות ועד המון. הלוח נבנה מחדש במקום. מה שמשודר עכשיו יסתיים קודם.',
     'Сначала есть один канал, где идёт всё, что вы добавили. Сделайте ещё и решите, как часто повторяется каждая передача: от редко до очень часто. Расписание перестраивается сразу. То, что идёт сейчас, доиграет до конца.');
-  add('Drag another show onto the TV, or press it. Then change how often it airs.', 'גררו עוד תוכנית אל הטלוויזיה, או לחצו עליה. אחר כך שנו כל כמה היא משודרת.', 'Перетащите ещё передачу на телевизор или нажмите на неё. Потом поменяйте, как часто она идёт.');
   add('Channel 5', 'ערוץ 5', 'Канал 5');
   add('Name of channel 5', 'השם של ערוץ 5', 'Название канала 5');
   add('Channel 5 for the next 48 hours', 'ערוץ 5 ב-48 השעות הקרובות', 'Канал 5 на ближайшие 48 часов');
-  add('Give your TV a name', 'תנו שם לטלוויזיה', 'Дайте телевидению имя');
   add("It's the first thing Homemade TV asks. It goes on every channel's logo, and it's the name you'll see in your TV app.",
     'זה הדבר הראשון ש-Homemade TV שואלת. השם מופיע על הלוגו של כל ערוץ, וזה השם שתראו באפליקציית הטלוויזיה.',
     'Это первое, о чём спросит Homemade TV. Имя попадает на логотип каждого канала, и его же вы увидите в приложении на телевизоре.');
@@ -72,7 +62,6 @@
   add('Logo of channel 1, Saturday Morning', 'הלוגו של ערוץ 1, שבת בבוקר', 'Логотип канала 1, «Субботнее утро»');
   add('Logo of channel 2, Wind and Water', 'הלוגו של ערוץ 2, רוח ומים', 'Логотип канала 2, «Ветер и вода»');
   add('Logo of channel 4, Nothing Much', 'הלוגו של ערוץ 4, לא משהו מיוחד', 'Логотип канала 4, «Ничего особенного»');
-  add('Type your own. The set gets a new name plate too.', 'כתבו שם משלכם. גם הטלוויזיה תקבל שלט חדש.', 'Впишите своё. На телевизоре тоже появится новая табличка.');
   add('Then type one address into your TV', 'ואז מקלידים כתובת אחת בטלוויזיה', 'А потом вбиваете в телевизор один адрес');
   add('Get a TV app that plays IPTV', 'מתקינים אפליקציה שמנגנת IPTV', 'Поставьте приложение с поддержкой IPTV');
   add('On Android TV, install OTT Navigator or TiviMate from the Google Play Store.', 'ב-Android TV מתקינים את OTT Navigator או TiviMate מחנות Google Play.', 'На Android TV установите OTT Navigator или TiviMate из Google Play.');
@@ -91,7 +80,6 @@
   add('Includes FFmpeg (GPLv3), source: <a href="https://ffmpeg.org">ffmpeg.org</a> and <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a>. Show details from <a href="https://www.tvmaze.com">TVmaze</a> (CC BY-SA).',
     'כולל FFmpeg (רישיון GPLv3), קוד מקור: <a href="https://ffmpeg.org">ffmpeg.org</a> ו-<a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a>. פרטי התוכניות מ-<a href="https://www.tvmaze.com">TVmaze</a> (CC BY-SA).',
     'Внутри FFmpeg (GPLv3), исходный код: <a href="https://ffmpeg.org">ffmpeg.org</a> и <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a>. Сведения о передачах с <a href="https://www.tvmaze.com">TVmaze</a> (CC BY-SA).');
-  add("Getting late? The TV on this page has a sleep timer. It's the key with the moon.", 'מתחיל להיות מאוחר? לטלוויזיה בדף הזה יש טיימר שינה. זה המקש עם הירח.', 'Уже поздно? У телевизора на этой странице есть таймер сна: клавиша с луной.');
   add('Good to know', 'טוב לדעת', 'Полезно знать');
   add('The computer has to stay on', 'המחשב צריך להישאר דלוק', 'Компьютер должен быть включён');
   add('It is the station. Homemade TV sits quietly by the clock and keeps the computer awake while someone is watching. When the computer is off or asleep, so is your TV.',
@@ -214,4 +202,31 @@
   add('Somewhere Else', 'מקום אחר', 'Куда-то ещё'); add('The Big Chair', 'הכיסא הגדול', 'Большой стул'); add('Wrong Street', 'הרחוב הלא נכון', 'Не та улица'); add('The Long Way Round', 'הדרך הארוכה', 'Долгий объезд'); add('Nearly Home', 'כמעט בבית', 'Почти дома');
   add('Bus', 'אוטובוס', 'Автобус'); add('Next stop, {0}', 'התחנה הבאה: {0}', 'Следующая: {0}');
   add('Mind the gap. It\'s quite old', 'זהירות מהמרווח. הוא די ותיק', 'Осторожно, щель. Она довольно старая'); add('Evening', 'ערב טוב', 'Вечер добрый'); add("No, this isn't the 14", 'לא, זה לא קו 14', 'Нет, это не 14-й'); add('Have your ticket or a good story ready', 'להכין כרטיס או סיפור טוב', 'Приготовьте билет или хорошую историю');
+
+  // ── make your own TV (first screen and settings) ──
+  add('Homemade TV: make your own TV from your own shows', 'Homemade TV: טלוויזיה משלכם, מהתוכניות שלכם', 'Homemade TV: ваше телевидение из ваших передач');
+  add('Streaming', 'סטרימינג', 'Стриминг');
+  add('You pick every time', 'בוחרים בכל פעם', 'Выбираете каждый раз');
+  add('You pick once', 'בוחרים פעם אחת', 'Выбираете один раз');
+  add('Live TV', 'טלוויזיה חיה', 'Эфирное ТВ');
+  add('Someone else picked', 'מישהו אחר בחר', 'Выбрали за вас');
+  add('Make your own TV', 'תעשו לעצמכם טלוויזיה', 'Сделайте своё телевидение');
+  add('Your shows, your station. Set it up once and it\'s just on, like live TV.', 'התוכניות שלכם, התחנה שלכם. מגדירים פעם אחת, ומאז זה פשוט משדר, כמו טלוויזיה חיה.', 'Ваши передачи, ваш канал. Настройте один раз, и он просто идёт, как обычный эфир.');
+  add('Your shows', 'התוכניות שלכם', 'Ваши передачи');
+  add('Your TV guide', 'לוח השידורים שלכם', 'Ваша телепрограмма');
+  add('On now', 'עכשיו', 'Сейчас');
+  add('{0} is on your TV', '{0} נוספה לטלוויזיה שלכם', '«{0}» теперь на вашем ТВ');
+  add('{0} is off your TV', '{0} הוסרה מהטלוויזיה שלכם', '«{0}» убрано с вашего ТВ');
+  add('Mix your own channels', 'מרכיבים ערוצים משלכם', 'Соберите свои каналы');
+  add('Set it up the way a TV should be', 'מסדרים אותה כמו שטלוויזיה צריכה להיות', 'Настройте всё, как должно быть у телевизора');
+  add('Channels', 'ערוצים', 'Каналы');
+  add('Their names, numbers and order', 'השמות, המספרים והסדר שלהם', 'Названия, номера и порядок');
+  add('Play order', 'סדר השידור', 'Порядок показа');
+  add('Show by show, or every episode shuffled', 'תוכנית אחר תוכנית, או ערבוב של כל הפרקים', 'По передачам или все серии вперемешку');
+  add('Logos', 'לוגואים', 'Логотипы');
+  add('Made from your TV\'s name, or your own picture', 'נוצרים משם הטלוויזיה, או תמונה משלכם', 'Из названия вашего ТВ или своя картинка');
+  add('On air', 'בשידור', 'В эфире');
+  add('Skip an episode, reshuffle, or hide a show', 'מדלגים על פרק, מערבבים מחדש או מסתירים תוכנית', 'Пропустить серию, перемешать или скрыть передачу');
+  add('You choose the shows once. Then it\'s just on, like live TV, only yours.', 'בוחרים תוכניות פעם אחת, ומאז זה פשוט משדר, כמו טלוויזיה חיה, רק שלכם.', 'Выберите передачи один раз, и они просто идут, как эфир, только ваш.');
+  add('Pick your shows and name your station. Homemade TV plays it around the clock on your TV, like live TV, only yours. A free app for Windows.', 'בוחרים תוכניות, נותנים שם לתחנה, ו-Homemade TV משדרת אותה בטלוויזיה שלכם מסביב לשעון, כמו טלוויזיה חיה, רק שלכם. אפליקציה חינמית ל-Windows.', 'Выберите передачи и назовите канал. Homemade TV круглосуточно показывает его на вашем телевизоре, как эфир, только ваш. Бесплатное приложение для Windows.');
 })();

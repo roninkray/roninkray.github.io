@@ -20,9 +20,9 @@
 <meta property="og:image:alt" content="Rōnin smiling, with a hand-drawn logo of the same face traced on top, next to the signature">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/madefor-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/foot.css?v=13">
-<link rel="stylesheet" href="assets/tip.css?v=6">
-<link rel="stylesheet" href="assets/site.css?v=13">
+<link rel="stylesheet" href="assets/foot.css?v=14">
+<link rel="stylesheet" href="assets/tip.css?v=14">
+<link rel="stylesheet" href="assets/site.css?v=14">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="assets/cursor.css?v=13">
 </head>
@@ -30,9 +30,9 @@
 
 <nav class="rail" aria-label="Projects">
   <a href="#top" class="rail-me" aria-label="Back to the top"><span></span></a>
-  <a href="#dusk"><img src="assets/icon-dusk.svg" width="40" height="40" alt="DUSK"></a>
-  <a href="#pairo"><img src="assets/icon-pairo.svg" width="40" height="40" alt="Pairo"></a>
   <a href="#untz"><img src="assets/icon-untz.png" width="40" height="40" alt="UNTZ"></a>
+  <a href="#pairo"><img src="assets/icon-pairo.svg" width="40" height="40" alt="Pairo"></a>
+  <a href="#dusk"><img src="assets/icon-dusk.svg" width="40" height="40" alt="DUSK"></a>
   <a href="#wisp"><img src="assets/icon-wisp.svg" width="40" height="40" alt="WISP"></a>
   <a href="#tv"><img src="assets/icon-tv.png" width="40" height="40" alt="Homemade TV"></a>
   <a class="rail-ico" href="#coffee" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v5a5.5 5.5 0 0 1-11 0zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></svg></a>
@@ -114,6 +114,10 @@
     </h1>
     <p class="head">I make things<br>for <em>fun<svg viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 20C52 8 128 4 194 9C150 12 96 17 62 26"/></svg></em>.</p>
     <p class="lead">For my computer, my phone and my friends. Try them too!</p>
+    <div class="lead-m">
+      <ul><li><i class="m-pc"></i><span>For my computer</span></li><li><i class="m-ph"></i><span>For my phone</span></li><li><i class="m-fr"></i><span>For my friends</span></li></ul>
+      <p><span>Try them too!</span><svg viewBox="0 0 60 44" aria-hidden="true"><path pathLength="1" d="M4 8C30 2 46 14 42 36M32 27l10 10 9-12"/></svg></p>
+    </div>
   </div>
 
   <canvas class="paint" aria-hidden="true"></canvas>
@@ -291,32 +295,18 @@
   <figcaption class="swipe" aria-hidden="true">Swipe across me to paint.</figcaption>
   </figure>
 
-  <a class="more" href="#dusk" aria-label="Scroll down to DUSK">
+  <a class="more" href="#untz" aria-label="Scroll down to UNTZ">
     <span class="sticker" aria-hidden="true">
       <svg class="turn" viewBox="0 0 120 120"><defs><path id="rim" d="M60 14a46 46 0 1 1-.1 0"/></defs>
         <text><textPath href="#rim" textLength="286" lengthAdjust="spacing">SCROLL ✦ THERE’S MORE ✦ </textPath></text></svg>
       <svg class="drop-arrow" viewBox="0 0 40 48"><path d="M20 4v34M7 26l13 14 13-14"/></svg>
     </span>
-    <svg class="hintworld" viewBox="0 0 240 112" aria-hidden="true">
-      <defs>
-        <linearGradient id="pl" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#2B2E8E"/><stop offset=".5" stop-color="#8A52B8"/><stop offset="1" stop-color="#FFB089"/></linearGradient>
-        <path id="orb" d="M16 74a104 25 0 1 1 208 0a104 25 0 1 1-208 0"/>
-        <clipPath id="front"><rect x="-20" y="74" width="280" height="60"/></clipPath>
-        <clipPath id="backc"><path d="M-20-20h280v94h-280z"/></clipPath>
-      </defs>
-      <g transform="rotate(-7 120 74)"><use href="#orb" class="ring" clip-path="url(#backc)"/></g>
-      <circle class="globe" cx="120" cy="100" r="58" fill="url(#pl)"/>
-      <path class="chev" d="M108 63l12 11 12-11M108 76l12 11 12-11"/>
-      <g transform="rotate(-7 120 74)"><use href="#orb" class="ring" clip-path="url(#front)"/>
-        <text class="say-scroll"><textPath href="#orb" startOffset="0">SCROLL&#160;&#160;✦&#160;&#160;SCROLL&#160;&#160;✦&#160;&#160;SCROLL&#160;&#160;✦&#160;&#160;SCROLL&#160;&#160;✦&#160;&#160;SCROLL&#160;&#160;✦&#160;&#160;SCROLL&#160;&#160;✦&#160;&#160;SCROLL&#160;&#160;✦&#160;&#160;SCROLL&#160;&#160;✦&#160;&#160;<animate attributeName="startOffset" from="0" to="-107" dur="4s" repeatCount="indefinite"/></textPath></text>
-      </g>
-    </svg>
   </a>
 
   <ul class="toys" aria-label="Things I’ve made">
-    <li><a href="#dusk"><img src="assets/icon-dusk.svg" width="96" height="96" alt="" draggable="false"><span>DUSK</span></a></li>
-    <li><a href="#pairo"><img src="assets/icon-pairo.svg" width="96" height="96" alt="" draggable="false"><span>Pairo</span></a></li>
     <li><a href="#untz"><img src="assets/icon-untz.png" width="96" height="96" alt="" draggable="false"><span>UNTZ</span></a></li>
+    <li><a href="#pairo"><img src="assets/icon-pairo.svg" width="96" height="96" alt="" draggable="false"><span>Pairo</span></a></li>
+    <li><a href="#dusk"><img src="assets/icon-dusk.svg" width="96" height="96" alt="" draggable="false"><span>DUSK</span></a></li>
     <li><a href="#wisp"><img src="assets/icon-wisp.svg" width="96" height="96" alt="" draggable="false"><span>WISP</span></a></li>
     <li><a href="#tv"><img src="assets/icon-tv.png" width="96" height="96" alt="" draggable="false"><span>TV</span></a></li>
   </ul>
@@ -324,25 +314,20 @@
 
 <!-- ============ One scene per project ============
      data-updated: for 7 days after it, the "New" line (p.fresh) shows. -->
-<i class="at" id="dusk"></i>
-<section class="scene s-dusk" aria-labelledby="h-dusk">
-  <div class="planet" aria-hidden="true"></div>
+<i class="at" id="untz"></i>
+<section class="scene s-untz" aria-labelledby="h-untz">
+  <canvas class="floor" aria-hidden="true"></canvas>
+  <h2 id="h-untz" class="kick-h"><button class="kick" type="button" aria-label="UNTZ: hold to play"><img src="assets/untz-logo.svg" width="420" height="420" alt="UNTZ" draggable="false"></button></h2>
   <div class="say">
-    <img class="app" src="assets/icon-dusk.svg" width="76" height="76" alt="">
-    <h2 id="h-dusk"><span class="dusk">DUSK</span></h2>
-    <p class="big">Everything handy, right at your cursor.</p>
-    <p>A free widget for Windows 11. Shake the mouse and what you copied, your apps, emoji and quick actions open where you are.</p>
-    <p class="go"><a class="btn" href="dusk/">Play with <span class="dusk">DUSK</span></a></p>
-  </div>
-  <div class="desk">
-    <button class="hint" type="button" data-open><span class="for-mouse">Shake your mouse here</span><span class="for-touch">Tap anywhere here</span></button>
-    <div class="pop" aria-hidden="true">
-      <div class="b b-text"><p>See you at eight, bring the speaker</p><p>#D3351A</p><p>Gate B14, boarding 18:40</p></div>
-      <div class="b b-pics"><i></i><i></i><i></i><i></i></div>
-      <div class="b b-acts"><svg viewBox="0 0 24 24"><path d="M7 3v14h14M3 7h14v14"/></svg><svg viewBox="0 0 24 24"><path d="M5 8h14l-3-3M19 16H5l3 3"/></svg><svg viewBox="0 0 24 24"><path d="M12 4v10m-4-4 4 4 4-4M5 19h14"/></svg><svg viewBox="0 0 24 24"><path d="M19 14.500A7.5 7.5 0 1 1 9.5 5 6 6 0 0 0 19 14.500z"/></svg></div>
-      <div class="b b-emo"><span>😂</span><span>🔥</span><span>🙏</span><span>🫠</span><span>🖤</span></div>
-      <div class="b b-vol"><i></i></div>
-    </div>
+    <p class="big">Israel’s underground rave scene, in one place.</p>
+    <p>Parties here and abroad, artists to book, music from the labels, and a radio that never stops. In Hebrew and English.</p>
+    <p class="go"><a class="btn" href="https://untz.co.il/">Go to UNTZ</a></p>
+    <ul class="follow" aria-label="UNTZ elsewhere">
+      <li><a href="https://www.facebook.com/UNTZCREW/" target="_blank" rel="noopener" aria-label="UNTZ on Facebook" data-tip="UNTZ on Facebook"><i style="--i:url(social/facebook.png)"></i></a></li>
+      <li><a href="https://www.instagram.com/untz.co.il/" target="_blank" rel="noopener" aria-label="UNTZ on Instagram" data-tip="UNTZ on Instagram"><i style="--i:url(social/instagram.png)"></i></a></li>
+      <li><a href="https://soundcloud.com/untz-crew" target="_blank" rel="noopener" aria-label="UNTZ on SoundCloud" data-tip="UNTZ on SoundCloud"><i style="--i:url(social/soundcloud.svg)"></i></a></li>
+      <li><a href="https://www.twitch.tv/untzcrew" target="_blank" rel="noopener" aria-label="UNTZ on Twitch" data-tip="UNTZ on Twitch"><i style="--i:url(social/twitch.svg)"></i></a></li>
+    </ul>
   </div>
 </section>
 
@@ -364,20 +349,25 @@
   </div>
 </section>
 
-<i class="at" id="untz"></i>
-<section class="scene s-untz" aria-labelledby="h-untz">
-  <canvas class="floor" aria-hidden="true"></canvas>
-  <h2 id="h-untz" class="kick-h"><button class="kick" type="button" aria-describedby="kick-tip"><img src="assets/untz-logo.svg" width="420" height="420" alt="UNTZ" draggable="false"></button></h2>
+<i class="at" id="dusk"></i>
+<section class="scene s-dusk" aria-labelledby="h-dusk">
+  <div class="planet" aria-hidden="true"></div>
   <div class="say">
-    <p class="big">Israel’s underground rave scene, in one place.</p>
-    <p>Parties here and abroad, artists to book, music from the labels, and a radio that never stops. In Hebrew and English.</p>
-    <p class="go"><a class="btn" href="https://untz.co.il/">Go to UNTZ</a><span id="kick-tip" class="tip">Hold the logo. It has sound.</span></p>
-    <ul class="follow" aria-label="UNTZ elsewhere">
-      <li><a href="https://www.facebook.com/UNTZCREW/" target="_blank" rel="noopener" aria-label="UNTZ on Facebook" data-tip="UNTZ on Facebook"><i style="--i:url(social/facebook.png)"></i></a></li>
-      <li><a href="https://www.instagram.com/untz.co.il/" target="_blank" rel="noopener" aria-label="UNTZ on Instagram" data-tip="UNTZ on Instagram"><i style="--i:url(social/instagram.png)"></i></a></li>
-      <li><a href="https://soundcloud.com/untz-crew" target="_blank" rel="noopener" aria-label="UNTZ on SoundCloud" data-tip="UNTZ on SoundCloud"><i style="--i:url(social/soundcloud.svg)"></i></a></li>
-      <li><a href="https://www.twitch.tv/untzcrew" target="_blank" rel="noopener" aria-label="UNTZ on Twitch" data-tip="UNTZ on Twitch"><i style="--i:url(social/twitch.svg)"></i></a></li>
-    </ul>
+    <img class="app" src="assets/icon-dusk.svg" width="76" height="76" alt="">
+    <h2 id="h-dusk"><span class="dusk">DUSK</span></h2>
+    <p class="big">Everything handy, right at your cursor.</p>
+    <p>A free widget for Windows 11. Shake the mouse and what you copied, your apps, emoji and quick actions open where you are.</p>
+    <p class="go"><a class="btn" href="dusk/">Play with <span class="dusk">DUSK</span></a></p>
+  </div>
+  <div class="desk">
+    <button class="hint" type="button" data-open><span class="for-mouse">Shake your mouse here</span><span class="for-touch">Tap anywhere here</span></button>
+    <div class="pop" aria-hidden="true">
+      <div class="b b-text"><p>See you at eight, bring the speaker</p><p>#D3351A</p><p>Gate B14, boarding 18:40</p></div>
+      <div class="b b-pics"><i></i><i></i><i></i><i></i></div>
+      <div class="b b-acts"><svg viewBox="0 0 24 24"><path d="M7 3v14h14M3 7h14v14"/></svg><svg viewBox="0 0 24 24"><path d="M5 8h14l-3-3M19 16H5l3 3"/></svg><svg viewBox="0 0 24 24"><path d="M12 4v10m-4-4 4 4 4-4M5 19h14"/></svg><svg viewBox="0 0 24 24"><path d="M19 14.500A7.5 7.5 0 1 1 9.5 5 6 6 0 0 0 19 14.500z"/></svg></div>
+      <div class="b b-emo"><span>😂</span><span>🔥</span><span>🙏</span><span>🫠</span><span>🖤</span></div>
+      <div class="b b-vol"><i></i></div>
+    </div>
   </div>
 </section>
 
@@ -403,9 +393,9 @@
   <div class="say">
     <img class="app" src="assets/icon-tv.png" width="76" height="76" alt="">
     <h2 id="h-tv">Homemade TV</h2>
-    <p class="big">Your own TV station, on all day.</p>
-    <p>A Windows app that turns the shows you choose into real channels, with a guide. Switch the TV on and something is already playing.</p>
-    <p class="go"><a class="btn" href="tv/">Tune in</a><span class="tip">Try the knob.</span></p>
+    <p class="big">Make your own TV.</p>
+    <p>Your shows, your station. Set it up once and it’s just on, like live TV. A free Windows app.</p>
+    <p class="go"><a class="btn" href="tv/">Tune in</a></p>
   </div>
 </section>
 
@@ -510,7 +500,7 @@
       <div class="slip"><textarea name="text" rows="4" maxlength="1200" aria-label="Your message" placeholder="I wish there was a thing that..."></textarea></div>
       <label class="reply"><span>Your email</span><input type="email" name="email" autocomplete="email" maxlength="120" placeholder="So I can answer you"></label>
       <div class="box"><i aria-hidden="true"></i><button class="drop" type="submit">Drop it in the box</button></div>
-      <p class="note" role="status"></p>
+      <p class="note selectable" role="status"></p>
       <div class="ways" hidden>
         <a class="way gmail" target="_blank" rel="noopener">Send with Gmail</a>
         <a class="way by-mail">Mail app</a>
@@ -523,9 +513,9 @@
 <footer class="rf">
   <a class="rf-me" href="#top"><span class="rf-mark" aria-hidden="true"></span><span>Made by Rōnin</span></a>
   <ul class="rf-links">
-    <li><a href="dusk/">DUSK</a></li>
-    <li><a href="pairo/">Pairo</a></li>
     <li><a href="https://untz.co.il/">UNTZ</a></li>
+    <li><a href="pairo/">Pairo</a></li>
+    <li><a href="dusk/">DUSK</a></li>
     <li><a href="wisp/">WISP</a></li>
     <li><a href="tv/">Homemade TV</a></li>
     <li><a href="https://roninkray.wixsite.com/portfolio" target="_blank" rel="noopener">Portfolio</a></li>
@@ -534,10 +524,10 @@
 
 <a class="up" href="#top" aria-label="Back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg></a>
 
-<script src="assets/words.js?v=1" defer></script>
-<script src="assets/lang.js?v=1" defer></script>
-<script src="assets/tip.js?v=6" defer></script>
+<script src="assets/words.js?v=3" defer></script>
+<script src="assets/lang.js?v=2" defer></script>
+<script src="assets/tip.js?v=14" defer></script>
 <script src="assets/cursor.js?v=13" defer></script>
-<script src="assets/site.js?v=13" defer></script>
+<script src="assets/site.js?v=14" defer></script>
 </body>
 </html>

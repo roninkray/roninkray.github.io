@@ -1,6 +1,13 @@
 // Hebrew and Russian for the main page, keyed by the exact English text (lang.js does the swapping). Shared words are in lang.js.
 window.I18N = {
   he: {
+    "Make your own TV.": "תעשו לעצמכם טלוויזיה.",
+    "Your shows, your station. Set it up once and it’s just on, like live TV. A free Windows app.": "התוכניות שלכם, התחנה שלכם. מגדירים פעם אחת, ומאז זה פשוט משדר, כמו טלוויזיה חיה. אפליקציה חינמית ל-Windows.",
+    "For my computer": "למחשב שלי",
+    "For my phone": "לטלפון שלי",
+    "For my friends": "לחברים שלי",
+    "Try them too!": "מוזמנים לנסות!",
+    "UNTZ: hold to play": "UNTZ: לחצו והחזיקו לנגינה",
     "Rōnin · things I make for fun": "Rōnin · דברים שעשיתי בשביל הכיף",
     "Projects": "פרויקטים",
     "Let’s get to work": "בואו נתחיל לעבוד",
@@ -10,7 +17,7 @@ window.I18N = {
     "For my computer, my phone and my friends. Try them too!": "למחשב שלי, לטלפון שלי ולחברים שלי. מוזמנים לנסות!",
     "Rōnin smiling at the camera, with a steel stick through a hair bun, sunglasses pushed up and an UNTZ Crew T-shirt. A hand-drawn logo of the same face is traced on top": "Rōnin עם חיוך למצלמה, מקל מתכת תקוע בפקעת השיער, משקפי שמש מורמים וחולצת UNTZ Crew. מעל התמונה לוגו של אותן פנים, מצויר ביד",
     "Swipe across me to paint.": "החליקו עליי כדי לצבוע.",
-    "Scroll down to DUSK": "לגלול למטה אל DUSK",
+    "Scroll down to UNTZ": "לגלול למטה אל UNTZ",
     "SCROLL ✦ THERE’S MORE ✦": "לגלול למטה ✦ יש עוד ✦",
     "SCROLL ✦ SCROLL ✦ SCROLL ✦ SCROLL ✦ SCROLL ✦ SCROLL ✦ SCROLL ✦ SCROLL ✦": "לגלול\u00a0\u00a0✦\u00a0\u00a0לגלול\u00a0\u00a0✦\u00a0\u00a0לגלול\u00a0\u00a0✦\u00a0\u00a0לגלול\u00a0\u00a0✦\u00a0\u00a0לגלול\u00a0\u00a0✦\u00a0\u00a0לגלול\u00a0\u00a0✦\u00a0\u00a0לגלול\u00a0\u00a0✦\u00a0\u00a0לגלול\u00a0\u00a0✦",
     "Things I’ve made": "דברים שיצרתי",
@@ -115,6 +122,13 @@ window.I18N = {
     "Welcome back, boss. Go make something.": "כיף שחזרת, בוס. זמן ליצור משהו."
   },
   ru: {
+    "Make your own TV.": "Сделайте своё телевидение.",
+    "Your shows, your station. Set it up once and it’s just on, like live TV. A free Windows app.": "Ваши передачи, ваш канал. Настройте один раз, и он просто идёт, как обычный эфир. Бесплатное приложение для Windows.",
+    "For my computer": "Для компьютера",
+    "For my phone": "Для телефона",
+    "For my friends": "Для друзей",
+    "Try them too!": "Попробуйте и вы!",
+    "UNTZ: hold to play": "UNTZ: зажмите, чтобы играть",
     "Rōnin · things I make for fun": "Rōnin · штуки для души",
     "Projects": "Проекты",
     "Let’s get to work": "За работу",
@@ -124,7 +138,7 @@ window.I18N = {
     "For my computer, my phone and my friends. Try them too!": "Для моего компьютера, телефона и друзей. Попробуйте и вы!",
     "Rōnin smiling at the camera, with a steel stick through a hair bun, sunglasses pushed up and an UNTZ Crew T-shirt. A hand-drawn logo of the same face is traced on top": "Rōnin улыбается в камеру: стальная палочка в пучке волос, тёмные очки подняты на лоб, футболка UNTZ Crew. Поверх фото нарисован от руки логотип того же лица",
     "Swipe across me to paint.": "Рисуйте по мне.",
-    "Scroll down to DUSK": "Вниз, к DUSK",
+    "Scroll down to UNTZ": "Вниз, к UNTZ",
     "SCROLL ✦ THERE’S MORE ✦": "ЛИСТАЙТЕ ✦ ЕСТЬ ЕЩЁ ✦",
     "SCROLL ✦ SCROLL ✦ SCROLL ✦ SCROLL ✦ SCROLL ✦ SCROLL ✦ SCROLL ✦ SCROLL ✦": "ВНИЗ\u00a0\u00a0✦\u00a0\u00a0ВНИЗ\u00a0\u00a0✦\u00a0\u00a0ВНИЗ\u00a0\u00a0✦\u00a0\u00a0ВНИЗ\u00a0\u00a0✦\u00a0\u00a0ВНИЗ\u00a0\u00a0✦\u00a0\u00a0ВНИЗ\u00a0\u00a0✦\u00a0\u00a0ВНИЗ\u00a0\u00a0✦\u00a0\u00a0ВНИЗ\u00a0\u00a0✦",
     "Things I’ve made": "Мои проекты",

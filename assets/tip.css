@@ -9,3 +9,8 @@
 .kofi-alt { margin: 14px 0 0; text-align: center; font-size: 15px; }
 .kofi-alt a { color: inherit; }
 .kofi.dark .kofi-crop:not(.full) { height: 418px; } /* without the hairline under the Tip button, which shows on dark */
+/* phones */
+.kofi .kofi-crop.lite, .kofi-crop.lite { height: auto !important; overflow: visible; background: none; box-shadow: none; text-align: center; }
+.kofi-go { display: inline-block; padding: 17px 30px 18px; border-radius: 16px; background: #fff; color: #15100E; font: 800 18px/1.2 Madefor, system-ui, sans-serif; text-decoration: none; box-shadow: 0 6px 0 rgba(0, 0, 0, .3); }
+.kofi-go:active { translate: 0 3px; box-shadow: 0 3px 0 rgba(0, 0, 0, .3); }
+.kofi.lite .kofi-alt { display: none; }

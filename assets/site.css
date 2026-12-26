@@ -22,6 +22,7 @@ a { color: inherit; }
 .head em svg { position: absolute; left: -4%; bottom: -.2em; width: 108%; height: .3em; overflow: visible; fill: none; stroke: var(--ink); stroke-width: .055em; stroke-linecap: round; stroke-linejoin: round; }
 .head em path { vector-effect: non-scaling-stroke; stroke-width: clamp(4px, .6vw, 11px); }
 .js .head em path { stroke-dasharray: 1 2; stroke-dashoffset: 1.05; animation: pen .5s var(--ease) 3.9s both; }
+.lead-m { display: none; }
 .lead { margin-top: clamp(14px, 3.2vh, 34px); font-size: clamp(17px, 1.65vw, 30px); line-height: 1.5; font-weight: 600; }
 .name { order: 3; position: relative; width: min(72%, 44vh); width: min(72%, 44svh); margin: clamp(0px, 1vh, 14px) 0 0 16%; }
 .js .name { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -92,34 +93,22 @@ a { color: inherit; }
   .js .coffee, .js .meet, .js .work, .js .rf { position: relative; z-index: 5; }
 }
 
-/* the scroll hint. Computer: a whole sticker that spins, and spins faster as you wheel. Phone: DUSK's planet on the shelf */
-.sticker { display: none; }
 @keyframes pop { from { opacity: 0; transform: scale(.4) rotate(-60deg); } }
 .paint { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
 .face { z-index: 2; }
-.more { position: absolute; z-index: 5; left: 50%; bottom: 0; width: clamp(220px, 18vw, 290px); translate: -50% var(--lift, 0px); transition: opacity .3s; }
-.more .hintworld { display: block; width: 100%; height: auto; overflow: hidden; }
-.js .more .hintworld { animation: rise .9s var(--ease) 1.2s both; }
-.more .ring { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 1.2; }
-.more .globe { filter: drop-shadow(0 -6px 14px rgba(40, 8, 60, .45)); transform-origin: 120px 112px; transform-box: view-box; transition: scale .35s var(--ease); }
-.more:hover .globe, .more:focus-visible .globe { scale: 1.12; }
-.more .chev { fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; animation: dive 1.5s ease-in-out infinite; }
-.more .say-scroll { font: 800 11px Syne, sans-serif; letter-spacing: .2em; fill: #fff; paint-order: stroke; stroke: #140B2E; stroke-width: 4px; stroke-linejoin: round; }
-@keyframes dive { 0%, 100% { translate: 0 -2px; opacity: .65; } 50% { translate: 0 5px; opacity: 1; } }
-@keyframes rise { from { transform: translateY(100%); } }
 .poster.gone .more { opacity: 0; pointer-events: none; }
-@media (min-width: 900px) {
-  .more .hintworld { display: none; }
-  .more { bottom: 22px; width: 132px; height: 132px; translate: -50% 0; }
-  .sticker { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #16121F; color: #fff; box-shadow: 0 14px 34px rgba(50, 5, 0, .35), 0 0 0 6px rgba(255, 255, 255, .16); transition: scale .3s var(--ease), background .3s; }
-  .sticker > svg { grid-area: 1 / 1; overflow: visible; }
-  .sticker .turn { width: 100%; height: 100%; rotate: var(--spin, 0deg); }
-  .sticker .turn text { font: 800 11.5px Syne, sans-serif; letter-spacing: .08em; fill: currentColor; }
-  .sticker .drop-arrow { width: 30px; height: 36px; fill: none; stroke: currentColor; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
-  .more:hover .sticker, .more:focus-visible .sticker { scale: 1.1; background: #5B3BD6; }
-  .more:hover .drop-arrow path, .drop-arrow path { animation: dive 1.3s ease-in-out infinite; }
-  .js .sticker { animation: pop .7s var(--ease) 1.2s both; }
-}
+/* the scroll hint: a sticker that turns as you wheel */
+.more { position: absolute; z-index: 5; left: 50%; bottom: 22px; width: 132px; height: 132px; translate: -50% 0; transition: opacity .3s; }
+@keyframes dive { 0%, 100% { translate: 0 -2px; opacity: .65; } 50% { translate: 0 5px; opacity: 1; } }
+.sticker { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #16121F; color: #fff; box-shadow: 0 14px 34px rgba(50, 5, 0, .35), 0 0 0 6px rgba(255, 255, 255, .16); transition: scale .3s var(--ease), background .3s; }
+.sticker > svg { grid-area: 1 / 1; overflow: visible; }
+.sticker .turn { width: 100%; height: 100%; rotate: var(--spin, 0deg); }
+.sticker .turn text { font: 800 11.5px Syne, sans-serif; letter-spacing: .08em; fill: currentColor; }
+.sticker .drop-arrow { width: 30px; height: 36px; fill: none; stroke: currentColor; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.more:hover .sticker, .more:focus-visible .sticker { scale: 1.1; background: #5B3BD6; }
+.more:hover .drop-arrow path, .drop-arrow path { animation: dive 1.3s ease-in-out infinite; }
+.js .sticker { animation: pop .7s var(--ease) 1.2s both; }
+.js .sticker .turn { animation: cur-turn 28s linear infinite; }
 
 /* back to the top */
 .up { position: fixed; z-index: 31; right: max(14px, env(safe-area-inset-right)); bottom: calc(14px + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1px rgba(255, 255, 255, .28), 0 8px 20px rgba(0, 0, 0, .35); opacity: 0; visibility: hidden; translate: 0 12px; transition: opacity .25s, translate .25s var(--ease), visibility .25s; }
@@ -353,9 +342,8 @@ a { color: inherit; }
   .lead { grid-column: 1 / -1; margin-top: 8px; text-align: center; font-size: clamp(14px, 3.95vw, 22px); }
   .face { position: relative; flex: 1; min-height: 0; width: 100%; height: auto; max-width: none; aspect-ratio: auto; margin-top: 4px; }
   .face-frame { left: 50%; translate: -50% 0; }
-  .more { position: relative; left: auto; bottom: auto; translate: none; width: auto; display: flex; justify-content: center; margin-top: -2px; padding-top: 4px; border-radius: 22px 22px 0 0; background: var(--ink); }
-  .more .hintworld { width: 164px; }
-  .more .say-scroll { font-size: 15px; }
+  .more { position: absolute; left: auto; right: 12px; bottom: calc(112px + env(safe-area-inset-bottom)); translate: none; width: 92px; height: 92px; }
+  .js .sticker .turn { animation: cur-turn 12s linear infinite; }
   .swipe { display: block; position: absolute; right: 12px; top: 44%; max-width: 6.5em; font-size: 13px; line-height: 1.3; font-weight: 700; text-align: right; pointer-events: none; transition: opacity .4s; }
   .poster.used .swipe { opacity: 0; }
   .toys, .toys.loose { position: relative; z-index: 4; left: auto; bottom: auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: -2px; padding: 6px 10px calc(12px + env(safe-area-inset-bottom)); background: var(--ink); border-radius: 24px 24px 0 0; border-radius: 0; margin-top: 0; }
@@ -380,7 +368,7 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .pen path, .js .head em path { animation: none; stroke-dashoffset: 0; } .js .pen .rest { animation: none; opacity: 1; }
-  .more .hintworld, .more .chev, .sticker, .drop-arrow path, .poster.rave, .ring-egg a, .meet.in .tile, .meet.in .bench img { animation: none !important; } .idea.dropping .slip, .idea.dropping .box { animation: none; }
+  .sticker, .sticker .turn, .drop-arrow path, .poster.rave, .ring-egg a, .meet.in .tile, .meet.in .bench img { animation: none !important; } .idea.dropping .slip, .idea.dropping .box { animation: none; }
   .b, .desk.open .b, .rail, .up, .btn, .knob, .snap span { transition-duration: .01s; }
 }
 
@@ -394,11 +382,33 @@ html.lang-ru .meet h2, html.lang-ru .work h2, html.lang-ru .work h3, html.lang-r
 html.lang-he .head, html.lang-he .big, html.lang-he .coffee h2,
 html.lang-ru .head, html.lang-ru .big, html.lang-ru .coffee h2 { letter-spacing: 0; }
 /* Segoe UI's heaviest weight has no Hebrew (it would fall to Times), so stop at bold */
-html.lang-he .head, html.lang-he .coffee h2, html.lang-he .work h2, html.lang-he .more .say-scroll, html.lang-he .sticker .turn text { font-weight: 700; }
+html.lang-he .head, html.lang-he .coffee h2, html.lang-he .work h2,  html.lang-he .sticker .turn text { font-weight: 700; }
 /* phones: the headline sits top right, so start below the language switch */
-@media (max-width: 899px) { html.lang-he .poster-say, html.lang-ru .poster-say { padding-top: 54px; } }
+@media (max-width: 899px) { html.lang-he .poster-say, html.lang-ru .poster-say { padding-top: 34px; } }
 /* the easter egg line is longer in these languages: let it wrap on a phone */
 html.lang-he .boss, html.lang-ru .boss { white-space: normal; width: max-content; max-width: calc(100vw - 24px); text-align: center; }
 /* what gets typed keeps its own direction, Hebrew or English */
 html.lang-he .slip textarea { unicode-bidi: plaintext; text-align: start; }
-@media (max-width: 899px) { .poster-say { padding-top: 54px; } }
+@media (max-width: 899px) { .poster-say { padding-top: 34px; } }
+
+@keyframes cur-turn { to { transform: rotate(360deg); } }
+
+/* phones: the subtitle as three stickers and a hand-drawn "try them too" */
+@media (max-width: 899px) {
+  .lead { display: none; }
+  .lead-m { display: grid; grid-column: 1 / -1; justify-items: center; gap: 8px; margin-top: 12px; }
+  .lead-m ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 6px; }
+  .lead-m li { display: flex; align-items: center; gap: 6px; padding: 7px 10px 8px; border-radius: 11px; background: #FFF3E8; color: var(--ink); font-size: clamp(12px, 3.2vw, 16px); line-height: 1; font-weight: 800; box-shadow: 0 5px 0 rgba(60, 8, 0, .35); rotate: -3deg; }
+  .lead-m li:nth-child(2) { rotate: 2.5deg; translate: 0 3px; background: var(--ink); color: #FFF3E8; }
+  .lead-m li:nth-child(3) { rotate: -1.5deg; background: #FFC59A; }
+  .js .lead-m li { animation: stick .5s var(--ease) 1s both; } .js .lead-m li:nth-child(2) { animation-delay: 1.15s; } .js .lead-m li:nth-child(3) { animation-delay: 1.3s; }
+  .lead-m i { width: 16px; height: 16px; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+  .lead-m .m-pc { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='12' rx='2'/%3E%3Cpath d='M8 21h8M12 16v5'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='12' rx='2'/%3E%3Cpath d='M8 21h8M12 16v5'/%3E%3C/svg%3E"); }
+  .lead-m .m-ph { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Crect x='6' y='2.5' width='12' height='19' rx='3'/%3E%3Cpath d='M11 18h2'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Crect x='6' y='2.5' width='12' height='19' rx='3'/%3E%3Cpath d='M11 18h2'/%3E%3C/svg%3E"); }
+  .lead-m .m-fr { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5S3 15 3 8.8C3 6 5.1 4 7.6 4c1.9 0 3.6 1 4.4 2.700C12.800 5 14.500 4 16.400 4 18.9 4 21 6 21 8.8c0 6.200-9 11.700-9 11.700z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5S3 15 3 8.8C3 6 5.1 4 7.6 4c1.9 0 3.6 1 4.4 2.700C12.800 5 14.500 4 16.400 4 18.9 4 21 6 21 8.8c0 6.200-9 11.700-9 11.700z'/%3E%3C/svg%3E"); }
+  .lead-m p { display: flex; align-items: flex-start; gap: 4px; font: italic 800 clamp(16px, 4.4vw, 22px)/1.2 Madefor, system-ui, sans-serif; rotate: -3deg; }
+  .lead-m p svg { width: 34px; height: 26px; margin-top: 8px; fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  html.lang-he .lead-m { direction: rtl; }
+}
+@keyframes stick { from { opacity: 0; scale: 1.6; } }
+@media (prefers-reduced-motion: reduce) { .lead-m li, .js .sticker .turn { animation: none !important; } }

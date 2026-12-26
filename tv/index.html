@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Homemade TV: your own TV station, run from your computer</title>
-<meta name="description" content="Homemade TV turns a Windows computer into a round-the-clock TV station for the TVs at home. Add the shows you like and it makes the channels, the schedule and the TV guide.">
+<title>Homemade TV: make your own TV from your own shows</title>
+<meta name="description" content="Pick your shows and name your station. Homemade TV plays it around the clock on your TV, like live TV, only yours. A free app for Windows.">
 <link rel="canonical" href="https://roninkray.github.io/tv/">
 <meta name="theme-color" content="#0b0d12">
 <link rel="icon" href="../assets/icon-tv.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/touch-tv.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rōnin">
-<meta property="og:title" content="Homemade TV: your own TV station, run from your computer">
-<meta property="og:description" content="Add the shows you like. It makes the channels, the schedule and the TV guide, and it's on whether you're watching or not.">
+<meta property="og:title" content="Homemade TV: make your own TV from your own shows">
+<meta property="og:description" content="You choose the shows once. Then it's just on, like live TV, only yours.">
 <meta property="og:url" content="https://roninkray.github.io/tv/">
 <meta property="og:image" content="https://roninkray.github.io/tv/social-tv.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -20,9 +20,9 @@
 <meta property="og:image:alt" content="An orange television on a shelf in a dark room, showing a cartoon">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/madefor-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/tip.css?v=5">
-<link rel="stylesheet" href="tv.css?v=3">
-<link rel="stylesheet" href="../assets/foot.css?v=13">
+<link rel="stylesheet" href="../assets/tip.css?v=14">
+<link rel="stylesheet" href="tv.css?v=9">
+<link rel="stylesheet" href="../assets/foot.css?v=14">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -96,42 +96,28 @@
 </div>
 <p class="sr" id="live" aria-live="polite"></p>
 
-<section class="sec hero" id="top" data-mode="tv">
+<section class="sec hero" id="top" data-mode="mine">
   <div class="copy">
-    <h1>A TV station that lives in your computer</h1>
+    <ul class="between">
+      <li><b>Streaming</b><span>You pick every time</span></li>
+      <li class="us"><b>Homemade TV</b><span>You pick once</span></li>
+      <li><b>Live TV</b><span>Someone else picked</span></li>
+    </ul>
+    <h1>Make your own TV</h1>
+    <p class="lede">Your shows, your station. Set it up once and it's just on, like live TV.</p>
+    <div class="make js-only" id="make">
+      <label class="mk-name"><canvas id="mk-logo" width="128" height="128" aria-hidden="true"></canvas><span><span class="mk-k">Name your TV</span><input id="brand" maxlength="40" placeholder="e.g. Grandma's TV" autocomplete="off" spellcheck="false" value="Homemade TV"></span></label>
+      <p class="mk-k" id="picks-k">Your shows</p>
+      <div class="picks" role="group" aria-labelledby="picks-k"><button type="button" data-pick="olga" aria-pressed="false"></button><button type="button" data-pick="moon" aria-pressed="false"></button><button type="button" data-pick="bus" aria-pressed="false"></button><button type="button" data-pick="snail" aria-pressed="false"></button><button type="button" data-pick="mop" aria-pressed="false"></button><button type="button" data-pick="crumb" aria-pressed="false"></button></div>
+      <p class="mk-k">Your TV guide</p>
+      <ol class="mk-guide" id="mk-guide"></ol>
+    </div>
     <div class="get" data-get>
       <div class="get-before">
-        <p class="lede">Homemade TV turns a Windows computer into a round-the-clock station for the TVs at home. You add the shows. It makes the channels, the schedule and the guide.</p>
         <p class="act for-pc"><a class="btn" data-dl href="https://github.com/roninkray/homemade-tv/releases/latest/download/HomemadeTV-Windows.zip">Download for Windows</a></p>
         <p class="act for-phone"><button class="btn" data-send type="button">Send the link to my computer</button></p>
         <p class="fine" data-i18n>Free, <span data-size>192 MB</span>. Nothing else to install on the computer.<span class="for-phone-in"> It runs on Windows, so grab it there.</span></p>
-        <p class="fine app-lang">App language: English (dashboard, setup and the menu by the clock). The “Start here” page in the download is also in Hebrew.</p>
       </div>
-    </div>
-    <p class="try js-only" id="try-hero">Go on, turn the big knob.</p>
-  </div>
-  <div class="spot"></div>
-</section>
-
-<section class="sec live" id="live-tv" data-mode="tv">
-  <div class="copy">
-    <h2>It's on, even when nobody's watching</h2>
-    <p>Every channel runs by the clock, the way TV used to. You switch on halfway through something, you miss a bit, and there's always something next.</p>
-    <div class="air js-only" id="air"></div>
-    <p class="try js-only" id="try-live">Switch channel, wait a moment, then go back. You'll have missed some.</p>
-  </div>
-  <div class="spot"></div>
-</section>
-
-<section class="sec guide" id="guide" data-mode="guide">
-  <div class="copy">
-    <h2>The next two days are already planned</h2>
-    <p>Homemade TV fills every channel 48 hours ahead and writes the TV guide to match. It shows up in your TV app like any other guide.</p>
-    <div class="js-only">
-      <label class="ahead" for="ahead"><span>Look ahead</span><output id="ahead-out" for="ahead">Now</output></label>
-      <input class="range" type="range" id="ahead" min="0" max="2880" step="5" value="0">
-      <div class="pickd" id="picked"></div>
-      <p class="try">Drag the picture sideways. The channel knob moves up and down.</p>
     </div>
   </div>
   <div class="spot"></div>
@@ -153,10 +139,9 @@
 
 <section class="sec build" id="channel" data-mode="mine">
   <div class="copy">
-    <h2>Mix your own channel</h2>
+    <h2>Mix your own channels</h2>
     <p class="narrow">You start with one channel that plays everything you add. Make more, and say how often each show comes round, from rarely to lots. The schedule is rebuilt on the spot. What's on now gets to finish first.</p>
     <div class="js-only">
-      <p class="try" id="try-build">Drag another show onto the TV, or press it. Then change how often it airs.</p>
       <div class="cards" id="cards"></div>
       <div class="strip-h"><label>Channel 5 <input id="ch-name" maxlength="22" value="My channel" aria-label="Name of channel 5" autocomplete="off" spellcheck="false"></label><span id="strip-say"></span></div>
       <div class="strip"><canvas id="strip" width="1600" height="224" role="img" aria-label="Channel 5 for the next 48 hours"></canvas><div class="strip-hours" aria-hidden="true" id="strip-hours"></div></div>
@@ -167,12 +152,35 @@
 
 <section class="sec name flip" id="name" data-mode="ident">
   <div class="copy">
-    <h2>Give your TV a name</h2>
-    <p>It's the first thing Homemade TV asks. It goes on every channel's logo, and it's the name you'll see in your TV app.</p>
+    <h2>Set it up the way a TV should be</h2>
+    <dl class="menu">
+      <div><dt>Channels</dt><dd>Their names, numbers and order</dd></div>
+      <div><dt>Play order</dt><dd>Show by show, or every episode shuffled</dd></div>
+      <div><dt>Logos</dt><dd>Made from your TV's name, or your own picture</dd></div>
+      <div><dt>On air</dt><dd>Skip an episode, reshuffle, or hide a show</dd></div>
+    </dl>
+    <div class="tiles js-only"><canvas data-logo="1" width="384" height="384" role="img" aria-label="Logo of channel 1, Saturday Morning"></canvas><canvas data-logo="2" width="384" height="384" role="img" aria-label="Logo of channel 2, Wind and Water"></canvas><canvas data-logo="4" width="384" height="384" role="img" aria-label="Logo of channel 4, Nothing Much"></canvas></div>
+  </div>
+  <div class="spot"></div>
+</section>
+
+<section class="sec live" id="live-tv" data-mode="tv">
+  <div class="copy">
+    <h2>It's on, even when nobody's watching</h2>
+    <p>Every channel runs by the clock, the way TV used to. You switch on halfway through something, you miss a bit, and there's always something next.</p>
+    <div class="air js-only" id="air"></div>
+  </div>
+  <div class="spot"></div>
+</section>
+
+<section class="sec guide" id="guide" data-mode="guide">
+  <div class="copy">
+    <h2>The next two days are already planned</h2>
+    <p>Homemade TV fills every channel 48 hours ahead and writes the TV guide to match. It shows up in your TV app like any other guide.</p>
     <div class="js-only">
-      <input class="brand-in" id="brand" maxlength="40" placeholder="e.g. Grandma's TV" aria-label="Name your TV" autocomplete="off" spellcheck="false" value="Homemade TV">
-      <div class="tiles"><canvas data-logo="1" width="512" height="512" role="img" aria-label="Logo of channel 1, Saturday Morning"></canvas><canvas data-logo="2" width="512" height="512" role="img" aria-label="Logo of channel 2, Wind and Water"></canvas><canvas data-logo="4" width="512" height="512" role="img" aria-label="Logo of channel 4, Nothing Much"></canvas></div>
-      <p class="try">Type your own. The set gets a new name plate too.</p>
+      <label class="ahead" for="ahead"><span>Look ahead</span><output id="ahead-out" for="ahead">Now</output></label>
+      <input class="range" type="range" id="ahead" min="0" max="2880" step="5" value="0">
+      <div class="pickd" id="picked"></div>
     </div>
   </div>
   <div class="spot"></div>
@@ -204,7 +212,6 @@
         <p class="fine small" data-i18n>Includes FFmpeg (GPLv3), source: <a href="https://ffmpeg.org">ffmpeg.org</a> and <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a>. Show details from <a href="https://www.tvmaze.com">TVmaze</a> (CC BY-SA).</p>
       </div>
     </div>
-    <p class="try js-only" id="try-sleep">Getting late? The TV on this page has a sleep timer. It's the key with the moon.</p>
     <h3>Good to know</h3>
     <dl class="know">
       <dt>The computer has to stay on</dt>
@@ -259,9 +266,9 @@
 <footer class="rf">
   <a class="rf-me" href="../"><span class="rf-mark" aria-hidden="true"></span><span>Made by Rōnin</span></a>
   <ul class="rf-links">
-    <li><a href="../dusk/">DUSK</a></li>
-    <li><a href="../pairo/">Pairo</a></li>
     <li><a href="https://untz.co.il/">UNTZ</a></li>
+    <li><a href="../pairo/">Pairo</a></li>
+    <li><a href="../dusk/">DUSK</a></li>
     <li><a href="../wisp/">WISP</a></li>
     <li><a href="../tv/" aria-current="page">Homemade TV</a></li>
   </ul>
@@ -272,10 +279,10 @@
     <li><a href="mailto:RoninKray@Gmail.com" aria-label="Email" title="Email"><span class="rf-ico rf-email" aria-hidden="true"></span></a></li>
   </ul>
 </footer>
-<script src="words.js?v=1" defer></script>
-<script src="../assets/lang.js?v=1" defer></script>
-<script src="shows.js?v=2" defer></script>
-<script src="tv.js?v=3" defer></script>
-<script src="../assets/tip.js?v=5" defer></script>
+<script src="words.js?v=9" defer></script>
+<script src="../assets/lang.js?v=2" defer></script>
+<script src="shows.js?v=9" defer></script>
+<script src="tv.js?v=9" defer></script>
+<script src="../assets/tip.js?v=14" defer></script>
 </body>
 </html>
