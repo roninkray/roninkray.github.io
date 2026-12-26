@@ -51,7 +51,6 @@
   if (!calm) (function () {
     var poster = $('.poster'), back = fit($('.paint'), 1.5), wipe = $('.face-wipe'), top = fit(wipe, 1.5), face = $('.face'), pts = [], dirty = false;
     poster.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'touch') return;   // computers have the new cursor instead
       var r = poster.getBoundingClientRect(), p = { x: e.clientX - r.left, y: e.clientY - r.top }, l = pts[pts.length - 1];
       if (l && !l.gap) { var d = Math.hypot(p.x - l.x, p.y - l.y); if (d < 5) return; if (d > 220) l.gap = true; }
       p.t = performance.now(); p.v = l && !l.gap ? Math.hypot(p.x - l.x, p.y - l.y) / Math.max(8, p.t - l.t) : 0; pts.push(p); if (pts.length > 140) pts.shift();

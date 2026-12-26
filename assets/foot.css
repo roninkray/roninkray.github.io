@@ -16,7 +16,6 @@
 @media (prefers-reduced-motion: reduce) { .rf-mark { transition: none; } }
 .rf-social { display: flex; gap: 2px; margin: -4px 0; padding: 0; list-style: none; }
 .rf-social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; transition: background-color .2s, box-shadow .2s; }
-.rf-social a:hover, .rf-social a:focus-visible { background: rgba(128, 128, 128, .22); background: color-mix(in srgb, currentColor 16%, transparent); box-shadow: inset 0 0 0 1.5px currentColor; }
 .rf .rf-social a:focus-visible { outline-offset: 1px; border-radius: 50%; }
 .rf-ico { width: 21px; height: 21px; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; transition: transform .2s; }
 .rf-social a:hover .rf-ico { transform: scale(1.14); }
