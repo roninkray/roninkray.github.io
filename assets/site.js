@@ -90,39 +90,48 @@
     });
   })();
 
-  /* ---------- the logos in the poster: loose things that fall, roll and can be thrown ---------- */
+  /* ---------- the logos in the poster: loose things that fall, roll and get pushed around by the mouse ---------- */
   (function () {
     var box = $('.toys'), poster = $('.poster'); if (!box) return;
     var shelf = matchMedia('(max-width: 899px)').matches;
-    var items = $$('li', box), B = [], W, BW, H, R, floorPad, phone;
+    var items = $$('li', box), B = [], W, N, H, R, TOP, floorPad, phone, hint, last;
     if (calm || shelf) return;
     function measure() {
       phone = innerWidth < 900; if (phone) return; box.classList.add('loose');
       var r = box.getBoundingClientRect(), f = $('.face').getBoundingClientRect(), m = $('.more').getBoundingClientRect(), p = poster.getBoundingClientRect();
-      BW = r.width; W = rtl ? p.right - Math.max(f.right, m.right + 8) : Math.min(f.left, m.left - 8) - p.left; H = r.height; floorPad = phone ? 12 : 52;
-      R = clamp((phone ? W * .17 : Math.min(W * .15, H * .155)), 54, 128) / 2; box.style.setProperty('--toy', R * 2 + 'px');
+      W = r.width; H = r.height; floorPad = 52;
+      // their size still comes from the room beside the photo, so they don't grow now that they have the whole header
+      N = rtl ? p.right - Math.max(f.right, m.right + 8) : Math.min(f.left, m.left - 8) - p.left;
+      R = clamp(Math.min(N * .15, H * .155), 54, 128) / 2; box.style.setProperty('--toy', R * 2 + 'px');
+      TOP = R * 1.4;   // a turning square reaches further than its half
+      hint = { x: rtl ? r.right - (m.left + m.width / 2) : m.left + m.width / 2 - r.left, y: m.top + m.height / 2 - r.top, r: m.width / 2 };
     }
     function side(x) { var r = box.getBoundingClientRect(); return rtl ? r.right - x : x - r.left; }
-    function put(b) { b.el.style.transform = 'translate(' + ((rtl ? BW - b.x : b.x) - R).toFixed(1) + 'px,' + (b.y - R).toFixed(1) + 'px) rotate(' + (rtl ? -b.a : b.a).toFixed(3) + 'rad)'; }
+    function put(b) { b.el.style.transform = 'translate(' + ((rtl ? W - b.x : b.x) - R).toFixed(1) + 'px,' + (b.y - R).toFixed(1) + 'px) rotate(' + (rtl ? -b.a : b.a).toFixed(3) + 'rad)'; }
     measure();
     items.forEach(function (li, i) {
-      var b = { el: li, x: W * (.16 + i * .165), y: -R * 2 - i * 46 - 60, vx: (i % 2 ? 40 : -30), vy: 0, a: (i * 37 % 50 - 25) / 57, w: 0, hold: null }; B.push(b);
-      var link = $('a', li), moved = 0, last;
-      link.addEventListener('dragstart', function (e) { e.preventDefault(); });
-      link.addEventListener('pointerdown', function (e) { if (e.button) return; link.setPointerCapture(e.pointerId); var r = box.getBoundingClientRect(); moved = 0; last = { x: e.clientX, y: e.clientY, t: e.timeStamp }; b.hold = { dx: b.x - side(e.clientX), dy: b.y - (e.clientY - r.top) }; b.vx = b.vy = 0; });
-      link.addEventListener('pointermove', function (e) {
-        if (!b.hold) return; var r = box.getBoundingClientRect(), dt = Math.max(8, e.timeStamp - last.t) / 1000;
-        moved += Math.abs(e.clientX - last.x) + Math.abs(e.clientY - last.y);
-        b.vx = b.vx * .5 + (rtl ? last.x - e.clientX : e.clientX - last.x) / dt * .5; b.vy = b.vy * .5 + (e.clientY - last.y) / dt * .5;
-        b.x = clamp(side(e.clientX) + b.hold.dx, R, W - R); b.y = Math.min(e.clientY - r.top + b.hold.dy, H - R - floorPad); last = { x: e.clientX, y: e.clientY, t: e.timeStamp };
-      });
-      var drop = function () { if (!b.hold) return; b.hold = null; b.vx = clamp(b.vx, -2200, 2200); b.vy = clamp(b.vy, -1300, 1600); };
-      link.addEventListener('pointerup', drop); link.addEventListener('pointercancel', drop);
-      link.addEventListener('click', function (e) { if (moved > 8) e.preventDefault(); });
+      var b = { el: li, x: N * (.16 + i * .165), y: -R * 2 - i * 46 - 60, vx: (i % 2 ? 40 : -30), vy: 0, a: (i * 37 % 50 - 25) / 57, w: 0, inside: false }; B.push(b);
+      $('a', li).addEventListener('dragstart', function (e) { e.preventDefault(); });
     });
+    // no button needed: a moving mouse sweeps them along. A slow one leaves them be, so they can still be clicked
+    poster.addEventListener('pointermove', function (e) {
+      if (phone) return;
+      var r = box.getBoundingClientRect(), p = { x: side(e.clientX), y: e.clientY - r.top, t: e.timeStamp }, o = last; last = p;
+      if (!o || p.t - o.t > 120) return;
+      var dt = Math.max(8, p.t - o.t) / 1000, sx = p.x - o.x, sy = p.y - o.y, len = Math.hypot(sx, sy), speed = len / dt; if (speed < 220) return;
+      var k = Math.min(1, 1600 / speed) * clamp((speed - 220) / 400, .25, 1);
+      B.forEach(function (b) {
+        // nearest point of the path just travelled, so a fast mouse doesn't jump over one
+        var u = clamp(((b.x - o.x) * sx + (b.y - o.y) * sy) / (len * len), 0, 1), dx = b.x - o.x - sx * u, dy = b.y - o.y - sy * u, d = Math.hypot(dx, dy) || 1;
+        if (d > R + 6) return;
+        b.vx = sx / dt * k * .8 + dx / d * speed * k * .35; b.vy = sy / dt * k * .8 + dy / d * speed * k * .35 - speed * k * .3;
+        b.vy = Math.max(b.vy, -Math.sqrt(4600 * Math.max(0, b.y - TOP))); b.w = b.vx / R * .5;
+      });
+    });
+    poster.addEventListener('pointerleave', function () { last = null; });
     new ResizeObserver(measure).observe(poster);
     // already fallen: where they were, or in a row on the floor
-    if (swapped) B.forEach(function (b, i) { var k = (kept.toys || [])[i] || [.16 + i * .165, 0]; b.x = clamp(k[0] * W, R + 14, W - R - 14); b.y = H - R - floorPad; b.vx = 0; b.a = k[1]; put(b); });
+    if (swapped) B.forEach(function (b, i) { var k = (kept.toys || [])[i] || [.16 + i * .165, 0]; b.x = clamp(k[0] * W, R + 14, W - R - 14); b.y = H - R - floorPad; b.vx = 0; b.a = k[1]; b.inside = true; put(b); });
     keep(function (s) { if (!phone) s.toys = B.map(function (b) { return [b.x / W, b.a]; }); });
     var started = swapped; if (!started) setTimeout(function () { started = true; }, phone ? 300 : 3900);
     loop(poster, function (t, dt) {
@@ -130,16 +139,22 @@
       var n = 3, h = dt / n;
       for (var s = 0; s < n; s++) {
         B.forEach(function (b) {
-          if (b.hold) return; b.vy += 2300 * h; b.x += b.vx * h; b.y += b.vy * h; b.a += b.w * h;
+          b.vy += 2300 * h; b.x += b.vx * h; b.y += b.vy * h; b.a += b.w * h;
           var g = H - R - floorPad;
           if (b.y > g) { b.y = g; b.vy = b.vy > 90 ? -b.vy * .36 : 0; b.vx *= 1 - 2.2 * h; b.w += (b.vx / R - b.w) * .2; var rest = Math.round(b.a / TAU) * TAU; if (Math.abs(b.vx) < 60) { b.a += (rest - b.a) * 6 * h; b.w *= 1 - 8 * h; b.vx *= 1 - 6 * h; } }
+          // the header's top is a ceiling (they start above it, so only once they're in)
+          if (b.y >= TOP) b.inside = true; else if (b.inside) { b.y = TOP; b.vy = Math.abs(b.vy) * .4; }
+          // and the scroll hint is solid, so none hides behind it
+          var hx = b.x - hint.x, hy = b.y - hint.y, hd = Math.hypot(hx, hy) || 1, over = hint.r + R - hd;
+          if (over > 0) { hx /= hd; hy /= hd; b.x += hx * over; b.y += hy * over; var into = b.vx * hx + b.vy * hy; if (into < 0) { b.vx -= hx * into * 1.4; b.vy -= hy * into * 1.4; } }
           if (b.x < R + 14) { b.x = R + 14; b.vx = Math.abs(b.vx) * .5; } if (b.x > W - R - 14) { b.x = W - R - 14; b.vx = -Math.abs(b.vx) * .5; }
         });
         for (var i = 0; i < B.length; i++) for (var j = i + 1; j < B.length; j++) {
           var p = B[i], q = B[j], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1, m = R * 2.1 - d; if (m <= 0) continue;
-          dx /= d; dy /= d; var pm = p.hold ? 0 : q.hold ? 1 : .5; p.x -= dx * m * pm; p.y -= dy * m * pm; q.x += dx * m * (1 - pm); q.y += dy * m * (1 - pm);
-          var v = (q.vx - p.vx) * dx + (q.vy - p.vy) * dy; if (v < 0) { v *= .72; if (!p.hold) { p.vx += dx * v; p.vy += dy * v; } if (!q.hold) { q.vx -= dx * v; q.vy -= dy * v; } }
+          dx /= d; dy /= d; p.x -= dx * m * .5; p.y -= dy * m * .5; q.x += dx * m * .5; q.y += dy * m * .5;
+          var v = (q.vx - p.vx) * dx + (q.vy - p.vy) * dy; if (v < 0) { v *= .72; p.vx += dx * v; p.vy += dy * v; q.vx -= dx * v; q.vy -= dy * v; }
         }
+        B.forEach(function (b) { b.x = clamp(b.x, R, W - R); if (b.inside && b.y < TOP) b.y = TOP; });
       }
       B.forEach(put);
     });
@@ -177,11 +192,11 @@
 
   /* ---------- the rail: every part of the page ---------- */
   (function () {
-    var rail = $('.rail'), links = $$('.rail a:not(.rail-me)'), marks = $$('.at, #coffee, #meet, #work'), tick = 0;
+    var rail = $('.rail'), links = $$('.rail a:not(.rail-me)'), marks = $$('.at, #coffee, #meet, #work'), tick = 0, small = matchMedia('(max-width: 899px)');
     function see() {
       tick = 0; var mid = innerHeight * .5, now = null;
       marks.forEach(function (m) { if (m.getBoundingClientRect().top < mid) now = m.id; });
-      rail.classList.toggle('on', !!now); rail.inert = !now;
+      var on = !!now || small.matches; rail.classList.toggle('on', on); rail.inert = !on;
       links.forEach(function (a) { var h = a.hash === '#' + now; a.classList.toggle('here', h); if (h) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     }
     addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(see); }, { passive: true }); addEventListener('resize', see); see();

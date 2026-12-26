@@ -32,7 +32,7 @@
     for (var i = 0; i < PART.length; i++) if (el.closest(PART[i][0])) { k = PART[i][1]; c = PART[i][2]; break; }
     tint = c;
     if (k !== kind) { kind = k; art.innerHTML = svg(SHAPE[k]); head.dataset.kind = k; art.animate([{ transform: 'scale(.2) rotate(-90deg)' }, { transform: 'scale(1) rotate(0)' }], { duration: 320, easing: 'cubic-bezier(.2,.9,.2,1.4)' }); }
-    var grab = el.closest('.toys.loose a, .snap, .kick'), link = el.closest('a, button, label, [role=button], .name');
+    var grab = el.closest('.snap, .kick'), link = el.closest('a, button, label, [role=button], .name');
     var text = grab ? (grab.classList.contains('kick') ? 'hold' : 'grab me') : el.closest('.glows a') ? 'open' : el.closest('.neon') ? 'lights' : el.closest('.tile, .bench a') ? 'see it' : '';
     head.classList.toggle('big', !!(grab || link)); head.classList.toggle('say', !!text); say.textContent = text;
   }
