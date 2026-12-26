@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(d){var q=new URLSearchParams(location.search).get('lang'),l=q,w;try{if(!/^(en|he|ru)$/.test(q))l=localStorage.getItem('lang');w=sessionStorage.getItem('swap')}catch(e){}if(l==='he'||l==='ru'){d.lang=l;d.classList.add('lang-'+l);if(l==='he')d.dir='rtl'}if(w){d.classList.add('swapped');if(!('onpagereveal' in window))d.classList.add('no-vt')}addEventListener('pagereveal',function(e){if(e.viewTransition&&!w)e.viewTransition.skipTransition()})})(document.documentElement)</script>
+<link rel="expect" href="#lang-ready" blocking="render">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WISP: the hookah companion for home, lounges and shops</title>
 <meta name="description" content="WISP is a hookah's companion: your tins at home, the floor of a lounge, and a preview for shops. Try the demo. For adults only.">
@@ -22,9 +24,9 @@
 <meta property="og:image:alt" content="WISP's bowl with a thin twist of lilac smoke, next to the words Know your shelf. Run your lounge.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="onest-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/foot.css?v=14">
-<link rel="stylesheet" href="../assets/tip.css?v=14">
-<link rel="stylesheet" href="wisp.css?v=9">
+<link rel="stylesheet" href="../assets/foot.css?v=15">
+<link rel="stylesheet" href="../assets/tip.css?v=15">
+<link rel="stylesheet" href="wisp.css?v=10">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -133,9 +135,10 @@
     <li><a href="mailto:RoninKray@Gmail.com" aria-label="Email" title="Email"><span class="rf-ico rf-email" aria-hidden="true"></span></a></li>
   </ul>
 </footer>
-<script src="words.js?v=9" defer></script>
-<script src="../assets/lang.js?v=2" defer></script>
+<script src="words.js?v=10"></script>
+<script src="../assets/lang.js?v=4"></script>
+<i id="lang-ready" hidden></i>
 <script src="../assets/tip.js?v=14" defer></script>
-<script src="wisp.js?v=9" defer></script>
+<script src="wisp.js?v=10" defer></script>
 </body>
 </html>

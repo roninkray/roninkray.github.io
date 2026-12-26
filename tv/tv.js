@@ -8,6 +8,10 @@ const HEAVY = lang === "he" ? "700" : "800";   // heavier Hebrew falls back to a
 const byId = Object.fromEntries(SHOWS.map(s => [s.id, s]));
 const calm = matchMedia("(prefers-reduced-motion: reduce)"), wide = matchMedia("(min-width: 1000px)");
 const now = () => Date.now() / 1000;
+const rtl = document.documentElement.dir === "rtl";
+/* a change of language loads the page again: S is what the visitor had done, settling holds until the place is found again */
+const swapped = document.documentElement.classList.contains("swapped"), S = window.LangSwap && window.LangSwap.tv;
+let settling = swapped; if (swapped) addEventListener("load", () => setTimeout(() => { settling = false; }, 250));
 const hm = ts => new Date(ts * 1000).toTimeString().slice(0, 5);
 const mmss = s => { s = Math.max(0, floor(s)); return floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 const day = ts => { const a = new Date(), b = new Date(ts * 1000), d = Math.round((new Date(b.getFullYear(), b.getMonth(), b.getDate()) - new Date(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5); return d === 0 ? tr("Today") : d === 1 ? tr("Tomorrow") : b.toLocaleDateString({ he: "he-IL", ru: "ru-RU" }[lang] || "en-GB", { weekday: "long" }); };
@@ -246,7 +250,7 @@ function step(d) {
 }
 function volume(v) { if (tv.asleep) power(true, true); v = clamp(Math.round(v), 0, 10); if (v !== tv.vol) { tv.vol = v; turnKnobs(); } tv.volAt = osd(); sound.volume(); }
 function power(on, silent) {
-  if (tv.on === on) return; tv.on = on; tv.asleep = false; setSleep(0); tv.sleepAt = -9; set.classList.remove("slept"); set.classList.toggle("off", !on); set.classList.toggle("on", on); kp.setAttribute("aria-pressed", on); sound.click(); sound.volume();
+  if (tv.on === on) return; tv.on = on; tvc.style.animation = tvc.style.opacity = ""; tv.asleep = false; setSleep(0); tv.sleepAt = -9; set.classList.remove("slept"); set.classList.toggle("off", !on); set.classList.toggle("on", on); kp.setAttribute("aria-pressed", on); sound.click(); sound.volume();
   if (!on) tv.offAt = now(); else if (!silent) { const s = Math.round(now() - tv.offAt); tv.osd = osd() + 4; if (s > 1 && airing(chan(tv.ch), now())) { tv.note = s < 100 ? tr(s === 1 ? "Off for {0} second. It carried on" : "Off for {0} seconds. It carried on", s) : tr("Off for {0} minutes. It carried on", Math.round(s / 60)); tv.noteAt = osd() + .3; } }
   say(tr(on ? "Television on." : "Television off. The channels carry on."));
 }
@@ -320,7 +324,7 @@ function place() {
   copies.forEach(c => { const r = c.getBoundingClientRect(), over = Math.min(r.right, x + w * .985) - Math.max(r.left, x + w * .015); c.style.opacity = c.contains(document.activeElement) ? "" : 1 - clamp((over - 12) / 70, 0, 1); });   // words step aside while the set walks past
 }
 function enter(sec) {
-  const first = !here; here = sec.id; tv.mode = sec.dataset.mode; tv.free = false; stage.dataset.m = tv.mode; identAt = osd(); tv.noteAt = -9;
+  const first = !here || settling; here = sec.id; tv.mode = sec.dataset.mode; tv.free = settling && !!(S && S.free); stage.dataset.m = tv.mode; identAt = osd() - (settling ? 1.7 : 0); tv.noteAt = -9;
   if (first) return; tv.switched = osd();
   if (tv.mode === "mine" && tv.ch !== 5) { tune(5, 1, true); } else if (here === "live-tv" && tv.ch === 5) tune(1, 1, true);
   if (tv.mode === "guide") { guide.row = tv.ch; picked(); }
@@ -388,15 +392,19 @@ function strip(hi) {
   const count = {}; five.plan.forEach(a => { if (a.end < t || a.start > t + 48 * HOUR) return; count[a.show] = (count[a.show] || 0) + 1; for (let r = 0; r < rows; r++) { const l = (a.start - t - r * per) / per * W, e = (a.end - t - r * per) / per * W; if (e < 0 || l > W) continue; sx.save(); sx.beginPath(); sx.roundRect(0, r * rh + 5, W, rh - 10, 14); sx.clip(); sx.fillStyle = byId[a.show].col; sx.globalAlpha = hi && hi !== a.show ? .25 : 1; sx.fillRect(Math.max(0, l) + 1, r * rh + 5, e - Math.max(0, l) - 2, rh - 10); sx.restore(); } });
   const top = Object.entries(count).sort((a, b) => b[1] - a[1]), say = $("#strip-say"); if (!top.length) say.textContent = tr("Nothing scheduled yet"); else { const n = top.reduce((s, x) => s + x[1], 0), id = hi && count[hi] ? hi : top[0][0]; say.textContent = five.shows.length < 3 && five.shows.some(s => station.level[s] !== 2) ? tr(five.shows.length === 2 ? "Two shows just take turns. Add a third" : "One show has it all to itself") : tr("{0} programmes in 48 hours, {1} of them {2}", n, count[id], byId[id].name); }
 }
-sc.addEventListener("pointermove", e => { const r = sc.getBoundingClientRect(), row = e.clientY > r.top + r.height / 2 ? 1 : 0, a = airing(five, now() + ((e.clientX - r.left) / r.width + row) * 24 * HOUR); if (!a) return; strip(a.show); $("#strip-say").textContent = tr("{0} {1}, {2}", day(a.start), hm(a.start), byId[a.show].name); }); sc.addEventListener("pointerleave", () => strip());
+sc.addEventListener("pointermove", e => { const r = sc.getBoundingClientRect(), row = e.clientY > r.top + r.height / 2 ? 1 : 0, a = airing(five, now() + ((rtl ? r.right - e.clientX : e.clientX - r.left) / r.width + row) * 24 * HOUR); if (!a) return; strip(a.show); $("#strip-say").textContent = tr("{0} {1}, {2}", day(a.start), hm(a.start), byId[a.show].name); }); sc.addEventListener("pointerleave", () => strip());
 $("#strip-hours").innerHTML = "<span>" + tr("From now") + "</span><span>" + tr("The day after") + "</span>";
 $("#ch-name").value = five.name;
 $("#ch-name").addEventListener("input", e => { five.name = e.target.value.trim() || tr("Channel 5"); rename(); tv.osd = osd() + 4; });
 
-/* ── the name ── */
-const brand = $("#brand");
-function rename() { station.brand = brand.value.trim() || tr("My TV"); station.channels.forEach((c, i) => drawLogo(tiles[i].getContext("2d"), 128, c.no, station.brand, c.name)); $$("[data-logo]").forEach(el => drawLogo(el.getContext("2d"), el.width, +el.dataset.logo, station.brand, chan(+el.dataset.logo).name)); const w = wordmark(station.brand), pl = $("#plate"); pl.textContent = w; pl.setAttribute("font-size", Math.min(23, 250 / w.length)); drawLogo($("#mk-logo").getContext("2d"), 128, 1, station.brand, five.name); }
-brand.addEventListener("input", () => { rename(); upNext(); });
+/* ── the name: the field on the first screen and the big one further down are the same ── */
+const brands = [$("#brand"), $("#brand-big")];
+function topName(name) { const old = $(".top-name span"); if (old.textContent === name) return; const el = old.cloneNode(); el.textContent = name; old.replaceWith(el); }   // a fresh element, so a typed name is never translated
+function rename() { const typed = brands[0].value.trim(); station.brand = typed || tr("My TV"); topName(typed || "Homemade TV"); station.channels.forEach((c, i) => drawLogo(tiles[i].getContext("2d"), 128, c.no, station.brand, c.name)); $$("[data-logo]").forEach(el => drawLogo(el.getContext("2d"), el.width, +el.dataset.logo, station.brand, chan(+el.dataset.logo).name)); const w = wordmark(station.brand), pl = $("#plate"); pl.textContent = w; const he = HEBREW.test(w); pl.setAttribute("direction", he ? "rtl" : "ltr"); pl.style.cssText = he ? "font-family:Arial,sans-serif;font-weight:700;letter-spacing:1px" : ""; pl.setAttribute("font-size", Math.min(23, 250 / w.length)); drawLogo($("#mk-logo").getContext("2d"), 128, 1, station.brand, five.name); }
+brands.forEach(el => el.addEventListener("input", () => {
+  brands.forEach(o => { if (o !== el) o.value = el.value; }); rename(); upNext();
+  identAt = Math.max(identAt, osd() - 1.7); if (tv.mode === "ident") tv.free = false;   // the logo on the screen is already the new one
+}));
 
 /* ── the first screen: your shows, your name, and the guide filling up ── */
 const picks = $$("[data-pick]"), mkGuide = $("#mk-guide"); let nextKey = "", demo = [];
@@ -410,7 +418,8 @@ function upNext() {
 // once, on arrival: three shows go on one by one, so the idea reads without a click
 const stopDemo = () => { demo.forEach(clearTimeout); demo = []; };
 ["#set", "#make", "#shows", "#channel"].forEach(s => ["pointerdown", "keydown"].forEach(t => $(s).addEventListener(t, stopDemo, true)));
-function startDemo() { ["olga", "moon", "bus"].forEach((id, i) => { if (calm.matches) add(id); else demo.push(setTimeout(() => add(id), 1300 + i * 950)); }); }
+const DEMO = ["olga", "moon", "bus"];
+function startDemo() { DEMO.forEach((id, i) => { if (calm.matches) add(id); else demo.push(setTimeout(() => add(id), 1300 + i * 950)); }); }
 
 /* ── connecting the TV ── */
 const addr = $("#addr"); let typing;
@@ -424,6 +433,20 @@ $("#addr-go").onclick = () => { clearInterval(typing); let i = 0; addr.value = "
 $$("[data-dl]").forEach(a => a.addEventListener("click", () => { const g = a.closest("[data-get]"); setTimeout(() => { $(".get-before", g).hidden = true; if (!$(".after", g)) { g.append($("#t-after").content.cloneNode(true)); $("[data-more]", g).onclick = e => { e.target.hidden = true; const r = $("[data-run]", g); r.hidden = false; r.focus(); }; $("[data-run]", g).onclick = e => { e.target.hidden = true; $(".smart-ok", g).hidden = false; $(".after", g).focus({ preventScroll: true }); }; } const w = $(".after", g); w.focus({ preventScroll: true }); if (wide.matches) w.scrollIntoView({ block: "nearest" }); }, 60); }));
 $$("[data-send]").forEach(b => b.addEventListener("click", async () => { const url = "https://roninkray.github.io/tv/", old = tr("Send the link to my computer"); if (navigator.share) { try { await navigator.share({ title: "Homemade TV", text: tr("A TV station for my computer"), url }); } catch (e) {} return; } try { await navigator.clipboard.writeText(url); b.textContent = tr("Link copied"); } catch (e) { b.textContent = url.slice(8); } say(tr("Link copied")); setTimeout(() => { b.textContent = old; }, 4000); }));
 
+/* ── keep what the visitor did through a change of language ── */
+addEventListener("langswap", e => {
+  if (demo.length) DEMO.forEach(add); stopDemo();
+  const name = $("#ch-name").value;
+  e.detail.tv = { brand: brands[0].value, name: name === tr("My channel") ? undefined : name, lib, shows: five.shows, plan: five.plan, level: station.level, ch: tv.ch, on: tv.on, free: tv.free, step: link.step, addr: addr.value, off: guide.off, row: guide.row, q: q.value };
+});
+function restore() {
+  if (!S) { if (swapped) { lib.push(...DEMO); five.shows = DEMO.slice(); replan(five); } return; }
+  brands.forEach(b => { b.value = S.brand; });
+  lib.push(...S.lib); five.shows = S.shows; five.plan = S.plan; Object.assign(station.level, S.level);
+  if (S.name !== undefined) { $("#ch-name").value = S.name; five.name = S.name.trim() || tr("Channel 5"); }
+  q.value = S.q; guide.off = ahead.value = S.off; guide.row = S.row;
+}
+
 /* ── go ── */
 let lastPic = 0, lastLight = 0, lastSec = -1e4, lastMini = 0, lastStrip = 0;
 function frame(ms) {
@@ -436,8 +459,13 @@ function frame(ms) {
   if (ms - lastSec > 1000) { lastSec = ms; upNext(); $("#clock").textContent = new Date().toTimeString().slice(0, 5); if (airSeen) airList(); if (tv.mode === "guide") picked(); if (ms - lastStrip > 6e4) { lastStrip = ms; strip(); station.channels.forEach(c => { const e = c.plan[c.plan.length - 1]; if (e && e.end < now() + 48 * HOUR) c.mine ? replan(c) : schedule(c); }); } }
 }
 if (!wide.matches) { tvc.width = 640; tvc.height = 480; }   // lighter on phones
-tv.ch = 5; tv.mode = "mine"; tv.ang = 288;
-rename(); search(); shelf(); paintCards(); strip(); upNext(); goStep(0); measure(); airList(); picked(); turnKnobs(); set.classList.add("on"); startDemo();
+tv.ch = 5; tv.mode = "mine"; restore();
+goStep(S ? S.step : 0); if (S) { tv.ch = S.ch; addr.value = link.text = S.addr; }
+tv.ang = (tv.ch - 1) * 72;
+if (S && !S.on) { tv.on = false; set.classList.add("off"); kp.setAttribute("aria-pressed", false); tvc.style.opacity = 0; } else set.classList.add("on");
+rename(); search(); shelf(); paintCards(); strip(); upNext(); measure(); airList(); picked(); turnKnobs();
+if (swapped) { tvc.style.animation = "none"; $$("canvas", libEl).forEach(c => { c.style.animation = "none"; }); $$("li", mkGuide).forEach(li => li.classList.remove("new")); }   // nothing arrives twice
+else startDemo();
 document.fonts && document.fonts.ready.then(() => { rename(); measure(); });
 requestAnimationFrame(frame);
 window.HomemadeTV = { tv, station, airing, guide, picture, chan };

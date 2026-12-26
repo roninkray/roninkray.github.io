@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(d){var q=new URLSearchParams(location.search).get('lang'),l=q,w;try{if(!/^(en|he|ru)$/.test(q))l=localStorage.getItem('lang');w=sessionStorage.getItem('swap')}catch(e){}if(l==='he'||l==='ru'){d.lang=l;d.classList.add('lang-'+l);if(l==='he')d.dir='rtl'}if(w){d.classList.add('swapped');if(!('onpagereveal' in window))d.classList.add('no-vt')}addEventListener('pagereveal',function(e){if(e.viewTransition&&!w)e.viewTransition.skipTransition()})})(document.documentElement)</script>
+<link rel="expect" href="#lang-ready" blocking="render">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rōnin · things I make for fun</title>
 <meta name="description" content="Things I make for fun: DUSK, everything handy at your cursor on Windows 11. Pairo, phone to PC sharing. UNTZ, Israel’s underground rave scene. WISP, a hookah companion. Homemade TV, your own TV station.">
@@ -20,9 +22,9 @@
 <meta property="og:image:alt" content="Rōnin smiling, with a hand-drawn logo of the same face traced on top, next to the signature">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/madefor-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/foot.css?v=14">
-<link rel="stylesheet" href="assets/tip.css?v=14">
-<link rel="stylesheet" href="assets/site.css?v=14">
+<link rel="stylesheet" href="assets/foot.css?v=15">
+<link rel="stylesheet" href="assets/tip.css?v=15">
+<link rel="stylesheet" href="assets/site.css?v=15">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="assets/cursor.css?v=13">
 </head>
@@ -524,10 +526,12 @@
 
 <a class="up" href="#top" aria-label="Back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg></a>
 
-<script src="assets/words.js?v=3" defer></script>
-<script src="assets/lang.js?v=2" defer></script>
+<script src="assets/words.js?v=5"></script>
+<script src="assets/lang.js?v=4"></script>
+<!-- not deferred: after a language switch the page is first shown with everything already in its place -->
+<script src="assets/site.js?v=15"></script>
+<i id="lang-ready" hidden></i>
 <script src="assets/tip.js?v=14" defer></script>
 <script src="assets/cursor.js?v=13" defer></script>
-<script src="assets/site.js?v=14" defer></script>
 </body>
 </html>

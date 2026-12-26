@@ -14,3 +14,4 @@
 .kofi-go { display: inline-block; padding: 17px 30px 18px; border-radius: 16px; background: #fff; color: #15100E; font: 800 18px/1.2 Madefor, system-ui, sans-serif; text-decoration: none; box-shadow: 0 6px 0 rgba(0, 0, 0, .3); }
 .kofi-go:active { translate: 0 3px; box-shadow: 0 3px 0 rgba(0, 0, 0, .3); }
 .kofi.lite .kofi-alt { display: none; }
+html.lang-he .kofi-go { font-weight: 700; } /* Segoe UI's 800 has no Hebrew */

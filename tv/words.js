@@ -54,6 +54,8 @@
   add('Channel 5', 'ערוץ 5', 'Канал 5');
   add('Name of channel 5', 'השם של ערוץ 5', 'Название канала 5');
   add('Channel 5 for the next 48 hours', 'ערוץ 5 ב-48 השעות הקרובות', 'Канал 5 на ближайшие 48 часов');
+  add('Give your TV a name', 'תנו שם לטלוויזיה', 'Дайте телевидению имя');
+  add('Type your own. The set gets a new name plate too.', 'כתבו שם משלכם. גם הטלוויזיה תקבל שלט חדש.', 'Впишите своё. На телевизоре тоже появится новая табличка.');
   add("It's the first thing Homemade TV asks. It goes on every channel's logo, and it's the name you'll see in your TV app.",
     'זה הדבר הראשון ש-Homemade TV שואלת. השם מופיע על הלוגו של כל ערוץ, וזה השם שתראו באפליקציית הטלוויזיה.',
     'Это первое, о чём спросит Homemade TV. Имя попадает на логотип каждого канала, и его же вы увидите в приложении на телевизоре.');

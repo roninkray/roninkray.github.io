@@ -4,6 +4,8 @@
   if (!bar || !('IntersectionObserver' in window)) return;
   var links = [].slice.call(bar.querySelectorAll('a'));
   var on = {};
+  // after a change of language the bar is simply there, it doesn't slide up again
+  if (document.documentElement.classList.contains('swapped')) { bar.style.transition = 'none'; setTimeout(function () { bar.style.transition = ''; }, 500); }
   var io = new IntersectionObserver(function (all) {
     all.forEach(function (e) { on[e.target.id] = e.isIntersecting; });
     var now = null;

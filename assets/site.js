@@ -5,6 +5,10 @@
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = Math.PI * 2;
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var red = '#D3351A';
+  // Hebrew mirrors the page; after a language switch nothing replays and what you did is still there
+  var doc = document.documentElement, rtl = doc.dir === 'rtl', swapped = doc.classList.contains('swapped'), kept = (window.LangSwap && window.LangSwap.main) || {};
+  function keep(fn) { addEventListener('langswap', function (e) { fn(e.detail.main || (e.detail.main = {})); }); }
+  if (swapped) { doc.classList.add('still'); setTimeout(function () { doc.classList.remove('still'); }, 400); }
 
   // runs fn(time, dt) every frame while el is on screen
   function loop(el, fn) {
@@ -26,15 +30,18 @@
     // a mask with hundreds of animated lines is heavy, so it comes off once the drawing is done
     var masked = $$('[mask]', poster).map(function (el) { return [el, el.getAttribute('mask')]; }), off;
     function rest(ms) { clearTimeout(off); off = setTimeout(function () { masked.forEach(function (m) { m[0].removeAttribute('mask'); }); }, ms); }
-    function sign() { masked.forEach(function (m) { m[0].setAttribute('mask', m[1]); }); rest(6000); var p = $$('path, .rest', pen).concat($$('.head em path')); p.forEach(function (x) { x.style.animation = 'none'; }); name.getBoundingClientRect(); p.forEach(function (x) { x.style.animation = ''; }); }
+    function sign() { poster.classList.add('again'); masked.forEach(function (m) { m[0].setAttribute('mask', m[1]); }); rest(6000); var p = $$('path, .rest', pen).concat($$('.head em path')); p.forEach(function (x) { x.style.animation = 'none'; }); name.getBoundingClientRect(); p.forEach(function (x) { x.style.animation = ''; }); }
     name.addEventListener('click', sign);
+    if (swapped) { poster.classList.remove('wait'); rest(0); }
     function ready() { if (document.visibilityState !== 'visible') return; document.removeEventListener('visibilitychange', ready); requestAnimationFrame(function () { poster.classList.remove('wait'); rest(6000); }); }
     function loaded() { document.addEventListener('visibilitychange', ready); ready(); }
-    if (document.readyState === 'complete') loaded(); else addEventListener('load', loaded);
-    var away = false;
-    new IntersectionObserver(function (e) { var r = e[e.length - 1].intersectionRatio; if (r === 0) away = true; else if (away && r > .6) { away = false; sign(); } }, { threshold: [0, .6] }).observe(name);
+    if (!swapped) { if (document.readyState === 'complete') loaded(); else addEventListener('load', loaded); }
+    // (the first report only says where you arrived: after a language switch that can be far down, and nothing should replay)
+    var away = false, first = true;
+    new IntersectionObserver(function (e) { var r = e[e.length - 1].intersectionRatio; if (r === 0) away = true; else if (away && r > .6 && !first) { away = false; sign(); } first = false; }, { threshold: [0, .6] }).observe(name);
     // under the sections that slid over it, the header still counts as "on screen", so also watch how far down you are
     addEventListener('scroll', function () { if (scrollY > innerHeight * 1.2) away = true; else if (away && scrollY < innerHeight * .15) { away = false; sign(); } }, { passive: true });
+    if (swapped) return;
     end.style.visibility = 'hidden';
     var io = new IntersectionObserver(function (e) {
       if (!e[e.length - 1].isIntersecting) return; io.disconnect();
@@ -45,7 +52,7 @@
   /* ---------- the logo on the face leans a little after the mouse (on phones, after the scroll) ---------- */
   if (!calm && !lite) (function () {
     var poster = $('.poster'), mark = $('.face-mark'), tx = 0, ty = 0, x = 0, y = 0;
-    poster.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; var f = $('.face').getBoundingClientRect(), k = f.width * .022; tx = clamp((e.clientX - f.left) / f.width - .5, -1, .5) * k; ty = clamp(e.clientY / innerHeight - .5, -.5, .5) * k; });
+    poster.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; var f = $('.face').getBoundingClientRect(), k = f.width * .022; tx = clamp((e.clientX - f.left) / f.width - .5, rtl ? -.5 : -1, rtl ? 1 : .5) * k; ty = clamp(e.clientY / innerHeight - .5, -.5, .5) * k; });
     poster.addEventListener('pointerleave', function () { tx = ty = 0; });
     loop(poster, function (t, dt) { var k = 1 - Math.exp(-dt * 6); x += (tx - x) * k; y += (ty - y) * k; mark.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px)'; });
   })();
@@ -87,32 +94,37 @@
   (function () {
     var box = $('.toys'), poster = $('.poster'); if (!box) return;
     var shelf = matchMedia('(max-width: 899px)').matches;
-    var items = $$('li', box), B = [], W, H, R, floorPad, phone;
+    var items = $$('li', box), B = [], W, BW, H, R, floorPad, phone;
     if (calm || shelf) return;
     function measure() {
       phone = innerWidth < 900; if (phone) return; box.classList.add('loose');
-      var r = box.getBoundingClientRect(), f = $('.face').getBoundingClientRect();
-      W = phone ? r.width : Math.min(f.left, $('.more').getBoundingClientRect().left - 8) - poster.getBoundingClientRect().left; H = r.height; floorPad = phone ? 12 : 52;
+      var r = box.getBoundingClientRect(), f = $('.face').getBoundingClientRect(), m = $('.more').getBoundingClientRect(), p = poster.getBoundingClientRect();
+      BW = r.width; W = rtl ? p.right - Math.max(f.right, m.right + 8) : Math.min(f.left, m.left - 8) - p.left; H = r.height; floorPad = phone ? 12 : 52;
       R = clamp((phone ? W * .17 : Math.min(W * .15, H * .155)), 54, 128) / 2; box.style.setProperty('--toy', R * 2 + 'px');
     }
+    function side(x) { var r = box.getBoundingClientRect(); return rtl ? r.right - x : x - r.left; }
+    function put(b) { b.el.style.transform = 'translate(' + ((rtl ? BW - b.x : b.x) - R).toFixed(1) + 'px,' + (b.y - R).toFixed(1) + 'px) rotate(' + (rtl ? -b.a : b.a).toFixed(3) + 'rad)'; }
     measure();
     items.forEach(function (li, i) {
       var b = { el: li, x: W * (.16 + i * .165), y: -R * 2 - i * 46 - 60, vx: (i % 2 ? 40 : -30), vy: 0, a: (i * 37 % 50 - 25) / 57, w: 0, hold: null }; B.push(b);
       var link = $('a', li), moved = 0, last;
       link.addEventListener('dragstart', function (e) { e.preventDefault(); });
-      link.addEventListener('pointerdown', function (e) { if (e.button) return; link.setPointerCapture(e.pointerId); var r = box.getBoundingClientRect(); moved = 0; last = { x: e.clientX, y: e.clientY, t: e.timeStamp }; b.hold = { dx: b.x - (e.clientX - r.left), dy: b.y - (e.clientY - r.top) }; b.vx = b.vy = 0; });
+      link.addEventListener('pointerdown', function (e) { if (e.button) return; link.setPointerCapture(e.pointerId); var r = box.getBoundingClientRect(); moved = 0; last = { x: e.clientX, y: e.clientY, t: e.timeStamp }; b.hold = { dx: b.x - side(e.clientX), dy: b.y - (e.clientY - r.top) }; b.vx = b.vy = 0; });
       link.addEventListener('pointermove', function (e) {
         if (!b.hold) return; var r = box.getBoundingClientRect(), dt = Math.max(8, e.timeStamp - last.t) / 1000;
         moved += Math.abs(e.clientX - last.x) + Math.abs(e.clientY - last.y);
-        b.vx = b.vx * .5 + (e.clientX - last.x) / dt * .5; b.vy = b.vy * .5 + (e.clientY - last.y) / dt * .5;
-        b.x = clamp(e.clientX - r.left + b.hold.dx, R, W - R); b.y = Math.min(e.clientY - r.top + b.hold.dy, H - R - floorPad); last = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+        b.vx = b.vx * .5 + (rtl ? last.x - e.clientX : e.clientX - last.x) / dt * .5; b.vy = b.vy * .5 + (e.clientY - last.y) / dt * .5;
+        b.x = clamp(side(e.clientX) + b.hold.dx, R, W - R); b.y = Math.min(e.clientY - r.top + b.hold.dy, H - R - floorPad); last = { x: e.clientX, y: e.clientY, t: e.timeStamp };
       });
       var drop = function () { if (!b.hold) return; b.hold = null; b.vx = clamp(b.vx, -2200, 2200); b.vy = clamp(b.vy, -1300, 1600); };
       link.addEventListener('pointerup', drop); link.addEventListener('pointercancel', drop);
       link.addEventListener('click', function (e) { if (moved > 8) e.preventDefault(); });
     });
     new ResizeObserver(measure).observe(poster);
-    var started = false; setTimeout(function () { started = true; }, phone ? 300 : 3900);
+    // already fallen: where they were, or in a row on the floor
+    if (swapped) B.forEach(function (b, i) { var k = (kept.toys || [])[i] || [.16 + i * .165, 0]; b.x = clamp(k[0] * W, R + 14, W - R - 14); b.y = H - R - floorPad; b.vx = 0; b.a = k[1]; put(b); });
+    keep(function (s) { if (!phone) s.toys = B.map(function (b) { return [b.x / W, b.a]; }); });
+    var started = swapped; if (!started) setTimeout(function () { started = true; }, phone ? 300 : 3900);
     loop(poster, function (t, dt) {
       if (!started) { B.forEach(function (b) { b.el.style.transform = 'translate(-500px,-500px)'; }); return; }
       var n = 3, h = dt / n;
@@ -129,7 +141,7 @@
           var v = (q.vx - p.vx) * dx + (q.vy - p.vy) * dy; if (v < 0) { v *= .72; if (!p.hold) { p.vx += dx * v; p.vy += dy * v; } if (!q.hold) { q.vx -= dx * v; q.vy -= dy * v; } }
         }
       }
-      B.forEach(function (b) { b.el.style.transform = 'translate(' + (b.x - R).toFixed(1) + 'px,' + (b.y - R).toFixed(1) + 'px) rotate(' + b.a.toFixed(3) + 'rad)'; });
+      B.forEach(put);
     });
   })();
 
@@ -180,7 +192,7 @@
     var s = $('.s-dusk'), desk = $('.desk'), open = false, dir = 0, turns = [], lx = 0, off;
     function show(x, y) {
       var r = desk.getBoundingClientRect(), w = $('.pop').offsetWidth / 2;
-      if (x != null) { desk.style.setProperty('--x', clamp(x - r.left, w + 16, r.width - w - (innerWidth < 900 ? 16 : 80)) + 'px'); desk.style.setProperty('--y', clamp(y - r.top, 206, r.height - 200) + 'px'); }
+      if (x != null) { desk.style.setProperty('--x', clamp(x - r.left, w + (rtl && innerWidth >= 900 ? 80 : 16), r.width - w - (rtl || innerWidth < 900 ? 16 : 80)) + 'px'); desk.style.setProperty('--y', clamp(y - r.top, 206, r.height - 200) + 'px'); }
       desk.classList.add('open'); open = true; clearTimeout(off); off = setTimeout(hide, 6500);
     }
     function hide() { desk.classList.remove('open'); open = false; }
@@ -195,7 +207,9 @@
 
   /* ---------- Pairo: throw the photo across ---------- */
   (function () {
-    var hop = $('.hop'), snap = $('.snap'), path = $('#arcp'), say = $('.hop-say'), len = path.getTotalLength(), side = 0, pos = { x: 0, y: 0 }, drag = null, moved = 0, busy = false;
+    var hop = $('.hop'), snap = $('.snap'), path = $('#arcp'), say = $('.hop-say'), len = path.getTotalLength(), side = kept.photo || 0, flown = 'photo' in kept, pos = { x: 0, y: 0 }, drag = null, moved = 0, busy = false;
+    if (flown) say.textContent = side ? 'On your PC, ready to paste. Now send it back' : 'And back on the phone';
+    keep(function (s) { if (flown) s.photo = side; });
     function home(i) { var h = hop.getBoundingClientRect(), r = $(i ? '.pc .slot' : '.ph .slot').getBoundingClientRect(), s = snap.offsetWidth; return { x: r.left - h.left + r.width / 2 - s / 2, y: r.top - h.top + r.height / 2 - s / 2 }; }
     function put(p, extra) { pos = p; snap.style.transform = 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px)' + (extra || ''); }
     function fly(to) {
@@ -204,7 +218,7 @@
         var u = clamp((now - t0) / T, 0, 1), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2, x = a.x + (b.x - a.x) * e, y = a.y + (b.y - a.y) * e;
         if (cross) { var p = path.getPointAtLength(len * (side ? 1 - e : e)), m = Math.sin(e * Math.PI); x += (p.x * k - half - x) * m; y += (p.y * k - half - y) * m; }
         put({ x: x, y: y }, cross ? ' rotate(' + ((to ? 1 : -1) * Math.sin(e * Math.PI) * 14).toFixed(1) + 'deg)' : '');
-        if (u < 1) requestAnimationFrame(step); else { busy = false; if (cross) { side = to; say.textContent = side ? 'On your PC, ready to paste. Now send it back' : 'And back on the phone'; } }
+        if (u < 1) requestAnimationFrame(step); else { busy = false; if (cross) { side = to; flown = true; say.textContent = side ? 'On your PC, ready to paste. Now send it back' : 'And back on the phone'; } }
       })(t0);
     }
     snap.addEventListener('pointerdown', function (e) { if (busy || e.button) return; snap.setPointerCapture(e.pointerId); drag = { x: e.clientX - pos.x, y: e.clientY - pos.y, sx: e.clientX, vx: 0, lx: e.clientX, t: e.timeStamp }; moved = 0; });
@@ -302,6 +316,8 @@
         g.fillStyle = '#fff'; g.save(); g.translate(240, 184); g.scale(1 + Math.sin(t * 3) * .05, 1 + Math.sin(t * 3) * .05); g.beginPath(); for (i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 24 : 55; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.fill(); g.restore();
       }
     };
+    if (kept.tv) { ch = kept.tv[0]; turn = kept.tv[1]; label.textContent = ch; knob.style.setProperty('--r', turn + 'deg'); }
+    keep(function (s) { s.tv = [ch, turn]; });
     function go(d) { ch = (ch - 1 + d + 4) % 4 + 1; turn += d * 40; snow = calm ? 0 : .34; label.textContent = ch; knob.style.setProperty('--r', turn + 'deg'); if (calm) draw(20); }
     function draw(t) {
       if (snow > 0) { for (var i = 0; i < id.data.length; i += 4) { var v = Math.random() * 235; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } ng.putImageData(id, 0, 0); g.imageSmoothingEnabled = false; g.drawImage(noise, 0, 0, W, H); return; }
@@ -316,7 +332,10 @@
     if (calm) draw(20); else loop(s, function (t, dt) { snow -= dt; draw(Date.now() / 1000 % 36000); });
   })();
 
-  var meet = $('.meet'); if (!calm) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { meet.classList.add('in'); o.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' }).observe(meet);
+  var meet = $('.meet');
+  if (kept.lit) meet.classList.add('seen', 'in');
+  keep(function (s) { s.lit = meet.classList.contains('in'); });
+  if (!calm) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { meet.classList.add('in'); o.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' }).observe(meet);
 
   /* ---------- back to the top, and the scroll hint ---------- */
   (function () {
@@ -366,12 +385,17 @@
       if (!ways.hidden) links();
     });
     area.addEventListener('input', function () { if (!ways.hidden) links(); });
+    keep(function (s) { s.idea = [kind(), area.value, mail.value]; });
+    if (kept.idea) { $$('input[name=kind]', form).forEach(function (i) { i.checked = i.value === kept.idea[0]; }); area.value = kept.idea[1]; mail.value = kept.idea[2]; form.dispatchEvent(new Event('change')); }
   })();
 
   /* ---------- the desk and the easter eggs ---------- */
   (function () {
     var meet = $('.meet'), poster = $('.poster'), bench = $('.bench'), neon = $('.neon');
-    function centre() { bench.scrollLeft = (bench.scrollWidth - bench.clientWidth) * .46; }
+    var at = kept.bench == null ? .46 : kept.bench;
+    function centre() { bench.scrollLeft = (bench.scrollWidth - bench.clientWidth) * at; }
+    keep(function (s) { var w = bench.scrollWidth - bench.clientWidth; if (w > 0) s.bench = bench.scrollLeft / w; s.night = meet.classList.contains('night'); });
+    if (kept.night) { meet.classList.add('night'); neon.setAttribute('aria-pressed', true); }
     centre(); addEventListener('load', centre);
     var tag = $('.tag'), top = $('.bench-top');
     $$('.glows a').forEach(function (a) {

@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(d){var q=new URLSearchParams(location.search).get('lang'),l=q,w;try{if(!/^(en|he|ru)$/.test(q))l=localStorage.getItem('lang');w=sessionStorage.getItem('swap')}catch(e){}if(l==='he'||l==='ru'){d.lang=l;d.classList.add('lang-'+l);if(l==='he')d.dir='rtl'}if(w){d.classList.add('swapped');if(!('onpagereveal' in window))d.classList.add('no-vt')}addEventListener('pagereveal',function(e){if(e.viewTransition&&!w)e.viewTransition.skipTransition()})})(document.documentElement)</script>
+<link rel="expect" href="#lang-ready" blocking="render">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Homemade TV: make your own TV from your own shows</title>
 <meta name="description" content="Pick your shows and name your station. Homemade TV plays it around the clock on your TV, like live TV, only yours. A free app for Windows.">
@@ -20,16 +22,16 @@
 <meta property="og:image:alt" content="An orange television on a shelf in a dark room, showing a cartoon">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/madefor-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/tip.css?v=14">
-<link rel="stylesheet" href="tv.css?v=9">
-<link rel="stylesheet" href="../assets/foot.css?v=14">
+<link rel="stylesheet" href="../assets/tip.css?v=15">
+<link rel="stylesheet" href="tv.css?v=10">
+<link rel="stylesheet" href="../assets/foot.css?v=15">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#get">Skip to the download</a>
 
 <header class="top">
-  <a class="top-name" href="#top"><img src="../assets/icon-tv.png" width="34" height="34" alt="">Homemade TV</a>
+  <a class="top-name" href="#top"><img src="../assets/icon-tv.png" width="34" height="34" alt=""><span data-no-i18n dir="auto">Homemade TV</span></a>
   <a class="top-back" href="../"><span class="mark" aria-hidden="true"></span>More by Rōnin</a>
   <a class="top-get" href="#get">Download</a>
 </header>
@@ -38,7 +40,7 @@
 
 <!-- The television. It stays in the room while the page scrolls. -->
 <div class="hall">
-<div class="stage" id="stage">
+<div class="stage" id="stage" dir="ltr">
   <div class="set" id="set">
     <div class="wall" aria-hidden="true"></div>
     <canvas class="glow" id="glow" width="48" height="42" aria-hidden="true"></canvas>
@@ -106,7 +108,7 @@
     <h1>Make your own TV</h1>
     <p class="lede">Your shows, your station. Set it up once and it's just on, like live TV.</p>
     <div class="make js-only" id="make">
-      <label class="mk-name"><canvas id="mk-logo" width="128" height="128" aria-hidden="true"></canvas><span><span class="mk-k">Name your TV</span><input id="brand" maxlength="40" placeholder="e.g. Grandma's TV" autocomplete="off" spellcheck="false" value="Homemade TV"></span></label>
+      <label class="mk-name"><canvas id="mk-logo" width="128" height="128" aria-hidden="true"></canvas><span><span class="mk-k">Name your TV</span><input id="brand" dir="auto" maxlength="40" placeholder="e.g. Grandma's TV" autocomplete="off" spellcheck="false" value="Homemade TV"></span></label>
       <p class="mk-k" id="picks-k">Your shows</p>
       <div class="picks" role="group" aria-labelledby="picks-k"><button type="button" data-pick="olga" aria-pressed="false"></button><button type="button" data-pick="moon" aria-pressed="false"></button><button type="button" data-pick="bus" aria-pressed="false"></button><button type="button" data-pick="snail" aria-pressed="false"></button><button type="button" data-pick="mop" aria-pressed="false"></button><button type="button" data-pick="crumb" aria-pressed="false"></button></div>
       <p class="mk-k">Your TV guide</p>
@@ -143,7 +145,7 @@
     <p class="narrow">You start with one channel that plays everything you add. Make more, and say how often each show comes round, from rarely to lots. The schedule is rebuilt on the spot. What's on now gets to finish first.</p>
     <div class="js-only">
       <div class="cards" id="cards"></div>
-      <div class="strip-h"><label>Channel 5 <input id="ch-name" maxlength="22" value="My channel" aria-label="Name of channel 5" autocomplete="off" spellcheck="false"></label><span id="strip-say"></span></div>
+      <div class="strip-h"><label>Channel 5 <input id="ch-name" maxlength="22" value="My channel" aria-label="Name of channel 5" dir="auto" autocomplete="off" spellcheck="false"></label><span id="strip-say"></span></div>
       <div class="strip"><canvas id="strip" width="1600" height="224" role="img" aria-label="Channel 5 for the next 48 hours"></canvas><div class="strip-hours" aria-hidden="true" id="strip-hours"></div></div>
     </div>
   </div>
@@ -152,6 +154,19 @@
 
 <section class="sec name flip" id="name" data-mode="ident">
   <div class="copy">
+    <h2>Give your TV a name</h2>
+    <p>It's the first thing Homemade TV asks. It goes on every channel's logo, and it's the name you'll see in your TV app.</p>
+    <div class="js-only">
+      <input class="brand-in" id="brand-big" dir="auto" maxlength="40" placeholder="e.g. Grandma's TV" aria-label="Name your TV" autocomplete="off" spellcheck="false" value="Homemade TV">
+      <div class="tiles"><canvas data-logo="1" width="384" height="384" role="img" aria-label="Logo of channel 1, Saturday Morning"></canvas><canvas data-logo="2" width="384" height="384" role="img" aria-label="Logo of channel 2, Wind and Water"></canvas><canvas data-logo="4" width="384" height="384" role="img" aria-label="Logo of channel 4, Nothing Much"></canvas></div>
+      <p class="fine type-own">Type your own. The set gets a new name plate too.</p>
+    </div>
+  </div>
+  <div class="spot"></div>
+</section>
+
+<section class="sec setup" id="setup" data-mode="ident">
+  <div class="copy">
     <h2>Set it up the way a TV should be</h2>
     <dl class="menu">
       <div><dt>Channels</dt><dd>Their names, numbers and order</dd></div>
@@ -159,7 +174,6 @@
       <div><dt>Logos</dt><dd>Made from your TV's name, or your own picture</dd></div>
       <div><dt>On air</dt><dd>Skip an episode, reshuffle, or hide a show</dd></div>
     </dl>
-    <div class="tiles js-only"><canvas data-logo="1" width="384" height="384" role="img" aria-label="Logo of channel 1, Saturday Morning"></canvas><canvas data-logo="2" width="384" height="384" role="img" aria-label="Logo of channel 2, Wind and Water"></canvas><canvas data-logo="4" width="384" height="384" role="img" aria-label="Logo of channel 4, Nothing Much"></canvas></div>
   </div>
   <div class="spot"></div>
 </section>
@@ -193,7 +207,7 @@
       <li class="on"><button type="button" data-step="0">Get a TV app that plays IPTV</button><div class="step-in"><p>On Android TV, install OTT Navigator or TiviMate from the Google Play Store.</p></div></li>
       <li><button type="button" data-step="1">Add a playlist by its address</button><div class="step-in"><p>Choose Add playlist, then Link or URL. Homemade TV shows you the address on your computer. It looks like this one:</p>
         <p class="addr">http://192.168.1.25:8000/tv</p>
-        <div class="type js-only"><input id="addr" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Type the address into the TV" placeholder="Type it here"><button class="btn-2" id="addr-go" type="button">Type it for me</button></div></div></li>
+        <div class="type js-only"><input id="addr" dir="ltr" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Type the address into the TV" placeholder="Type it here"><button class="btn-2" id="addr-go" type="button">Type it for me</button></div></div></li>
       <li><button type="button" data-step="2">Watch</button><div class="step-in"><p>Your channels, their logos and the guide are in the app. The TV and the computer need to be on the same Wi-Fi.</p></div></li>
     </ol>
   </div>
@@ -279,10 +293,11 @@
     <li><a href="mailto:RoninKray@Gmail.com" aria-label="Email" title="Email"><span class="rf-ico rf-email" aria-hidden="true"></span></a></li>
   </ul>
 </footer>
-<script src="words.js?v=9" defer></script>
-<script src="../assets/lang.js?v=2" defer></script>
-<script src="shows.js?v=9" defer></script>
-<script src="tv.js?v=9" defer></script>
+<script src="words.js?v=11"></script>
+<script src="../assets/lang.js?v=4"></script>
+<script src="shows.js?v=9"></script>
+<script src="tv.js?v=10"></script>
+<i id="lang-ready" hidden></i>
 <script src="../assets/tip.js?v=14" defer></script>
 </body>
 </html>

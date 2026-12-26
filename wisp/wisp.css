@@ -124,7 +124,7 @@ html:not(.js) .switch { display: none; }
 .round-on .kofi-alt { color: var(--faint); }
 
 /* ---------- smaller screens ---------- */
-@media (max-height: 700px) and (min-width: 821px) { .top { padding-top: 16px; padding-right: 250px; } .hero-say { padding: 12px 0; } h1 { font-size: clamp(46px, 5vw, 72px); } .lede { margin-top: 12px; } .go { margin-top: 16px; } .go .btn { min-height: 48px; } .applang { margin-top: 10px; } .hero { padding-bottom: 14px; } .adults { margin-top: 6px; } .doors a { padding-top: 8px; } .hero-art .bowl { width: min(100%, 44svh); } }
+@media (max-height: 700px) and (min-width: 821px) { .top { padding-top: 16px; padding-inline-end: 250px; } .hero-say { padding: 12px 0; } h1 { font-size: clamp(46px, 5vw, 72px); } .lede { margin-top: 12px; } .go { margin-top: 16px; } .go .btn { min-height: 48px; } .applang { margin-top: 10px; } .hero { padding-bottom: 14px; } .adults { margin-top: 6px; } .doors a { padding-top: 8px; } .hero-art .bowl { width: min(100%, 44svh); } }
 @media (max-width: 1100px) and (min-width: 821px) { .home, .shop { grid-template-columns: minmax(0, 1fr); } .lounge { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 260px); grid-template-areas: "say say say" "room room guest" "insights insights insights" "tries tries tries"; } .guest { margin-top: 0; } }
 @media (max-width: 820px) {
   .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "top" "art" "say" "doors" "adults"; min-height: 0; padding-bottom: 20px; }
@@ -154,11 +154,10 @@ html:not(.js) .switch { display: none; }
 /* ---------- languages: where the switch sits, and Hebrew text ---------- */
 :root { --lang-top: 24px; --lang-right: var(--gx); }
 @media (max-width: 820px) { :root { --lang-top: 10px; --lang-right: 12px; } }
-.lang-he :is(.hero-say, .adults, .say-col, figcaption, .facts p, .round-on > div:first-child) { direction: rtl; }
 .lang-he :is(.adults b, .facts b) { margin-right: 0; margin-left: 6px; unicode-bidi: isolate; direction: ltr; display: inline-block; }
 .lang-he :is(h1, h2) { letter-spacing: 0; }
-.lang-he :is(.line, .lede) { margin-left: auto; }
-.lang-he .say-col .tries { direction: ltr; justify-content: flex-end; }
+html[dir=rtl] .brand { direction: ltr; margin: 0 0 0 auto; }
+html[dir=rtl] .home { background: radial-gradient(90% 70% at 28% 40%, #3A2350 0%, #1B1230 45%, var(--bg) 100%); }
 .lang-he .shop .soon { transform: rotate(1.5deg); }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }

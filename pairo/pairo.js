@@ -3,15 +3,18 @@
 (() => {
 'use strict';
 // Hebrew and Russian: words.js has the dictionary, ../assets/lang.js translates whole strings by itself.
-// tr() is for what's put together here; in Hebrew, whatever gets Hebrew words reads right to left.
+// tr() is for what's put together here.
 const LANG = document.documentElement.lang, DICT = (window.I18N || {})[LANG] || {};
 const tr = (s, v = {}) => (DICT[s] ?? s).replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m);
-if (LANG === 'he') {
-  const turn = n => { if (n.nodeType === 3) { const p = n.parentElement; if (p && p.dir !== 'rtl' && /[\u0590-\u05FF]/.test(n.nodeValue) && !p.closest('svg, .langs')) p.dir = 'rtl'; } else for (const c of n.childNodes) turn(c); };
-  new MutationObserver(all => all.forEach(m => m.type === 'characterData' ? turn(m.target) : m.addedNodes.forEach(turn))).observe(document.body, { childList: true, subtree: true, characterData: true });
-}
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
+// After a change of language the page is new: what the visitor did comes back, and nothing plays its entrance again
+const swapped = document.documentElement.classList.contains('swapped');
+let still = swapped;
+if (still) document.documentElement.classList.add('still');
+const was = (window.LangSwap && window.LangSwap.pairo) || {}, keeps = {};
+addEventListener('langswap', e => e.detail.pairo = Object.fromEntries(Object.entries(keeps).map(([k, f]) => [k, f()])));
+const rtl = el => getComputedStyle(el).direction === 'rtl';
+const less = matchMedia('(prefers-reduced-motion: reduce)'), calm = { get matches() { return still || less.matches; } };
 const touchy = matchMedia('(hover: none) and (pointer: coarse)');
 const narrow = matchMedia('(max-width: 999px)');
 const mk = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
@@ -29,9 +32,10 @@ const PICS = {
   town: ['IMG_2231.jpg', 3.2e6, 'Coloured houses stacked up a hill'], lake: ['IMG_2240.jpg', 2.4e6, 'A mountain lake at sunset'],
   lemons: ['IMG_2246.jpg', 1.6e6, 'Lemons on a plate'], night: ['IMG_2259.jpg', 2.9e6, 'City lights over the water']
 };
-const photo = key => ({ kind: 'file', media: true, name: PICS[key][0], size: PICS[key][1], pic: () => mk(`<img src="${key}.webp" alt="${tr(PICS[key][2])}" width="800" height="600" draggable="false">`) });
+const photo = key => ({ kind: 'file', media: true, k: key, name: PICS[key][0], size: PICS[key][1], pic: () => mk(`<img src="${key}.webp" alt="${tr(PICS[key][2])}" width="800" height="600" draggable="false">`) });
 const file = (name, bytes) => ({ kind: 'file', name, size: bytes });
 const words = text => ({ kind: 'text', text });
+const PASS = () => mk('<img src="pass.svg" alt="Boarding pass, Lisbon to Copenhagen, gate B14, seat 22A" width="600" height="860" draggable="false">');
 let serial = 0;
 
 // ---------- one end of Pairo ----------
@@ -53,7 +57,7 @@ class View {
         <button type="button" data-tab="files" aria-pressed="false">Files</button><button type="button" data-tab="pinned" aria-pressed="false" class="tp" aria-label="Pinned">${icon('pin')}</button></div>
       <div class="ls"><div class="list"></div><div class="empty" hidden><b></b><p></p></div></div>
       <form class="send"><button class="round plus" type="button" aria-label="Send photos, videos or files">${icon('plus')}</button>
-        <textarea rows="1" placeholder="Paste or type" aria-label="Text to send from the ${pc ? 'PC' : 'phone'}" autocomplete="off" spellcheck="false" maxlength="140"></textarea>
+        <textarea rows="1" dir="auto" placeholder="Paste or type" aria-label="Text to send from the ${pc ? 'PC' : 'phone'}" autocomplete="off" spellcheck="false" maxlength="140"></textarea>
         <button class="round go" aria-label="Send" hidden>${icon('up')}</button></form>
       <div class="bulk" hidden><button type="button" class="bp">Pin</button><button type="button" class="bd">Remove</button></div>
       ${pc ? '<div class="drop" hidden>Drop to send to your phone</div>' : ''}
@@ -105,7 +109,7 @@ class View {
     const meta = `${who} ${when(item.at)}`;
     if (item.kind === 'text') {
       const link = /^(https?:\/\/)?example\.com\S*$/i.test(item.text);
-      body.append(mk(`<div class="main">${esc(item.text)}</div>`), mk(`<div class="meta">${meta}</div>`));
+      body.append(mk(`<div class="main" dir="auto">${esc(item.text)}</div>`), mk(`<div class="meta">${meta}</div>`));
       const copy = () => { this.flash(row, 'Copied'); if (pc) pair.hold([item]); };
       if (link) acts.append(b('open', 'Open link', () => this.flash(row, 'Opens in your browser')));
       acts.append(b('copy', 'Copy', copy), pin, gone); row.append(body, acts); row.onclick = copy;
@@ -186,7 +190,7 @@ class Pair {
   constructor(root, { ends, on = () => {} }) {
     Object.assign(this, { root, ends, on, items: [], views: {}, clip: null, dotAt: null });
     this.svg = mk('<svg class="arc" aria-hidden="true"><path class="track"/><path class="run"/><circle class="dot" r="13"/></svg>');
-    this.air = mk('<div class="air" aria-hidden="true"></div>');
+    this.air = mk('<div class="air" aria-hidden="true" dir="ltr"></div>');
     root.prepend(this.svg); root.append(this.air);
     [this.track, this.run, this.dot] = this.svg.children;
     new ResizeObserver(() => this.draw()).observe(root);
@@ -194,15 +198,27 @@ class Pair {
   }
   view(side, host, opts) { return this.views[side] = new View(this, side, host, opts); }
   tell(what, x) { this.on(what, x); }
-  start(items) { const t = Date.now(); items.forEach((i, n) => this.items.push({ ...i, id: ++serial, at: t - (items.length - n) * 11 * 6e4, on: { pc: true, phone: true } })); this.render(); requestAnimationFrame(() => { for (const v of Object.values(this.views)) v.scroller.scrollTop = 1e5; }); }
+  dump() { const d = this.doc; return { items: this.items, dot: this.dotAt, clip: this.clip, pasted: d?.pasted, ready: d && !d.btn.hidden, views: Object.fromEntries(Object.entries(this.views).map(([s, v]) => [s, { tab: v.tab, draft: v.text.value }])) }; }
+  revive() {
+    const key = this.root.classList[0], s = was.pairs?.[key]; if (!s) return false;
+    delete was.pairs[key];   // once: "Start again" starts clean
+    const back = i => ({ ...i, id: ++serial, on: { pc: true, phone: true }, pic: !i.media ? undefined : i.c ? () => this.crop(...i.c) : i.k === 'pass' ? PASS : photo(i.k).pic });
+    this.items = s.items.map(back); this.dotAt = s.dot; this.render();
+    for (const [side, v] of Object.entries(this.views)) { const o = s.views[side]; if (!o) continue; if (o.tab !== 'all') v.show(o.tab); if (o.draft) { v.text.value = o.draft; v.text.oninput(); } }
+    if (this.doc) { if (s.pasted?.length) this.doc.add(s.pasted.map(back)); if (s.clip) { this.clip = s.clip.map(back); Pair.last = this; this.doc.btn.hidden = !s.ready; } }
+    return true;
+  }
+  start(items) { if (!this.revive()) { const t = Date.now(); items.forEach((i, n) => this.items.push({ ...i, id: ++serial, at: t - (items.length - n) * 11 * 6e4, on: { pc: true, phone: true } })); this.render(); } requestAnimationFrame(() => { for (const v of Object.values(this.views)) v.scroller.scrollTop = 1e5; }); }
   render(side, fresh) { for (const s of side ? [side] : ['pc', 'phone']) this.views[s]?.render(fresh); }
   pin(item, on) { item.pinned = on; this.render(); this.tell(on ? 'pin' : 'unpin', item); }
   remove(list) { this.items = this.items.filter(i => !list.includes(i)); this.render(); }
 
   draw() {
     const r = this.root.getBoundingClientRect(); if (!r.width) return;
-    const at = (el, fx, fy) => { const b = el.getBoundingClientRect(); return [b.left - r.left + b.width * fx, b.top - r.top + b.height * fy]; };
-    this.p = this.ends(at, r); if (!this.p) return;
+    // the arcs are written left to right: in a right-to-left scene they're worked out in a mirror and turned back
+    const flip = rtl(this.root), x = v => flip ? r.width - v : v;
+    const at = (el, fx, fy) => { const b = el.getBoundingClientRect(); return [x(b.left - r.left + b.width * (flip ? 1 - fx : fx)), b.top - r.top + b.height * fy]; };
+    this.p = this.ends(at, r)?.map(([a, b]) => [x(a), b]); if (!this.p) return;
     const d = `M${this.p[0]} C${this.p[1]} ${this.p[2]} ${this.p[3]}`;
     this.track.setAttribute('d', d); this.run.setAttribute('d', d);
     this.len = this.track.getTotalLength(); this.run.style.strokeDasharray = `${this.len} ${this.len}`; this.run.style.strokeDashoffset = this.len;
@@ -215,7 +231,7 @@ class Pair {
     const f = now => { if (this.dotJob !== my) return; const t = clamp((now - t0) / 380, 0, 1), e = 1 - (1 - t) ** 3; this.setDot(from + (to - from) * e); if (t < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
   }
   ghost(item) {
-    const g = mk('<div class="ghost"></div>');
+    const g = mk('<div class="ghost" dir="auto"></div>');
     if (item.media) g.append(item.pic()); else if (item.kind === 'text') { g.classList.add('t'); g.textContent = item.text; } else { g.classList.add('t'); g.innerHTML = `<i>${esc(item.name.split('.').pop().toUpperCase())}</i>${esc(item.name)}`; }
     return g;
   }
@@ -268,7 +284,7 @@ class Pair {
     const line = one.kind === 'text' ? one.text : n > 1 ? '' : one.name;
     if (this.desk) {
       $('.toast', this.desk)?.remove();
-      const t = mk(`<button class="toast" type="button" aria-label="Notification: ${title}. Close it"><span class="ti">${one.media ? '' : '<img src="../assets/icon-pairo.svg" alt="" width="40" height="40">'}</span><span><small>Pairo</small><b>${title}</b>${line ? `<span class="l">${esc(line)}</span>` : ''}<span class="l">${n > 1 ? 'Ctrl+V to paste them all' : 'Ctrl+V to paste'}</span></span></button>`);
+      const t = mk(`<button class="toast" type="button" aria-label="Notification: ${title}. Close it"><span class="ti">${one.media ? '' : '<img src="../assets/icon-pairo.svg" alt="" width="40" height="40">'}</span><span><small>Pairo</small><b>${title}</b>${line ? `<span class="l" dir="auto">${esc(line)}</span>` : ''}<span class="l">${n > 1 ? 'Ctrl+V to paste them all' : 'Ctrl+V to paste'}</span></span></button>`);
       if (one.media) $('.ti', t).append(one.pic());
       const go = () => { if (!t.isConnected) return; calm.matches ? t.remove() : t.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(40%)', opacity: 0 }], { duration: 200, easing: 'ease-in' }).finished.then(() => t.remove()); };
       t.onclick = go; this.hideToast = go; this.desk.append(t); setTimeout(go, narrow.matches ? 5200 : 7000);
@@ -288,7 +304,7 @@ Pair.all = []; Pair.last = null;
 // A document on the PC to paste into. It never reads the visitor's own clipboard.
 class Doc {
   constructor(pair, host, title, lines, cls = '') {
-    this.pair = pair; pair.doc = this;
+    this.pair = pair; pair.doc = this; this.pasted = [];
     this.el = mk(`<div class="win doc ${cls}"><div class="tb"><span>${title}</span>${CHROME}</div><div class="page" tabindex="0" role="group" aria-label="${tr('{title}, a document on the PC', { title })}">${lines}<div class="here"><i class="caret"></i><button class="paste" type="button" hidden>Paste <kbd>Ctrl+V</kbd></button></div></div></div>`);
     host.append(this.el); this.page = $('.page', this.el); this.here = $('.here', this.el); this.btn = $('.paste', this.el);
     this.btn.onclick = () => this.paste();
@@ -296,9 +312,13 @@ class Doc {
   ready() { this.btn.hidden = false; this.page.scrollTop = 1e5; if (!calm.matches) this.btn.animate([{ transform: 'scale(.8)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: SPRING }); }
   paste() {
     const items = this.pair.clip; if (!items) return false;
-    for (const i of items) { const n = i.media ? mk('<figure></figure>') : mk(`<p class="in">${esc(i.text || i.name)}</p>`); if (i.media) n.append(i.pic()); this.here.before(n); if (!calm.matches) n.animate([{ transform: 'scale(.92)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: SPRING }); }
-    const old = $$('figure, p.in', this.page); old.slice(0, -4).forEach(n => n.remove());
+    this.add(items);
     this.btn.hidden = true; this.pair.hideToast?.(); this.page.focus({ preventScroll: true }); this.page.scrollTop = 1e5; say(tr('Pasted')); this.pair.tell('paste', items); return true;
+  }
+  add(items) {
+    this.pasted = [...this.pasted, ...items].slice(-4);
+    for (const i of items) { const n = i.media ? mk('<figure></figure>') : mk(`<p class="in" dir="auto">${esc(i.text || i.name)}</p>`); if (i.media) n.append(i.pic()); this.here.before(n); if (!calm.matches) n.animate([{ transform: 'scale(.92)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: SPRING }); }
+    const old = $$('figure, p.in', this.page); old.slice(0, -4).forEach(n => n.remove());
   }
 }
 const CHROME = '<svg viewBox="0 0 66 12" aria-hidden="true"><path d="M2 6h9M28 2h8v8h-8zM54 2l8 8M62 2l-8 8"/></svg>';
@@ -356,17 +376,21 @@ function tray(pair, host, keys) {
   for (const k of keys) {
     const it = photo(k), b = mk(`<button type="button" class="ph" aria-label="${tr('Send this photo to the PC: {what}', { what: tr(PICS[k][2]) })}"></button>`); b.append(it.pic()); $('.pg', t).append(b);
     grab(b, { pair, item: () => it, send: from => { b.classList.add('sent'); pair.send('phone', [it], { from }); },
-      over: (x, y, last, d) => { const on = inside(pair.desk, x, y, 30); pair.root.classList.toggle('near', on); if (!last) return on; const dx = x - d.x; return on || (narrow.matches ? d.y - y > 70 : dx > 90 || d.v > .7); } });
+      over: (x, y, last, d) => { const on = inside(pair.desk, x, y, 30); pair.root.classList.toggle('near', on); if (!last) return on; const m = rtl(pair.root) ? -1 : 1; return on || (narrow.matches ? d.y - y > 70 : (x - d.x) * m > 90 || d.v * m > .7); } });
   }
   return t;
 }
 // One line that tells you what to try next
+const dones = {};
+keeps.guides = () => Object.fromEntries(Object.entries(dones).map(([k, s]) => [k, [...s]]));
+keeps.pairs = () => Object.fromEntries(Pair.all.map(p => [p.root.classList[0], p.dump()]));
 function guide(el, steps, end) {
-  let n = 0; const done = new Set(), p = mk('<span></span>'); el.append(p);
+  const key = el.closest('section').classList[0], done = dones[key] = new Set(was.guides?.[key]); delete was.guides?.[key];
+  let n = 0; const p = mk('<span></span>'); el.append(p);
   const show = () => { while (n < steps.length && done.has(steps[n][0])) n++; const t = tr(n < steps.length ? steps[n][touchy.matches && steps[n][2] ? 2 : 1] : end); if (p.innerHTML === t) return; p.innerHTML = t; el.classList.toggle('fin', n >= steps.length); if (!calm.matches) p.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: OUT }); };
   show(); return what => { if (!steps.some(s => s[0] === what) || done.has(what)) return; done.add(what); show(); };
 }
-const once = (el, fn, at = .45) => { const o = new IntersectionObserver(x => { if (x.some(e => e.isIntersecting)) { o.disconnect(); fn(); } }, { threshold: at }); o.observe(el); };
+const once = (el, fn, at = .45) => { if (swapped) return fn(); const o = new IntersectionObserver(x => { if (x.some(e => e.isIntersecting)) { o.disconnect(); fn(); } }, { threshold: at }); o.observe(el); };
 // The logo's own curve: straight up from one end, straight down to the other
 const arch = (a, b, lift) => { const top = Math.min(a[1], b[1]) - lift; return [a, [a[0], top], [b[0], top], b]; };
 const fits = []; const fit = (el, fn) => { const f = () => el.style.setProperty('--k', fn(innerWidth, innerHeight, el).toFixed(4)); fits.push(f); f(); };
@@ -428,7 +452,7 @@ const side = (at, a, b, y, lift, gap = 26) => { const A = at(a.el, a.x, y), B = 
   const root = $('.board'), wall = $('.wall', root), NS = 'http://www.w3.org/2000/svg';
   const crop = (x, y, w, h) => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', `${x} ${y} ${w} ${h}`); s.setAttribute('preserveAspectRatio', 'xMidYMid slice'); s.innerHTML = `<rect x="-400" y="-400" width="1600" height="1400" fill="#d3d8db"/><use href="#board-art"/>`; return s; };
   fit(root, (w, h) => w < 1000 ? clamp(w / 390, .92, 1.6) : clamp(Math.min((w - 2 * clamp(w * .045, 40, 120)) / 1290, (h - 60 - $('.copy', root).offsetHeight - 90) / 440), .66, 1.8));
-  const p = pc($('.at-pc', root), 'mid');
+  const p = pc($('.at-pc', root), 'mid'), seen = was.board;
   const cam = camera(wall, () => { const s = crop(0, 0, 720, 430); s.setAttribute('width', 720); s.setAttribute('height', 430); s.style.overflow = 'visible'; return s; }, { x: 520, y: 22 });
   let did = () => {};
   const pair = new Pair(root, { on: w => did(w), ends: (at, r) => {
@@ -436,15 +460,17 @@ const side = (at, a, b, y, lift, gap = 26) => { const A = at(a.el, a.x, y), B = 
     return side(at, { el: wall, x: 1, d: 1 }, { el: p.el, x: 0, d: -1 }, .4, 120); } });
   pair.far = 'pc'; pair.desk = p.desk; new Doc(pair, p.desk, 'Meeting notes', '<h4>Monday catch-up</h4><p>What we agreed, from the whiteboard:</p>', 'solo'); pair.catcher = spot(p.desk);
   cam.moved = how => { pair.draw(); if (how) did('move'); };
-  let n = 2261;
+  pair.crop = crop; pair.revive();
+  let n = seen?.n || 2261;
+  keeps.board = () => ({ n, x: cam.x, y: cam.y });
   const shoot = () => {
     const f = cam.frame(), pic = () => crop(f.x, f.y, f.w, f.h); $('.shutter', cam.el).blur();
     if (!calm.matches) cam.lens.animate([{ opacity: .1 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
-    did('move'); pair.send('phone', [{ kind: 'file', media: true, name: `IMG_${n++}.jpg`, size: 1.9e6, pic }], { from: cam.lens.getBoundingClientRect() });
+    did('move'); pair.send('phone', [{ kind: 'file', media: true, name: `IMG_${n++}.jpg`, size: 1.9e6, c: [f.x, f.y, f.w, f.h], pic }], { from: cam.lens.getBoundingClientRect() });
   };
   $('.shutter', cam.el).onclick = shoot;
   did = guide($('.try', root), [['move', 'Drag the phone over the part you want.'], ['on-pc', 'Press the white button.'], ['paste', 'It’s on the PC’s clipboard. Press <kbd>Ctrl+V</kbd>.', 'It’s on the PC’s clipboard. Press Paste.']], 'Take another if you missed a corner.');
-  once(wall, () => cam.glide(narrow.matches ? 60 : 262, 26));
+  if (seen) cam.to(seen.x, seen.y); else once(wall, () => cam.glide(narrow.matches ? 60 : 262, 26));
 }
 
 // ---------- a handful of photos ----------
@@ -468,6 +494,9 @@ const side = (at, a, b, y, lift, gap = 26) => { const A = at(a.el, a.x, y), B = 
   pair.start([{ ...words('Order the photo book'), from: 'pc' }]);
   did = guide($('.try', root), [['pick', 'Pick three or more on the phone.'], ['on-pc', 'Now press Add.']], 'One notification for the lot, and one row in the list.');
   pair.on = (w, x) => { did(w); if (w === 'landed1') put(x); };
+  pair.items.filter(i => i.media && i.from === 'phone').forEach(put);
+  keys.forEach(k => was.batch?.includes(k) && sel.add(k)); sync();
+  keeps.batch = () => [...sel];
 }
 
 // ---------- from any app ----------
@@ -492,7 +521,8 @@ const side = (at, a, b, y, lift, gap = 26) => { const A = at(a.el, a.x, y), B = 
   const load = k => { now = apps[k]; up(false); slot.innerHTML = now.ui; $$('.picks button', root).forEach(b => b.setAttribute('aria-pressed', b.dataset.app === k)); const i = now.it(); $('.pv', sheet).innerHTML = `<b>${now.name}</b><span>${esc(i.text || i.name)}</span>`; $('.sh', slot).onclick = () => { up(true); did('share'); $('.stp', sheet).focus({ preventScroll: true }); }; if (!calm.matches) slot.animate([{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: OUT }); };
   slot.addEventListener('click', e => { if (sheet.classList.contains('up') && !e.target.closest('.sh')) up(false); });
   $('.stp', sheet).onclick = e => { const from = e.currentTarget.getBoundingClientRect(); up(false); pair.send('phone', [now.it()], { from }); };
-  $$('.picks button', root).forEach(b => b.onclick = () => { load(b.dataset.app); did('app'); }); load('page');
+  $$('.picks button', root).forEach(b => b.onclick = () => { load(b.dataset.app); did('app'); }); load(was.any || 'page');
+  keeps.any = () => $('.picks [aria-pressed=true]', root).dataset.app;
   did = guide($('.try', root), [['share', 'Press the share button on the phone.'], ['on-pc', 'Choose Send To PC.'], ['app', 'Try it from another app.']], 'Same two taps in any app that can share.');
 }
 
@@ -508,7 +538,7 @@ const side = (at, a, b, y, lift, gap = 26) => { const A = at(a.el, a.x, y), B = 
   pair.far = 'phone'; pair.desk = p.desk;
   pair.view('pc', win(p.desk)); pair.view('phone', ph.scr);
   const files = mk('<div class="files col"></div>'); p.desk.append(files);
-  deskFile(pair, files, { kind: 'file', media: true, name: 'Boarding pass.png', size: 164e3, pic: () => mk('<img src="pass.svg" alt="Boarding pass, Lisbon to Copenhagen, gate B14, seat 22A" width="600" height="860" draggable="false">') });
+  deskFile(pair, files, { kind: 'file', media: true, name: 'Boarding pass.png', size: 164e3, k: 'pass', pic: PASS });
   deskFile(pair, files, file('Hotel.pdf', 286e3));
   pair.start([{ ...words('Passport, charger, sunglasses'), from: 'phone' }, { ...words('Taxi at 15:20'), from: 'pc' }]);
   did = guide($('.try', root), [['on-phone', 'Drag the boarding pass onto Pairo.', 'Tap the boarding pass on the PC.'], ['look', 'Open it on the phone.'], ['pin', 'Pin it.'], ['clear', 'Press Clear all, twice. The pinned one stays.']], 'Your pass is still there. The rest is gone.');
@@ -520,11 +550,12 @@ const side = (at, a, b, y, lift, gap = 26) => { const A = at(a.el, a.x, y), B = 
   const places = [[.07, 'Desk'], [.22, 'Garden'], [.44, 'Café'], [.68, 'Train'], [.93, 'Abroad']];
   const tags = places.map(([, n]) => { const t = mk(`<span class="tag">${n}</span>`); root.append(t); return t; });
   let any = false, len = 1, W, H;
+  const flip = rtl(root);   // in Hebrew, home is on the right and the road goes left
   const point = t => way.getPointAtLength(len * t), t = () => range.value / 100, ok = () => any || t() <= REACH;
   const show = () => {
     if (!W) return;
     const q = point(t()); dot.style.transform = `translate(${q.x}px, ${q.y}px)`;
-    const cw = card.offsetWidth; let f = clamp((t() - .22) / .42, 0, 1); let cx = clamp(q.x + 28 - f * (cw + 56), 8, W - cw - 8), cy = q.y - 22 + 46 * Math.min(1, Math.sin(Math.PI * f) * 4);
+    const cw = card.offsetWidth; let f = clamp((t() - .22) / .42, 0, 1); let cx = clamp((flip ? W - q.x : q.x) + 28 - f * (cw + 56), 8, W - cw - 8); if (flip) cx = W - cx - cw; let cy = q.y - 22 + 46 * Math.min(1, Math.sin(Math.PI * f) * 4);
     if (!narrow.matches) {   // and never over the words
       const r = root.getBoundingClientRect(), hit = $$('.copy > *', root).filter(e => e.offsetWidth).map(e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); })
         .filter(b => b.left - r.left < cx + cw + 6 && b.right - r.left > cx - 6 && b.top - r.top < cy + 50 && b.bottom - r.top > cy - 6);
@@ -539,9 +570,9 @@ const side = (at, a, b, y, lift, gap = 26) => { const A = at(a.el, a.x, y), B = 
   const lay = () => {
     const r = $('.sky', root).getBoundingClientRect(), o = root.getBoundingClientRect(); W = r.width; H = r.height; const m = narrow.matches, l = W * (m ? .21 : W < 1240 ? .075 : .11), y = H - (m ? 74 : 110), top = m ? 58 : 118;
     root.style.setProperty('--oy', r.top - o.top + 'px'); const c = y - (y - top) / .75;
-    way.setAttribute('d', `M${l} ${y} C${l} ${c} ${W - l} ${c} ${W - l} ${y}`); lit.setAttribute('d', way.getAttribute('d')); len = way.getTotalLength();
-    home.style.transform = `translate(${l}px, ${y}px)`;
-    places.forEach(([at], i) => { const p = point(at), b = point(at + .01), a = point(at - .01), n = Math.atan2(b.y - a.y, b.x - a.x) - Math.PI / 2, d = m ? 24 : 34, g = tags[i]; const x = p.x + Math.cos(n) * d, yy = p.y + Math.sin(n) * d; g.style.transform = `translate(${x}px, ${yy + (r.top - o.top)}px) translate(${x < W * .42 ? '-100%' : x > W * .58 ? '0' : '-50%'}, -50%)`; });
+    const a = flip ? W - l : l; way.setAttribute('d', `M${a} ${y} C${a} ${c} ${W - a} ${c} ${W - a} ${y}`); lit.setAttribute('d', way.getAttribute('d')); len = way.getTotalLength();
+    home.style.transform = `translate(${a}px, ${y}px)`;
+    places.forEach(([at], i) => { const p = point(at), b = point(at + .01), a = point(at - .01), n = Math.atan2(b.y - a.y, b.x - a.x) + (flip ? Math.PI : -Math.PI) / 2, d = m ? 24 : 34, g = tags[i]; const x = p.x + Math.cos(n) * d, yy = p.y + Math.sin(n) * d; g.style.transform = `translate(${x}px, ${yy + (r.top - o.top)}px) translate(${x < W * .42 ? '-100%' : x > W * .58 ? '0' : '-50%'}, -50%)`; });
     show();
   };
   const set = v => { range.value = v; show(); did(ok() ? 'back' : 'lost'); };
@@ -562,7 +593,8 @@ const side = (at, a, b, y, lift, gap = 26) => { const A = at(a.el, a.x, y), B = 
   };
   let did = () => {};
   did = guide($('.try', root), [['lost', 'Drag the orange dot out of the house.'], ['any', 'You’ve left the Wi-Fi. Switch to Anywhere.'], ['sent', 'Connected again. Send a photo from out there.']], 'From a train to your desk, through your own PC.');
-  new ResizeObserver(lay).observe(root); mode(false);
+  new ResizeObserver(lay).observe(root); if (was.away) range.value = was.away.v; mode(!!was.away?.any);
+  keeps.away = () => ({ v: range.value, any });
 }
 
 // ---------- setting it up, as a rehearsal ----------
@@ -575,7 +607,7 @@ const side = (at, a, b, y, lift, gap = 26) => { const A = at(a.el, a.x, y), B = 
   let cam, pair, did, ready, stage = 0;
   const step = n => { stage = n; steps.forEach((li, i) => { li.classList.toggle('was', i < n); li.classList.toggle('now', i === n); i === n ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); }); $('.again', root).hidden = n === 0; };
   const dialog = html => { $('.dlg', p.desk)?.remove(); if (!html) return cam?.refresh(); const d = mk(html); p.desk.append(d); cam?.refresh(); if (!calm.matches) d.animate([{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: OUT }); return d; };
-  const focus = el => el?.focus({ preventScroll: true });
+  const focus = el => still || el?.focus({ preventScroll: true });
   function begin() {
     if (pair) { Pair.all.splice(Pair.all.indexOf(pair), 1); pair.svg.remove(); pair.air.remove(); pair = null; }
     $$('.win, .dlg, .toast, .dfile', p.desk).forEach(n => n.remove()); cam?.el.remove(); cam = null; area.classList.remove('two'); step(0); did = null; $('.try', root).replaceChildren();
@@ -615,22 +647,32 @@ const side = (at, a, b, y, lift, gap = 26) => { const A = at(a.el, a.x, y), B = 
     cam?.refresh(); wall2();
   }
   async function join() {
-    did('scan'); step(2); cam.moved = () => {}; const el = cam.el, m = narrow.matches; el.classList.add('live'); el.removeAttribute('tabindex'); el.setAttribute('aria-label', 'The phone');
+    const back = still; did('scan'); step(2); cam.moved = () => {}; const el = cam.el, m = narrow.matches; el.classList.add('live'); el.removeAttribute('tabindex'); el.setAttribute('aria-label', 'The phone');
     el.replaceChildren(mk('<div class="scr"></div>')); $('.pairo-win', p.desk).remove(); if (m) el.style.width = '310px';
     pair = new Pair(area, { on: w => { if (w === 'on-pc' || w === 'on-phone') { ready?.remove(); did('sent'); } else did(w); }, ends: at => m ? (() => { const a = at(el, .5, 0), b = at(p.el, .5, 1); return [[a[0], a[1] - 2], [a[0], a[1] - 30], [b[0], b[1] + 30], [b[0], b[1] + 15]]; })() : side(at, { el, x: 0, d: -1 }, { el: p.el, x: 1, d: 1 }, .45, 110, 22) });
     pair.far = 'pc'; pair.desk = p.desk; const w = win(p.desk, 'mid'); pair.view('pc', w);
     ready = first('You’re ready', 'Pairo stays by the clock. Click its icon, then paste or drop anything to send it to your phone.', 'Open Pairo', '<label class="start"><input type="checkbox" checked>Start with Windows</label>'); w.append(ready); $('.go', ready).onclick = () => { did('ready'); ready.remove(); focus(v.text); };
-    const v = pair.view('phone', $('.scr', el)); pair.render();
-    cam.box = () => [0, 0, 2e3, 2e3]; await cam.glide(m ? (area.offsetWidth - el.offsetWidth) / 2 : area.offsetWidth - el.offsetWidth, m ? p.el.offsetHeight + 56 : (area.offsetHeight - el.offsetHeight) / 2, 700); pair?.draw(); if (ready.isConnected) focus($('.go', ready));
+    const v = pair.view('phone', $('.scr', el)); if (!pair.revive()) pair.render();
+    cam.box = () => [0, 0, 2e3, 2e3]; await cam.glide(m ? (area.offsetWidth - el.offsetWidth) / 2 : area.offsetWidth - el.offsetWidth, m ? p.el.offsetHeight + 56 : (area.offsetHeight - el.offsetHeight) / 2, 700); pair?.draw(); if (!back && ready.isConnected) focus($('.go', ready));
   }
   $('.again', root).onclick = () => { begin(); focus($('.exe', p.desk)); };
+  // the rehearsal is walked back to where it was, by pressing the same buttons
+  const reached = new Set(was.guides?.setup), at = was.setup;
   begin();
+  keeps.setup = () => cam && [cam.x, cam.y];
+  const press = (step, s) => reached.has(step) && ($(s, p.desk)?.click(), true);
+  if (reached.has('open')) {
+    warn();
+    if (press('more', '.mi') && press('run', '.ra') && press('connect', '.first .go') && press('allow', '.dlg .ra')) {
+      if (reached.has('scan')) { join(); if (reached.has('ready') || reached.has('sent')) ready.remove(); } else if (at) cam.to(...at);
+    }
+  }
 }
 
 // ---------- the end: the arc comes down on the button ----------
 {
   const root = $('.end'), svg = $('.swing', root), a = $$('path', svg);
-  const lay = () => { const r = root.getBoundingClientRect(), b = $$('.land', root).find(x => x.offsetWidth).getBoundingClientRect(), h = $('h2', root).getBoundingClientRect(), m = narrow.matches; const ex = b.left - r.left + b.width / 2, ey = b.top - r.top - 20, sx = m ? -30 : -40, top = m ? h.bottom - r.top + 34 : 60; a.forEach(p => p.setAttribute('d', `M${sx} ${ey + 60} C${sx} ${top - (ey - top) / 4} ${ex} ${top - (ey - top) / 4} ${ex} ${ey}`)); a[1].style.setProperty('--l', a[1].getTotalLength()); };
+  const lay = () => { const r = root.getBoundingClientRect(), b = $$('.land', root).find(x => x.offsetWidth).getBoundingClientRect(), h = $('h2', root).getBoundingClientRect(), m = narrow.matches; const ex = b.left - r.left + b.width / 2, ey = b.top - r.top - 20, out = m ? 30 : 40, sx = rtl(root) ? r.width + out : -out, top = m ? h.bottom - r.top + 34 : 60; a.forEach(p => p.setAttribute('d', `M${sx} ${ey + 60} C${sx} ${top - (ey - top) / 4} ${ex} ${top - (ey - top) / 4} ${ex} ${ey}`)); a[1].style.setProperty('--l', a[1].getTotalLength()); };
   new ResizeObserver(lay).observe(root); addEventListener('relay', lay); once(root, () => root.classList.add('in'), .5);
 }
 
@@ -645,11 +687,15 @@ const side = (at, a, b, y, lift, gap = 26) => { const A = at(a.el, a.x, y), B = 
 
 // ---------- getting it ----------
 const NEXT = `<ol>${['Open Pairo.exe. Windows may say it protected your PC, because the app isn’t signed. Press <b>More info</b>, then <b>Run anyway</b>.', 'Press <b>Connect my phone</b>. If Windows asks about your network, choose <b>Allow</b>.', 'Scan the code with your phone’s camera.'].map(s => `<li>${tr(s)}</li>`).join('')}</ol><p><a href="#setup">${tr('Rehearse it here first')}</a></p>`;
-$$('[data-get]').forEach(a => a.addEventListener('click', () => { const g = a.closest('.get') || $('.hero .get'), n = $('.next', g); if (!n.hidden) return; n.innerHTML = `<h3>Your download is on its way</h3>${NEXT}`; n.hidden = false; g.classList.add('gone'); g.closest('.hero')?.classList.add('got'); if (!calm.matches) n.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: OUT }); Pair.all.forEach(p => p.draw()); dispatchEvent(new Event('relay')); say(tr('Your download is on its way')); }));
+const got = g => { const n = $('.next', g); if (!n.hidden) return; n.innerHTML = `<h3>Your download is on its way</h3>${NEXT}`; n.hidden = false; g.classList.add('gone'); g.closest('.hero')?.classList.add('got'); if (!calm.matches) n.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: OUT }); Pair.all.forEach(p => p.draw()); dispatchEvent(new Event('relay')); if (!still) say(tr('Your download is on its way')); };
+$$('[data-get]').forEach(a => a.addEventListener('click', () => got(a.closest('.get') || $('.hero .get'))));
+keeps.got = () => $$('.get').map(g => g.classList.contains('gone'));
+$$('.get').forEach((g, i) => was.got?.[i] && got(g));
 const HERE = 'https://roninkray.github.io/pairo/';
 $$('[data-share]').forEach(b => { const label = b.textContent; b.onclick = async () => {
   if (navigator.share) try { await navigator.share({ title: 'Pairo', url: HERE }); return; } catch (e) { if (e.name === 'AbortError') return; }
   let ok = false; try { await navigator.clipboard.writeText(HERE); ok = true; } catch {}
   b.textContent = ok ? 'Link copied' : 'roninkray.github.io/pairo'; setTimeout(() => b.textContent = label, ok ? 2200 : 9000);
 }; });
+still = false; if (swapped) setTimeout(() => document.documentElement.classList.remove('still'), 400);
 })();

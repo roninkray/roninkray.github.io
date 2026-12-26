@@ -45,7 +45,7 @@ window.I18N = {
     "UNTZ on SoundCloud": "UNTZ ב-SoundCloud",
     "UNTZ on Twitch": "UNTZ ב-Twitch",
     "The hookah companion for home, lounges and shops.": "העוזר לנרגילה: לבית, לבתי נרגילה ולחנויות.",
-    "Know what’s on your shelf, put a bowl together from it, and remember which ones were good. Lounges run their tables with it. For adults, 18+.": "לדעת מה יש על המדף, להרכיב ממנו ראש ולזכור אילו יצאו טובים. בתי נרגילה מנהלים איתו את השולחנות. למבוגרים בלבד, 18+.",
+    "Know what’s on your shelf, put a bowl together from it, and remember which ones were good. Lounges run their tables with it. For adults, 18+.": "לדעת מה יש על המדף, להרכיב ממנו ראש ולזכור אילו יצאו טובים. בתי נרגילה מנהלים איתו את השולחנות. למבוגרים בלבד, \u200e18+\u200e.",
     "Look inside WISP": "להציץ לתוך WISP",
     "Next channel": "לערוץ הבא",
     "Your own TV station, on all day.": "תחנת טלוויזיה משלכם, משדרת כל היום.",
