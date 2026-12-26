@@ -7,7 +7,10 @@
    "Know what’s on your shelf, put a bowl together from it, and remember which ones were good. Lounges run their tables with it. For adults, 18+.": "Know what’s on your shelf, mix bowls, and remember which ones were good.\nFor adults, 18+.",
    "Industrial and product design by Rōnin.": "Industrial and product design.",
    "Got a project, a question, or a thing you wish existed? Bring it.": "Got an idea for a project, a question, or a thing you wish existed? Bring it.",
-   "For my computer, my phone and my friends. Try them too!": "For the computer, phone, and friends. Try them too!"
+   "For my computer, my phone and my friends. Try them too!": "For PC, mobile, and friends. Try them too!",
+   "For my computer": "For PC",
+   "For my phone": "For mobile",
+   "For my friends": "For friends"
   },
   "he": {
    "Your phone and your PC, one throw apart.": "הטלפון והמחשב, במרחק לחיצה.",
@@ -29,7 +32,10 @@
    "Play with": "נסו את",
    "Look inside WISP": "הציצו לתוך  WISP",
    "Tune in": "התחברו לשידור",
-   "SCROLL ✦ THERE’S MORE ✦": "ㅤגללו למטה ㅤ✦ㅤ גללו למטה ㅤ✦"
+   "SCROLL ✦ THERE’S MORE ✦": "ㅤגללו למטה ㅤ✦ㅤ גללו למטה ㅤ✦",
+   "For my phone": "לטלפון",
+   "For my computer": "למחשב",
+   "For my friends": "לחברים"
   },
   "ru": {
    "Your phone and your PC, one throw apart.": "Телефон и компьютер на расстоянии одного клика.",
