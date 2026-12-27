@@ -27,6 +27,9 @@
   add('Free, <span data-size="">192 MB</span>. Your browser opens with a three-step welcome.',
     'חינם, <span data-size="" dir="ltr">192 MB</span>. הדפדפן נפתח עם ברוכים הבאים בשלושה שלבים.',
     'Бесплатно, <span data-size="">192 МБ</span>. Откроется браузер с настройкой из трёх шагов.');
+  add('Heads-up: to play smoothly, it saves the next episodes on your computer, up to 5 GB. Deleting the cache folder (in %LOCALAPPDATA%\\HomemadeTV-Public) gives the space back.',
+    'שימו לב: כדי שהשידור יהיה חלק, התוכנה שומרת את הפרקים הבאים במחשב, עד 5 GB. מחיקת תיקיית ה-cache (בתוך %LOCALAPPDATA%\\HomemadeTV-Public) מחזירה את המקום.',
+    'Важно: чтобы эфир шёл без пауз, программа сохраняет следующие серии на компьютере, до 5 ГБ. Удалите папку cache (в %LOCALAPPDATA%\\HomemadeTV-Public), и место освободится.');
   add('App language: English (dashboard, setup and the menu by the clock). The “Start here” page in the download is also in Hebrew.',
     'שפת התוכנה: אנגלית (לוח הבקרה, ההגדרה הראשונית והתפריט שליד השעון). דף ה-Start here שבהורדה קיים גם בעברית.',
     'Язык программы: английский (панель управления, первая настройка и меню у часов). Страница Start here в архиве есть также на иврите.');
