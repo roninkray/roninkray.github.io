@@ -27,9 +27,9 @@
   add('Free, <span data-size="">192 MB</span>. Your browser opens with a three-step welcome.',
     'חינם, <span data-size="" dir="ltr">192 MB</span>. הדפדפן נפתח עם ברוכים הבאים בשלושה שלבים.',
     'Бесплатно, <span data-size="">192 МБ</span>. Откроется браузер с настройкой из трёх шагов.');
-  add('Heads-up: to play smoothly, it saves the next episodes on your computer, up to 5 GB. Deleting the cache folder (in %LOCALAPPDATA%\\HomemadeTV-Public) gives the space back.',
-    'שימו לב: כדי שהשידור יהיה חלק, התוכנה שומרת את הפרקים הבאים במחשב, עד 5 GB. מחיקת תיקיית ה-cache (בתוך %LOCALAPPDATA%\\HomemadeTV-Public) מחזירה את המקום.',
-    'Важно: чтобы эфир шёл без пауз, программа сохраняет следующие серии на компьютере, до 5 ГБ. Удалите папку cache (в %LOCALAPPDATA%\\HomemadeTV-Public), и место освободится.');
+  add('Heads-up: to play smoothly, it saves the next episodes on your computer, up to 5 GB. You can change that, or clear them, in the app\'s Settings.',
+    'שימו לב: כדי שהשידור יהיה חלק, התוכנה שומרת את הפרקים הבאים במחשב, עד 5 GB. אפשר לשנות את זה או למחוק אותם בהגדרות התוכנה.',
+    'Важно: чтобы эфир шёл без пауз, программа сохраняет следующие серии на компьютере, до 5 ГБ. Это можно изменить или удалить их в настройках программы.');
   add('App language: English (dashboard, setup and the menu by the clock). The “Start here” page in the download is also in Hebrew.',
     'שפת התוכנה: אנגלית (לוח הבקרה, ההגדרה הראשונית והתפריט שליד השעון). דף ה-Start here שבהורדה קיים גם בעברית.',
     'Язык программы: английский (панель управления, первая настройка и меню у часов). Страница Start here в архиве есть также на иврите.');
@@ -100,9 +100,9 @@
   add('Kodi, or VLC without the guide', 'Kodi, או VLC בלי מדריך', 'Kodi или VLC без телепрограммы');
   add("OTT Player takes the playlist as a file, and can't show your guide or logos.", 'OTT Player מקבלת את הפלייליסט כקובץ, ולא יודעת להציג את המדריך או הלוגואים.', 'OTT Player принимает плейлист только файлом и не показывает телепрограмму и логотипы.');
   add("It's for your home", 'זה מיועד לבית', 'Это для дома');
-  add("There's no login, so anyone on your Wi-Fi can open its page. It needs the internet, and new versions don't install themselves.",
-    'אין כניסה עם סיסמה, אז כל מי שמחובר ל-Wi-Fi שלכם יכול לפתוח את הדף. צריך אינטרנט, וגרסאות חדשות לא מותקנות לבד.',
-    'Входа по паролю нет, поэтому страницу может открыть любой в вашей сети Wi-Fi. Нужен интернет, а новые версии сами не устанавливаются.');
+  add('There\'s no login, so anyone on your Wi-Fi can open its page. It needs the internet, and new versions don\'t install themselves. The app asks GitHub once a day if there\'s a newer one, and tells you.',
+    'אין כניסה עם סיסמה, אז כל מי שמחובר ל-Wi-Fi שלכם יכול לפתוח את הדף. צריך אינטרנט, וגרסאות חדשות לא מותקנות לבד. פעם ביום התוכנה בודקת ב-GitHub אם יצאה גרסה חדשה, ומודיעה לכם.',
+    'Входа по паролю нет, поэтому страницу может открыть любой в вашей сети Wi-Fi. Нужен интернет, а новые версии сами не устанавливаются. Раз в день программа проверяет на GitHub, не вышла ли новая, и сообщает вам.');
   add('Shows vary', 'זה תלוי בתוכנית', 'Передачи бывают разные');
   add('Some are easy to find on the Internet Archive, some have a handful of episodes, some have none. For those, your own files fill the gap. Videos under a minute are skipped. The first time you tune in to a show from the Archive, give it 15 to 20 seconds.',
     'חלק קל למצוא ב-Internet Archive, לחלק יש רק כמה פרקים, ולחלק אין בכלל. שם הקבצים שלכם משלימים את החסר. סרטונים קצרים מדקה מדולגים. בפעם הראשונה שעוברים לתוכנית מהארכיון, תנו לה 15 עד 20 שניות.',
@@ -231,6 +231,12 @@
   add('Made from your TV\'s name, or your own picture', 'נוצרים משם הטלוויזיה, או תמונה משלכם', 'Из названия вашего ТВ или своя картинка');
   add('On air', 'בשידור', 'В эфире');
   add('Skip an episode, reshuffle, or hide a show', 'מדלגים על פרק, מערבבים מחדש או מסתירים תוכנית', 'Пропустить серию, перемешать или скрыть передачу');
+  add('Time of day', 'שעות היום', 'Время суток');
+  add('Morning, afternoon, evening and night can each have their own shows', 'לבוקר, לצהריים, לערב וללילה אפשר לתת תוכניות משלהם', 'У утра, дня, вечера и ночи могут быть свои передачи');
+  add('Disk space', 'מקום בדיסק', 'Место на диске');
+  add('Choose how much saved episodes may use, or clear them', 'קובעים כמה מקום יתפסו הפרקים השמורים, או מוחקים אותם', 'Решайте, сколько занимают сохранённые серии, или удалите их');
+  add('Backup', 'גיבוי', 'Копия');
+  add('Save your channels and shows, and bring them back', 'שומרים את הערוצים והתוכניות ומשחזרים אותם', 'Сохраните каналы и передачи и верните их');
   add('You choose the shows once. Then it\'s just on, like live TV, only yours.', 'בוחרים תוכניות פעם אחת, ומאז זה פשוט משדר, כמו טלוויזיה חיה, רק שלכם.', 'Выберите передачи один раз, и они просто идут, как эфир, только ваш.');
   add('Pick your shows and name your station. Homemade TV plays it around the clock on your TV, like live TV, only yours. A free app for Windows.', 'בוחרים תוכניות, נותנים שם לתחנה, ו-Homemade TV משדרת אותה בטלוויזיה שלכם מסביב לשעון, כמו טלוויזיה חיה, רק שלכם. אפליקציה חינמית ל-Windows.', 'Выберите передачи и назовите канал. Homemade TV круглосуточно показывает его на вашем телевизоре, как эфир, только ваш. Бесплатное приложение для Windows.');
 })();
