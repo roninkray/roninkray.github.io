@@ -120,8 +120,7 @@ html:not(.js) .switch { display: none; }
 .facts a { display: inline-block; padding: 10px 0; margin: -10px 0; color: var(--fg); }
 .rf { --rf-hot: #E5BDF6; }
 .round-on { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 48px clamp(40px, 8vw, 150px); padding: clamp(60px, 8vw, 130px) var(--gx); }
-.round-on .kofi-crop { background: var(--card); box-shadow: var(--rim), 0 0 120px rgb(185 166 255 / .16); border-radius: 26px; }
-.round-on .kofi-alt { color: var(--faint); }
+.round-on .kofi-card { background: var(--card); box-shadow: var(--rim), 0 0 120px rgb(185 166 255 / .16); border-radius: 26px; }
 
 /* ---------- smaller screens ---------- */
 @media (max-height: 700px) and (min-width: 821px) { .top { padding-top: 16px; padding-inline-end: 250px; } .hero-say { padding: 12px 0; } h1 { font-size: clamp(46px, 5vw, 72px); } .lede { margin-top: 12px; } .go { margin-top: 16px; } .go .btn { min-height: 48px; } .applang { margin-top: 10px; } .hero { padding-bottom: 14px; } .adults { margin-top: 6px; } .doors a { padding-top: 8px; } .hero-art .bowl { width: min(100%, 44svh); } }

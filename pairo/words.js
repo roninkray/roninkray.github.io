@@ -121,7 +121,6 @@
     ['Want the clipboard, the shortcuts ring and more around it? That’s <a href="../dusk/"><span class="dusk">DUSK</span></a>, with Pairo inside.', 'רוצים גם לוח העתקה, טבעת קיצורים ועוד מסביב? זו <a href="../dusk/"><span class="dusk">DUSK</span></a>, עם Pairo בפנים.', 'Хотите ещё буфер обмена, кольцо быстрых действий и другое вокруг этого? Это <a href="../dusk/"><span class="dusk">DUSK</span></a>, с Pairo внутри.'],
     ['Send me a coffee.', 'שלחו לי קפה.', 'Пришлите мне кофе.'],
     ['Pairo is free. This is the one thing here that comes to me and not to your PC.', 'Pairo בחינם. זה הדבר היחיד כאן שמגיע אליי ולא למחשב שלכם.', 'Приложение Pairo бесплатное. Только кофе здесь приходит мне, а не на ваш компьютер.'],
-    ['Loading Ko-fi', 'Ko-fi בטעינה', 'Загружается Ko-fi'],
     ['Homemade TV', 'Homemade TV', 'Homemade TV'],
 
     // the opening, and what the page says as you play

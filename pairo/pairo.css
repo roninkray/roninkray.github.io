@@ -311,7 +311,7 @@ html:not(.js) .away .copy { margin-inline: auto; }
 .treat .run { stroke: #fff; } .treat.in .run { stroke-dashoffset: 0; }
 .me { width: 66px; height: 110px; background: var(--ink); -webkit-mask: url(../assets/ronin-mark.svg) center / contain no-repeat; mask: url(../assets/ronin-mark.svg) center / contain no-repeat; }
 .till { position: relative; width: 356px; max-width: 100%; padding: 8px 8px 14px; border-radius: 44px; background: #121212; box-shadow: inset 0 0 0 8px #050607, 0 0 0 1.500px var(--rim), var(--shadow); }
-.till .sb { padding-top: 8px; } .till .kofi-crop { border-radius: 0; } .till .kofi-wait { color: var(--soft); } .till .kofi-alt { margin: 10px 0 8px; color: var(--soft); }
+.till .sb { padding-top: 8px; } .till .kofi-card { border-radius: 0; }
 @media (max-width: 999px) { .treat { display: flex; flex-direction: column; align-items: center; padding: 72px 8px 56px; } .treat .copy { align-self: center; padding-inline: 12px; margin-bottom: 34px; } .treat .swing, .me { display: none; } }
 
 /* ---------- languages: the switch, the app's own language, and Hebrew ---------- */
