@@ -267,8 +267,8 @@ ol.steps { counter-reset: s; } .js .steps button[data-step]::before { counter-in
 .coinbox { width: 368px; max-width: 100%; padding: 0 14px 12px; border-radius: 34px 34px 20px 20px; background: linear-gradient(#ff8350, #f96a41 9%, #e24e3b 66%, #a92f35); box-shadow: inset 0 4px 1px rgba(255, 197, 158, .8), inset 0 -7px 0 rgba(111, 27, 39, .5), 0 14px 30px -6px #000; }
 .slot { display: block; width: calc(100% + 28px); margin: 0 -14px; padding-top: 8px; }
 .coin { transition: transform .5s cubic-bezier(.5, 0, .8, .4); } .coinbox:hover .coin { transform: translateY(26px); }
-.coinbox .kofi { margin-inline: auto; } .coinbox .kofi-card { border-radius: 22px; box-shadow: 0 0 0 5px #17161c, 0 0 0 7px #e9ddc6; margin-top: 6px; }
-.coinbox .kofi { margin-bottom: 17px; }
+.coinbox .kofi { margin-inline: auto; } .coinbox .kofi-crop { border-radius: 22px; box-shadow: 0 0 0 5px #17161c, 0 0 0 7px #e9ddc6; margin-top: 6px; }
+.coinbox .kofi-wait { color: #a9b0c2; } .coinbox .kofi-alt { margin: 17px 0 2px; color: #fff; }
 .mug { width: clamp(120px, 11vw, 170px); display: block; margin-bottom: -3px; }
 .steam path { animation: steam 4.4s ease-in-out infinite alternate; } .steam path + path { animation-delay: -2.1s; } @keyframes steam { from { transform: translateY(6px); opacity: .5; } to { transform: translateY(-7px); } }
 .ledge { grid-column: 1 / -1; height: 24px; margin: 0 calc(var(--pad) * -1) 76px; background: linear-gradient(#7a4b33, #4b2c20 22%, #2a1913); border-top: 2px solid #8d5d40; box-shadow: 0 16px 26px #000; }
@@ -353,7 +353,7 @@ ol.steps { counter-reset: s; } .js .steps button[data-step]::before { counter-in
 
 /* ── Hebrew: the whole page is mirrored (dir="rtl"); the set and what is on its screen are not ── */
 .lang-he body { font-family: "TVText", Arial, sans-serif; }   /* Segoe UI has no heavy Hebrew: it falls to Times */
-.lang-he :is(h1, h2, .mk-name input, .brand-in) { font-weight: 700; letter-spacing: 0; }   /* 800 would pick Arial Black, which has no Hebrew */
+.lang-he :is(h1, h2, .kofi-wait, .mk-name input, .brand-in) { font-weight: 700; letter-spacing: 0; }   /* 800 would pick Arial Black, which has no Hebrew */
 html[dir=rtl] :is(#brand, #brand-big, #ch-name) { text-align: right; }
 html[dir=rtl] .mk-guide .new { --from: 14px; }
 html[dir=rtl] .ch-t span:last-child { margin: 0 auto 0 0; padding: 0 0 0 5px; }   /* physical: these two have a direction of their own */

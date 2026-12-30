@@ -1,6 +1,6 @@
 # Rōnin · things I make
 
-Rōnin's personal site, https://roninkray.github.io/ (repository `roninkray/roninkray.github.io`, Pages from `main` / root). Plain HTML, CSS and JavaScript: no framework, no build step, no trackers. Nothing is loaded from Ko-fi: the coffee button just opens it.
+Rōnin's personal site, https://roninkray.github.io/ (repository `roninkray/roninkray.github.io`, Pages from `main` / root). Plain HTML, CSS and JavaScript: no framework, no build step, no trackers. The only thing loaded from elsewhere is Ko-fi's own tip panel in the coffee section, fetched when a visitor scrolls near it.
 
 ## Pages
 - `index.html`: the main page (`assets/site.css`, `assets/site.js`). A poster (signature, portrait, logo), then one full-screen scene per project, then coffee, then the shared footer.
@@ -20,7 +20,7 @@ Rōnin's personal site, https://roninkray.github.io/ (repository `roninkray/roni
 - Add a project: copy an `<i class="at" id="…">` and its `<section class="scene">`, give it its own colours and one thing to play with, then add it to `.rail`, `.toys` and the footer on every page.
 - Write DUSK as `<span class="dusk">DUSK</span>`.
 - After changing CSS or JS, raise the `?v=` on its links so browsers don't mix old and new files.
-- The coffee card (`assets/tip.css`) is our own, with a plain link to Ko-fi. Don't put Ko-fi's frame or widget back: Ko-fi refuses to be shown inside other sites.
+- Ko-fi's panel is cropped by fixed numbers in `.kofi-crop` (Ko-fi can't be styled from outside). If Ko-fi changes its page, check them; headless browsers are refused by Ko-fi, so look in a real one.
 
 Try it: `python -m http.server 8000` in this folder.
 

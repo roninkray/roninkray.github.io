@@ -21,6 +21,7 @@
     ['WISP is only for adults of legal age where they live. Smoking hookah harms your health, like cigarettes, and the water does not filter out the poisons. If you want to quit, talk to a doctor.', 'WISP מיועדת רק למבוגרים בגיל החוקי במקום מגוריהם. עישון נרגילה מזיק לבריאות, כמו סיגריות, והמים לא מסננים את הרעלים. רוצים להפסיק? דברו עם רופא.', 'WISP только для взрослых, достигших разрешённого возраста там, где они живут. Курение кальяна вредит здоровью, как и сигареты, а вода не отфильтровывает яды. Если хотите бросить, обратитесь к врачу.'],
     ['This round is on you?', 'הסיבוב הזה עליכם?', 'Угостите?'],
     ['WISP is one person’s project. If it earns a place at your table, a coffee keeps it going.', 'WISP היא פרויקט של אדם אחד. אם היא ראויה למקום בשולחן שלכם, כוס קפה תעזור לה להמשיך.', 'WISP — проект одного человека. Если он заслужил место за вашим столом, чашка кофе поможет ему жить дальше.'],
+    ['Loading Ko-fi', 'Ko-fi בטעינה', 'Загружается Ko-fi'],
     ['Homemade TV', 'Homemade TV', 'Homemade TV'],
     ['A hookah’s companion.', 'עוזר לנרגילה.', 'Спутник кальяна.'],
     ['It opens in your browser, at home, in a lounge and at the shop counter.', 'נפתח בדפדפן, בבית, בבר ומאחורי הדלפק בחנות.', 'Открывается в браузере: дома, в лаунже и за прилавком магазина.'],

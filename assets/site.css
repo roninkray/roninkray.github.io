@@ -323,7 +323,7 @@ a { color: inherit; }
 .coffee h2 { font-size: clamp(42px, 5.6vw, 96px); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; }
 .coffee-say p { max-width: 22em; margin-top: 22px; font-size: clamp(19px, 1.5vw, 25px); font-weight: 600; line-height: 1.4; }
 .coffee-sign { width: 210px; margin: 14px 0 0 -10px; overflow: visible; }
-.coffee .kofi-card { box-shadow: 0 24px 50px rgba(80, 10, 0, .35); }
+.coffee .kofi-crop { box-shadow: 0 24px 50px rgba(80, 10, 0, .35); }
 .rf { background: var(--red); --rf-hot: #15100E; border-top: 1px solid rgba(21, 16, 14, .28); }
 
 @media (min-width: 1900px) and (min-height: 1000px) { .scene { font-size: 21px; } .fresh, .tip, .hop-say { font-size: 18px; } .say { max-width: 600px; } .s-dusk { grid-template-columns: 560px 1fr; } .pop { transform: scale(1.25); } .set { max-width: 1000px; } }
