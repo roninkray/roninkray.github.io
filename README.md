@@ -25,4 +25,4 @@ Rōnin's personal site, https://roninkray.github.io/ (repository `roninkray/roni
 Try it: `python -m http.server 8000` in this folder.
 
 ## Portfolio link
-The portfolio is still on Wix. When it gets its own domain, change `https://roninkray.wixsite.com/portfolio` in `index.html` (the closing section and the footer).
+The portfolio is at https://roninkray.com (`index.html`: the header, the covers' links, the closing section and the footer).
