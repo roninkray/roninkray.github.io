@@ -691,11 +691,11 @@ const got = g => { const n = $('.next', g); if (!n.hidden) return; n.innerHTML =
 $$('[data-get]').forEach(a => a.addEventListener('click', () => got(a.closest('.get') || $('.hero .get'))));
 keeps.got = () => $$('.get').map(g => g.classList.contains('gone'));
 $$('.get').forEach((g, i) => was.got?.[i] && got(g));
-const HERE = 'https://roninkray.github.io/pairo/';
+const HERE = 'https://apps.roninkray.com/pairo/';
 $$('[data-share]').forEach(b => { const label = b.textContent; b.onclick = async () => {
   if (navigator.share) try { await navigator.share({ title: 'Pairo', url: HERE }); return; } catch (e) { if (e.name === 'AbortError') return; }
   let ok = false; try { await navigator.clipboard.writeText(HERE); ok = true; } catch {}
-  b.textContent = ok ? 'Link copied' : 'roninkray.github.io/pairo'; setTimeout(() => b.textContent = label, ok ? 2200 : 9000);
+  b.textContent = ok ? 'Link copied' : 'apps.roninkray.com/pairo'; setTimeout(() => b.textContent = label, ok ? 2200 : 9000);
 }; });
 still = false; if (swapped) setTimeout(() => document.documentElement.classList.remove('still'), 400);
 })();

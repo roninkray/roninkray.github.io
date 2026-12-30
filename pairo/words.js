@@ -99,7 +99,7 @@
     ['Now with a real phone.', 'ועכשיו עם טלפון אמיתי.', 'А теперь с настоящим телефоном.'],
     ['Point your phone’s camera at this code and this page opens there.', 'מכוונים את מצלמת הטלפון אל הקוד, והדף הזה נפתח שם.', 'Наведите камеру телефона на этот код, и эта страница откроется там.'],
     ['That’s all it does. The code that pairs your phone comes from Pairo itself, on your PC.', 'זה כל מה שהוא עושה. את הקוד שמצמיד את הטלפון מציגה Pairo עצמה, במחשב.', 'Больше он ничего не делает. Код для подключения телефона показывает само приложение Pairo на вашем компьютере.'],
-    ['QR code that opens roninkray.github.io/pairo', 'קוד QR שפותח את roninkray.github.io/pairo', 'QR-код, открывающий roninkray.github.io/pairo'],
+    ['QR code that opens apps.roninkray.com/pairo', 'קוד QR שפותח את apps.roninkray.com/pairo', 'QR-код, открывающий apps.roninkray.com/pairo'],
     ['Send it from your phone. Paste it on your PC.', 'שולחים מהטלפון. מדביקים במחשב.', 'Отправьте с телефона. Вставьте на компьютере.'],
     ['Text, photos and files, both ways.', 'טקסט, תמונות וקבצים, לשני הכיוונים.', 'Текст, фото и файлы, в обе стороны.'],
 

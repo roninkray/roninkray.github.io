@@ -1,6 +1,6 @@
 # Rōnin · things I make
 
-Rōnin's personal site, https://roninkray.github.io/ (repository `roninkray/roninkray.github.io`, Pages from `main` / root). Plain HTML, CSS and JavaScript: no framework, no build step, no trackers. The only thing loaded from elsewhere is Ko-fi's own tip panel in the coffee section, fetched when a visitor scrolls near it.
+Rōnin's personal site, https://apps.roninkray.com/ (repository `roninkray/roninkray.github.io`, Pages from `main` / root). Plain HTML, CSS and JavaScript: no framework, no build step, no trackers. The only thing loaded from elsewhere is Ko-fi's own tip panel in the coffee section, fetched when a visitor scrolls near it.
 
 ## Pages
 - `index.html`: the main page (`assets/site.css`, `assets/site.js`). A poster (signature, portrait, logo), then one full-screen scene per project, then coffee, then the shared footer.
